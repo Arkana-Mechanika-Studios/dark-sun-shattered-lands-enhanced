@@ -1,0 +1,1022 @@
+{
+ "generated": "2026-11-27",
+ "coverage": {
+  "gameplay": 1861,
+  "ported": 1556,
+  "replaced_by_host": 305,
+  "remaining": 0,
+  "bytes_ported": 372689,
+  "bytes_gameplay": 411885,
+  "remaining_names": [],
+  "classes": {
+   "gameplay": 1861,
+   "platform-hw": 102,
+   "runtime": 235,
+   "overlay-thunk": 935
+  }
+ },
+ "function_proof": {
+  "total": {
+   "V0": 31,
+   "V1": 201,
+   "V2": 437,
+   "V3": 887
+  },
+  "share_v2_v3": 85.1,
+  "per_subsystem": {
+   "DarkSun.Content": {
+    "V0": 4,
+    "V1": 8,
+    "V2": 6,
+    "V3": 24,
+    "total": 42,
+    "share_v2_v3": 71.4
+   },
+   "DarkSun.Core": {
+    "V0": 0,
+    "V1": 0,
+    "V2": 0,
+    "V3": 1,
+    "total": 1,
+    "share_v2_v3": 100.0
+   },
+   "DarkSun.Core/Audio": {
+    "V0": 0,
+    "V1": 5,
+    "V2": 7,
+    "V3": 6,
+    "total": 18,
+    "share_v2_v3": 72.2
+   },
+   "DarkSun.Core/Audio/Fm": {
+    "V0": 0,
+    "V1": 1,
+    "V2": 0,
+    "V3": 0,
+    "total": 1,
+    "share_v2_v3": 0.0
+   },
+   "DarkSun.Core/Characters": {
+    "V0": 0,
+    "V1": 0,
+    "V2": 1,
+    "V3": 15,
+    "total": 16,
+    "share_v2_v3": 100.0
+   },
+   "DarkSun.Core/Cinematics": {
+    "V0": 0,
+    "V1": 56,
+    "V2": 29,
+    "V3": 1,
+    "total": 86,
+    "share_v2_v3": 34.9
+   },
+   "DarkSun.Core/Frontend": {
+    "V0": 3,
+    "V1": 28,
+    "V2": 61,
+    "V3": 151,
+    "total": 243,
+    "share_v2_v3": 87.2
+   },
+   "DarkSun.Core/Frontend/Sheet": {
+    "V0": 0,
+    "V1": 0,
+    "V2": 2,
+    "V3": 11,
+    "total": 13,
+    "share_v2_v3": 100.0
+   },
+   "DarkSun.Core/Objects": {
+    "V0": 2,
+    "V1": 0,
+    "V2": 13,
+    "V3": 23,
+    "total": 38,
+    "share_v2_v3": 94.7
+   },
+   "DarkSun.Core/Scripting": {
+    "V0": 1,
+    "V1": 13,
+    "V2": 101,
+    "V3": 57,
+    "total": 172,
+    "share_v2_v3": 91.9
+   },
+   "DarkSun.Core/Text": {
+    "V0": 0,
+    "V1": 0,
+    "V2": 0,
+    "V3": 3,
+    "total": 3,
+    "share_v2_v3": 100.0
+   },
+   "DarkSun.Core/World": {
+    "V0": 0,
+    "V1": 10,
+    "V2": 79,
+    "V3": 184,
+    "total": 273,
+    "share_v2_v3": 96.3
+   },
+   "DarkSun.Core/World/Combat": {
+    "V0": 2,
+    "V1": 2,
+    "V2": 13,
+    "V3": 142,
+    "total": 159,
+    "share_v2_v3": 97.5
+   },
+   "DarkSun.Core/World/Inventory": {
+    "V0": 6,
+    "V1": 6,
+    "V2": 9,
+    "V3": 32,
+    "total": 53,
+    "share_v2_v3": 77.4
+   },
+   "DarkSun.Core/World/InventoryParts": {
+    "V0": 0,
+    "V1": 15,
+    "V2": 21,
+    "V3": 37,
+    "total": 73,
+    "share_v2_v3": 79.5
+   },
+   "DarkSun.Core/World/PartyScreens": {
+    "V0": 0,
+    "V1": 20,
+    "V2": 23,
+    "V3": 33,
+    "total": 76,
+    "share_v2_v3": 73.7
+   },
+   "DarkSun.Core/World/Powers": {
+    "V0": 1,
+    "V1": 1,
+    "V2": 33,
+    "V3": 73,
+    "total": 108,
+    "share_v2_v3": 98.1
+   },
+   "DarkSun.Core/World/Regions": {
+    "V0": 4,
+    "V1": 0,
+    "V2": 4,
+    "V3": 16,
+    "total": 24,
+    "share_v2_v3": 83.3
+   },
+   "DarkSun.Core/World/Resting": {
+    "V0": 0,
+    "V1": 3,
+    "V2": 5,
+    "V3": 2,
+    "total": 10,
+    "share_v2_v3": 70.0
+   },
+   "DarkSun.Core/World/Time": {
+    "V0": 0,
+    "V1": 1,
+    "V2": 3,
+    "V3": 14,
+    "total": 18,
+    "share_v2_v3": 94.4
+   },
+   "DarkSun.Host.Sdl": {
+    "V0": 3,
+    "V1": 6,
+    "V2": 1,
+    "V3": 1,
+    "total": 11,
+    "share_v2_v3": 18.2
+   },
+   "DarkSun.Persistence": {
+    "V0": 0,
+    "V1": 0,
+    "V2": 0,
+    "V3": 10,
+    "total": 10,
+    "share_v2_v3": 100.0
+   },
+   "DarkSun.Presentation": {
+    "V0": 5,
+    "V1": 26,
+    "V2": 26,
+    "V3": 51,
+    "total": 108,
+    "share_v2_v3": 71.3
+   }
+  }
+ },
+ "whole_game": {
+  "scripts": {
+   "total": 250,
+   "whole_game": 250,
+   "all_replays": 250
+  },
+  "regions": {
+   "total": 33,
+   "whole_game": 33,
+   "all_replays": 33
+  },
+  "combats": {
+   "total": 55,
+   "whole_game": 55,
+   "all_replays": 55
+  },
+  "windows": {
+   "total": 27,
+   "whole_game": 27,
+   "all_replays": 27
+  },
+  "cinematics": {
+   "total": 13,
+   "whole_game": 13,
+   "all_replays": 13
+  },
+  "sounds": {
+   "total": 181,
+   "whole_game": 181,
+   "all_replays": 181
+  },
+  "music": {
+   "total": 31,
+   "whole_game": 31,
+   "all_replays": 31
+  }
+ },
+ "whole_game_missing": {
+  "scripts": [],
+  "regions": [],
+  "combats": [],
+  "windows": [],
+  "cinematics": []
+ },
+ "whole_game_missing_sounds": [],
+ "whole_game_missing_music": [],
+ "top_not_exercised": {
+  "regions": [],
+  "scripts": []
+ },
+ "replays": {
+  "step7-playthrough": {
+   "whole_game": true,
+   "exit": 0,
+   "failed": 0,
+   "passed": 2,
+   "skipped": 0,
+   "seconds": 22,
+   "not_replayable": 0,
+   "declared_cells": {
+    "arena: chunk offset: VM:0193 is the active chunk's offset in the original's 16-chunk script arena; the C# reads chunks from the library and has no arena (ScriptMachine DIVERGENCE)": 25,
+    "far pointers: DOS far pointers (heap and data addresses): the C# has no DOS memory; presence is compared, the addresses are not reproducible": 1107,
+    "heap residue: cells 0..3 and 30..35 of the 96-byte cell map are never written: the original shows its allocator's residue, the C# zeros": 30,
+    "load: game time: the original's native timer ran 23 units before the captured load boundary of the unfrozen recording (game time 122; the save holds 99), so every game-time cell runs 23 ahead; the frozen-load recording has no such offset (STEP7_DIVERGENCES.md, Reproducible load clock)": 382,
+    "original process history: boot script: CAPTURE LIMITATION: the interpreter registers of the original's process still hold the last script it ran before the numbered save was loaded (the boot-time MAS 99: chunk, depth, last opcode, instruction ring); they belong to the process's history, not to the saved game, and the C# machine starts cold": 9,
+    "stack residue (dropped route tail): the start word a dropped route leaves in its record's tail (the route was cancelled by a region exit, direction -1): the original copies its whole 28-byte stack work buffer, so the word beyond the data holds stack residue (step 7: 0xDB6F; arena exit: 0x0134, with the same residue in the steps after the end marker); the C# writes zeros": 2,
+    "stack residue: bytes after a route's end marker: the original copies its whole 16-byte stack work buffer, residue included; the C# writes zeros": 1741
+   }
+  },
+  "sweep-probe": {
+   "whole_game": true,
+   "exit": 0,
+   "failed": 0,
+   "passed": 13,
+   "skipped": 0,
+   "seconds": 3,
+   "not_replayable": 0,
+   "declared_cells": {}
+  },
+  "party-arena": {
+   "whole_game": true,
+   "exit": 0,
+   "failed": 0,
+   "passed": 1,
+   "skipped": 0,
+   "seconds": 47,
+   "not_replayable": 0,
+   "declared_cells": {
+    "arena: chunk offset: VM:0193 is the active chunk's offset in the original's 16-chunk script arena; the C# reads chunks from the library and has no arena (ScriptMachine DIVERGENCE)": 4,
+    "far pointers: DOS far pointers (heap and data addresses): the C# has no DOS memory; presence is compared, the addresses are not reproducible": 3987,
+    "original process history: boot script: CAPTURE LIMITATION: the interpreter registers of the original's process still hold the last script it ran before the numbered save was loaded (the boot-time MAS 99: chunk, depth, last opcode, instruction ring); they belong to the process's history, not to the saved game, and the C# machine starts cold": 9,
+    "stack residue (dropped route tail): the start word a dropped route leaves in its record's tail (the route was cancelled by a region exit, direction -1): the original copies its whole 28-byte stack work buffer, so the word beyond the data holds stack residue (step 7: 0xDB6F; arena exit: 0x0134, with the same residue in the steps after the end marker); the C# writes zeros": 2,
+    "stack residue: bytes after a route's end marker: the original copies its whole 16-byte stack work buffer, residue included; the C# writes zeros": 20364
+   }
+  },
+  "regional-replay": {
+   "whole_game": true,
+   "exit": 0,
+   "failed": 0,
+   "passed": 1,
+   "skipped": 0,
+   "seconds": 22,
+   "not_replayable": 0,
+   "declared_cells": {
+    "arena: chunk offset: VM:0193 is the active chunk's offset in the original's 16-chunk script arena; the C# reads chunks from the library and has no arena (ScriptMachine DIVERGENCE)": 172,
+    "far pointers: DOS far pointers (heap and data addresses): the C# has no DOS memory; presence is compared, the addresses are not reproducible": 2637,
+    "heap residue: cells 0..3 and 30..35 of the 96-byte cell map are never written: the original shows its allocator's residue, the C# zeros": 30,
+    "original process history: boot script: CAPTURE LIMITATION: the interpreter registers of the original's process still hold the last script it ran before the numbered save was loaded (the boot-time MAS 99: chunk, depth, last opcode, instruction ring); they belong to the process's history, not to the saved game, and the C# machine starts cold": 9,
+    "stack residue: bytes after a route's end marker: the original copies its whole 16-byte stack work buffer, residue included; the C# writes zeros": 2935,
+    "timed event payload residue: DIVERGENCE (original undefined behaviour): an expiry event (kind 7) carries three meaningful payload bytes (owner word, serial byte); the other nine of its twelve are the caller's uninitialised stack (regional case: 19200, 2, 69, 65535, 162 beside owner 2 and kind 69) where the C# holds zeros": 90
+   }
+  },
+  "sdl-playthrough": {
+   "whole_game": true,
+   "exit": 0,
+   "failed": 0,
+   "passed": 16,
+   "skipped": 0,
+   "seconds": 584,
+   "not_replayable": 0,
+   "declared_cells": {}
+  },
+  "sdl-cr12": {
+   "whole_game": true,
+   "exit": 0,
+   "failed": 0,
+   "passed": 3,
+   "skipped": 0,
+   "seconds": 47,
+   "not_replayable": 0,
+   "declared_cells": {}
+  },
+  "sdl-cr14": {
+   "whole_game": true,
+   "exit": 0,
+   "failed": 0,
+   "passed": 2,
+   "skipped": 0,
+   "seconds": 85,
+   "not_replayable": 0,
+   "declared_cells": {}
+  },
+  "sdl-cr15": {
+   "whole_game": true,
+   "exit": 0,
+   "failed": 0,
+   "passed": 605,
+   "skipped": 0,
+   "seconds": 2083,
+   "not_replayable": 108,
+   "declared_cells": {}
+  },
+  "sdl-cold-start": {
+   "whole_game": true,
+   "exit": 0,
+   "failed": 0,
+   "passed": 2,
+   "skipped": 0,
+   "seconds": 4,
+   "not_replayable": 0,
+   "declared_cells": {}
+  },
+  "event-lockstep": {
+   "whole_game": false,
+   "exit": 0,
+   "failed": 0,
+   "passed": 124,
+   "skipped": 0,
+   "seconds": 5,
+   "not_replayable": 3,
+   "declared_cells": {}
+  },
+  "differential": {
+   "whole_game": false,
+   "exit": 0,
+   "failed": 0,
+   "passed": 20,
+   "skipped": 0,
+   "seconds": 2,
+   "not_replayable": 0,
+   "declared_cells": {}
+  },
+  "frames": {
+   "whole_game": false,
+   "exit": 0,
+   "failed": 0,
+   "passed": 15,
+   "skipped": 0,
+   "seconds": 8,
+   "not_replayable": 0,
+   "declared_cells": {}
+  },
+  "sound-movie": {
+   "whole_game": false,
+   "exit": 0,
+   "failed": 0,
+   "passed": 37,
+   "skipped": 0,
+   "seconds": 12,
+   "not_replayable": 0,
+   "declared_cells": {}
+  }
+ },
+ "known_differences": {
+  "ratchets": [
+   {
+    "file": "tests/DarkSun.Host.Tests/OriginalFrameReplayTests.cs",
+    "name": "WorldAfterLoadRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/OriginalFrameReplayTests.cs",
+    "name": "WorldAfterLoadPaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/OriginalFrameReplayTests.cs",
+    "name": "HudRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/OriginalFrameReplayTests.cs",
+    "name": "HudPaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/ScreenFrameReplayTests.cs",
+    "name": "InventoryRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/ScreenFrameReplayTests.cs",
+    "name": "InventoryPaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/ScreenFrameReplayTests.cs",
+    "name": "AutomapRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/ScreenFrameReplayTests.cs",
+    "name": "AutomapPaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/ScreenFrameReplayTests.cs",
+    "name": "SaveMenuRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/ScreenFrameReplayTests.cs",
+    "name": "SaveMenuPaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/ScreenFrameReplayTests.cs",
+    "name": "WorldDrawRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/ScreenFrameReplayTests.cs",
+    "name": "WorldDrawPaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/SdlColdStartTests.cs",
+    "name": "AllowedDifferingEvents",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/SdlCr12Tests.cs",
+    "name": "Cr12 stage 2 allowedDifferingEvents",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/SdlCr12Tests.cs",
+    "name": "Cr12 stage 3 allowedDifferingEvents",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/SdlCr12Tests.cs",
+    "name": "Cr12 stage 4 allowedDifferingEvents",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/SdlPlaythroughTests.cs",
+    "name": "allowedDifferingEvents whitesands-exit.json",
+    "value": 1
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/SdlPlaythroughTests.cs",
+    "name": "allowedDifferingEvents party-sequence-frozen-load.json",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/SdlPlaythroughTests.cs",
+    "name": "allowedDifferingEvents party-sequence.json",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/SdlPlaythroughTests.cs",
+    "name": "allowedDifferingEvents party-first-bout.json",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/SdlPlaythroughTests.cs",
+    "name": "allowedDifferingEvents desert-sequence.json",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/TextFrameReplayTests.cs",
+    "name": "Gpl175Ratchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/TextFrameReplayTests.cs",
+    "name": "Gpl175PaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/TextFrameReplayTests.cs",
+    "name": "IdleRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/TextFrameReplayTests.cs",
+    "name": "IdlePaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/TextFrameReplayTests.cs",
+    "name": "Gpl186Ratchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/TextFrameReplayTests.cs",
+    "name": "Gpl186PaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/TextFrameReplayTests.cs",
+    "name": "Region02Gpl175Ratchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/TextFrameReplayTests.cs",
+    "name": "Region02Gpl175PaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/TextFrameReplayTests.cs",
+    "name": "Region02Gpl186Ratchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/TextFrameReplayTests.cs",
+    "name": "Region02Gpl186PaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/WorldClickFrameReplayTests.cs",
+    "name": "OpenGroundRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/WorldClickFrameReplayTests.cs",
+    "name": "OpenGroundPaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/WorldClickFrameReplayTests.cs",
+    "name": "GateClickRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/WorldClickFrameReplayTests.cs",
+    "name": "GateClickPaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/WorldClickFrameReplayTests.cs",
+    "name": "NpcClickRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/WorldClickFrameReplayTests.cs",
+    "name": "NpcClickPaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/WorldClickFrameReplayTests.cs",
+    "name": "Region02Ratchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Host.Tests/WorldClickFrameReplayTests.cs",
+    "name": "Region02PaletteRatchet",
+    "value": 0
+   },
+   {
+    "file": "tests/DarkSun.Replay.Tests/Cr12Stage1ReplayTests.cs",
+    "name": "AllowedDifferingEvents",
+    "value": 0
+   }
+  ],
+  "nonzero": [
+   {
+    "file": "tests/DarkSun.Host.Tests/SdlPlaythroughTests.cs",
+    "name": "allowedDifferingEvents whitesands-exit.json",
+    "value": 1
+   }
+  ],
+  "markers": {
+   "DarkSun.Content": {
+    "DIVERGENCE": 22,
+    "UNCERTAIN": 15
+   },
+   "DarkSun.Core": {
+    "DIVERGENCE": 0,
+    "UNCERTAIN": 0
+   },
+   "DarkSun.Core/Audio": {
+    "DIVERGENCE": 14,
+    "UNCERTAIN": 17
+   },
+   "DarkSun.Core/Characters": {
+    "DIVERGENCE": 7,
+    "UNCERTAIN": 6
+   },
+   "DarkSun.Core/Cinematics": {
+    "DIVERGENCE": 24,
+    "UNCERTAIN": 10
+   },
+   "DarkSun.Core/Frontend": {
+    "DIVERGENCE": 115,
+    "UNCERTAIN": 110
+   },
+   "DarkSun.Core/Game": {
+    "DIVERGENCE": 0,
+    "UNCERTAIN": 0
+   },
+   "DarkSun.Core/Items": {
+    "DIVERGENCE": 0,
+    "UNCERTAIN": 4
+   },
+   "DarkSun.Core/Objects": {
+    "DIVERGENCE": 14,
+    "UNCERTAIN": 4
+   },
+   "DarkSun.Core/Scripting": {
+    "DIVERGENCE": 26,
+    "UNCERTAIN": 4
+   },
+   "DarkSun.Core/Text": {
+    "DIVERGENCE": 7,
+    "UNCERTAIN": 2
+   },
+   "DarkSun.Core/World": {
+    "DIVERGENCE": 255,
+    "UNCERTAIN": 112
+   },
+   "DarkSun.Host.Headless": {
+    "DIVERGENCE": 8,
+    "UNCERTAIN": 0
+   },
+   "DarkSun.Host.Sdl": {
+    "DIVERGENCE": 59,
+    "UNCERTAIN": 3
+   },
+   "DarkSun.Persistence": {
+    "DIVERGENCE": 18,
+    "UNCERTAIN": 1
+   },
+   "DarkSun.Presentation": {
+    "DIVERGENCE": 83,
+    "UNCERTAIN": 23
+   }
+  },
+  "open": [
+   {
+    "wiring": 15,
+    "date": "2026-10-28",
+    "open": "manual play-test (Start Game / arena unchecked by the work; right-click on creation did not leave the screen with synthetic input)."
+   },
+   {
+    "wiring": 16,
+    "date": "2026-10-28",
+    "open": "interpolation for 60/144 Hz displays (project decision)."
+   },
+   {
+    "wiring": 17,
+    "date": "2026-11-02",
+    "open": "walk speed on real hardware (play-test), object / attack modes still act on release, whitesands-exit arrival, Options PREF write-back and volumes, combat popup on the stack, input-driven replays."
+   },
+   {
+    "wiring": 18,
+    "date": "2026-11-02",
+    "open": "overlays follow the game view (up to ~8 px off while scrolling); 60 Hz sprite cadence 2-3."
+   },
+   {
+    "wiring": 19,
+    "date": "2026-11-03",
+    "open": "cursor at screen centre until the first mouse move."
+   },
+   {
+    "wiring": 20,
+    "date": "2026-11-04",
+    "open": "automap / game-over page paints not tested individually."
+   },
+   {
+    "wiring": 21,
+    "date": "2026-11-04",
+    "open": "HoverCursor.ChooseAttack / FootprintDistance with actor 9999 in attack mode; DifferentialCommandTests creation-tables test flaky under load."
+   }
+  ]
+ },
+ "screens_and_sound": {
+  "frames": [
+   {
+    "file": "OriginalFrameReplayTests",
+    "tests": 2,
+    "ratchets": [
+     {
+      "name": "WorldAfterLoadRatchet",
+      "value": 0
+     },
+     {
+      "name": "WorldAfterLoadPaletteRatchet",
+      "value": 0
+     },
+     {
+      "name": "HudRatchet",
+      "value": 0
+     },
+     {
+      "name": "HudPaletteRatchet",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "file": "ScreenFrameReplayTests",
+    "tests": 4,
+    "ratchets": [
+     {
+      "name": "InventoryRatchet",
+      "value": 0
+     },
+     {
+      "name": "InventoryPaletteRatchet",
+      "value": 0
+     },
+     {
+      "name": "AutomapRatchet",
+      "value": 0
+     },
+     {
+      "name": "AutomapPaletteRatchet",
+      "value": 0
+     },
+     {
+      "name": "SaveMenuRatchet",
+      "value": 0
+     },
+     {
+      "name": "SaveMenuPaletteRatchet",
+      "value": 0
+     },
+     {
+      "name": "WorldDrawRatchet",
+      "value": 0
+     },
+     {
+      "name": "WorldDrawPaletteRatchet",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "file": "TextFrameReplayTests",
+    "tests": 5,
+    "ratchets": [
+     {
+      "name": "Gpl175Ratchet",
+      "value": 0
+     },
+     {
+      "name": "Gpl175PaletteRatchet",
+      "value": 0
+     },
+     {
+      "name": "IdleRatchet",
+      "value": 0
+     },
+     {
+      "name": "IdlePaletteRatchet",
+      "value": 0
+     },
+     {
+      "name": "Gpl186Ratchet",
+      "value": 0
+     },
+     {
+      "name": "Gpl186PaletteRatchet",
+      "value": 0
+     },
+     {
+      "name": "Region02Gpl175Ratchet",
+      "value": 0
+     },
+     {
+      "name": "Region02Gpl175PaletteRatchet",
+      "value": 0
+     },
+     {
+      "name": "Region02Gpl186Ratchet",
+      "value": 0
+     },
+     {
+      "name": "Region02Gpl186PaletteRatchet",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "file": "WorldClickFrameReplayTests",
+    "tests": 4,
+    "ratchets": [
+     {
+      "name": "OpenGroundRatchet",
+      "value": 0
+     },
+     {
+      "name": "OpenGroundPaletteRatchet",
+      "value": 0
+     },
+     {
+      "name": "GateClickRatchet",
+      "value": 0
+     },
+     {
+      "name": "GateClickPaletteRatchet",
+      "value": 0
+     },
+     {
+      "name": "NpcClickRatchet",
+      "value": 0
+     },
+     {
+      "name": "NpcClickPaletteRatchet",
+      "value": 0
+     },
+     {
+      "name": "Region02Ratchet",
+      "value": 0
+     },
+     {
+      "name": "Region02PaletteRatchet",
+      "value": 0
+     }
+    ]
+   }
+  ],
+  "contracts": {
+   "audio": {
+    "files": 8,
+    "test_files": [
+     "Cr3ContractReplayTests"
+    ]
+   },
+   "audio_state": {
+    "files": 2,
+    "test_files": [
+     "AudioStateReplayTests"
+    ]
+   },
+   "cinematics": {
+    "files": 8,
+    "test_files": [
+     "CinematicsControlReplayTests",
+     "Cr3ContractReplayTests",
+     "SceneFrameReplayTests"
+    ]
+   },
+   "presentation_frames": {
+    "files": 8,
+    "test_files": [
+     "FrameReplayKit",
+     "OriginalFrames"
+    ]
+   }
+  }
+ },
+ "human_proof": {
+  "entries": [
+   {
+    "id": "title",
+    "title": "Title and publisher screens",
+    "date": "2026-11-02",
+    "status": "fixed",
+    "confirmed": false,
+    "finding": "Hourglass at the top left of the title instead of the arrow (our bug); publisher (SSI) screen and the new-game scrolls cannot be skipped (the original does the same; --quick-skip is opt-in).",
+    "open": "cursor sits at the screen centre until the first mouse move"
+   },
+   {
+    "id": "creation",
+    "title": "Character creation",
+    "date": "2026-11-04",
+    "status": "unverified",
+    "confirmed": false,
+    "finding": "Creation is replayed against the original (recorded-session stage 1, 35 of 35 events equal); a scripted check on 2026-10-28 could not leave the creation screen with synthetic right-clicks. The play-test reached the arena, so creation worked by hand, but no finding about it was recorded."
+   },
+   {
+    "id": "arena-walk",
+    "title": "Walking in the arena",
+    "date": "2026-11-02",
+    "status": "fixed",
+    "confirmed": false,
+    "finding": "Walk pace and scroll felt jerky; smoothing added, default --frame-ticks 4 chosen by the play-test.",
+    "open": "overlays follow the game view up to about 8 px off while scrolling; 60 Hz sprite cadence"
+   },
+   {
+    "id": "arena-fights",
+    "title": "Fights in the arena",
+    "date": "2026-11-04",
+    "status": "ok",
+    "confirmed": false,
+    "finding": "Fights were played to their end (the crash below was found at the end of one); the first bout is replayed equal to the original (party-first-bout, 442 events).",
+    "open": "the combat command popup is still on the text-window menu"
+   },
+   {
+    "id": "cursor",
+    "title": "Mouse cursor leftovers",
+    "date": "2026-11-03",
+    "status": "fixed",
+    "confirmed": false,
+    "finding": "Stale hourglass at the title's corner and an arrow baked into the inventory and statistics pins; fixed with GuiCursor.SinglePage and the system cursor hidden over the window."
+   },
+   {
+    "id": "fight-end-crash",
+    "title": "Crash after a fight's end",
+    "date": "2026-11-04",
+    "status": "fixed",
+    "confirmed": false,
+    "finding": "The name plate drew with the active actor 9999 (no object); fixed, unhandled exceptions are now logged and shown in a message box.",
+    "open": "HoverCursor.ChooseAttack / FootprintDistance with actor 9999 in attack mode"
+   },
+   {
+    "id": "look-window",
+    "title": "Look window in combat",
+    "date": "2026-11-04",
+    "status": "in-progress",
+    "confirmed": false,
+    "finding": "The description window opened by the look click in combat is being reworked by the look work (WorldWindow, GuiWorldInterface); no result recorded yet."
+   }
+  ],
+  "by_status": {
+   "fixed": 4,
+   "unverified": 1,
+   "ok": 1,
+   "in-progress": 1
+  }
+ },
+ "original_bugs": {
+  "bugs": 45,
+  "reproduced": 35,
+  "changed": 10,
+  "player_visible": 13,
+  "rare": 16,
+  "markers": 47,
+  "ub_causes": 5,
+  "ub_ratchet_causes": 3,
+  "problems": [],
+  "changed_ids": [
+   "sub_3A5F6-button-look-residue",
+   "sub_7CCD2-save-number-unbounded",
+   "sub_67B85-oldest-never-found",
+   "sub_679D9-zero-hit-points-divide",
+   "actor_resolve_order_slot-stray-owner-write",
+   "save-quit-word-not-cleared",
+   "sub_81576-grant-auxiliary-residue",
+   "sub_7445D-guest-gave-all-residue",
+   "sub_31D62-tile-hole-page-residue",
+   "sub_92316-description-close-leaves-window"
+  ],
+  "visible_ids": [
+   "sub_41C93-midi-paths-dead",
+   "sub_8E922-psionic-wisdom-record",
+   "sub_5F5D1-roster-delete-scroll",
+   "sub_6EC37-label-terminator",
+   "actor-update-target-y-twice",
+   "actor_run_order_path-reaction-index",
+   "sub_6088F-psionic-permission-index",
+   "sub_7DFBA-occupied-exception-never",
+   "sub_87DFD-party-check-actor-0",
+   "sub_88065-equipment-words-order",
+   "save-quit-word-not-cleared",
+   "sub_84F23-paging-not-reset",
+   "sub_92316-description-close-leaves-window"
+  ],
+  "ub_cause_ids": [
+   "sub_84947-condition-defence-residue",
+   "actor_run_order_path-stale-far-distance",
+   "sub_7EB92-expiry-payload-byte",
+   "actor_run_order_path-unset-destination",
+   "timed-event-fade-payload"
+  ]
+ }
+}

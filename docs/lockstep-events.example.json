@@ -1,0 +1,49 @@
+{
+  "schema": "dsun.lockstep-events.v1",
+  "projection": "dsun.world-state.v1",
+  "exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+  "save": {
+    "path": "build/tmp/save/SAVE01.SAV",
+    "sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+    "bank": 0
+  },
+  "archives": {
+    "GPLDATA.GFF": "405fdadcf703b9ac15d05735e0a74cb41419e9178c6aced9f02538314dd6eb04",
+    "RGN2A.GFF": "2844212028b83accf00e84ed1398ef7a730f1db5709edb9575c2434b96ed3990"
+  },
+  "random_state": 12345,
+  "events": [
+    {
+      "id": "e1",
+      "type": "gpl",
+      "chunk": 3,
+      "entry": 68,
+      "inputs": {}
+    },
+    {
+      "id": "e2",
+      "type": "gpl",
+      "chunk": 19,
+      "entry": 129,
+      "inputs": {}
+    },
+    {
+      "id": "e3",
+      "type": "gpl",
+      "chunk": 74,
+      "entry": 422,
+      "inputs": {}
+    },
+    {
+      "id": "e4",
+      "type": "gpl",
+      "chunk": 12,
+      "entry": 100,
+      "inputs": {
+        "menu": [
+          1
+        ]
+      }
+    }
+  ]
+}

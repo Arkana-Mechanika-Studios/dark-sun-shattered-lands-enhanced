@@ -1,0 +1,2537 @@
+{
+ "additional_natural_parents": [
+  {
+   "checkpoint": {
+    "compressed_sha256": "d250e3fba0a5104432134cea80e50ab74c93c6ed45029668e62e699a2fdfbc11",
+    "encoding": "gzip",
+    "path": "build/saves/oracle/cr17/objects/d250e3fba0a5104432134cea80e50ab74c93c6ed45029668e62e699a2fdfbc11/payload.checkpoint.gz",
+    "sha256": "6686313174453bab560c406d729cd7d8e988771c3efe0ab605b50dbaf50af921",
+    "size": 1443913
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/49b8febb245a7e04b187862407fbeb823ee56ed12d9d5c9f1a34b2996902fb22/payload.json.gz",
+    "sha256": "49b8febb245a7e04b187862407fbeb823ee56ed12d9d5c9f1a34b2996902fb22",
+    "size": 5256
+   },
+   "writable_files": {
+    "CHARSAVE.GFF": {
+     "compressed_sha256": "ab3513ba8542d9486a40368ad3b939369d5845891f78ba5c34b0a24a866a86ce",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/ab3513ba8542d9486a40368ad3b939369d5845891f78ba5c34b0a24a866a86ce/payload.CHARSAVE.GFF.gz",
+     "sha256": "2c8414370ca879540e2a2f4a62db7b41af3837d2bdd6178380f35ad6f28463aa",
+     "size": 4949
+    },
+    "DARKRUN.GFF": {
+     "compressed_sha256": "8979eefadefd6e38e4b16a2836dcf0a4ccb0ac14db4039c5860b1039407eb07b",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/8979eefadefd6e38e4b16a2836dcf0a4ccb0ac14db4039c5860b1039407eb07b/payload.DARKRUN.GFF.gz",
+     "sha256": "272d09c539d5bc4ba469ffa0edaeb6d6d2825a9425aba6303bcc25ee4757b1ff",
+     "size": 124039
+    },
+    "SAVE01.SAV": {
+     "compressed_sha256": "8979eefadefd6e38e4b16a2836dcf0a4ccb0ac14db4039c5860b1039407eb07b",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/8979eefadefd6e38e4b16a2836dcf0a4ccb0ac14db4039c5860b1039407eb07b/payload.SAVE01.SAV.gz",
+     "sha256": "272d09c539d5bc4ba469ffa0edaeb6d6d2825a9425aba6303bcc25ee4757b1ff",
+     "size": 124039
+    },
+    "VMSHELL.TMP": {
+     "compressed_sha256": "160ebe73424bc67374864e736726e8dc903c4b4f76aa244956747c134a29415a",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/160ebe73424bc67374864e736726e8dc903c4b4f76aa244956747c134a29415a/payload.VMSHELL.TMP.gz",
+     "sha256": "127f314058b09f0990a0930395c55cbcfcd91c3eec60e64612e7678616a3fa78",
+     "size": 1097728
+    }
+   }
+  },
+  {
+   "checkpoint": {
+    "compressed_sha256": "5d85ea01694072eff9ecc972949f99455d1fb9bbdd14ddcdcfcf28a91f5a2a48",
+    "encoding": "gzip",
+    "path": "build/saves/oracle/cr17/objects/5d85ea01694072eff9ecc972949f99455d1fb9bbdd14ddcdcfcf28a91f5a2a48/payload.checkpoint.gz",
+    "sha256": "8d4bfa606024b346789de4e9b1061b54e23ba2f777aa7d0cb32e05c78d983ff6",
+    "size": 1443853
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/ca3b68a99465fd700de3b5b66ca651bb15608196c67e50afa44205ade3642a4c/payload.json.gz",
+    "sha256": "ca3b68a99465fd700de3b5b66ca651bb15608196c67e50afa44205ade3642a4c",
+    "size": 5261
+   },
+   "writable_files": {
+    "CHARSAVE.GFF": {
+     "compressed_sha256": "ab3513ba8542d9486a40368ad3b939369d5845891f78ba5c34b0a24a866a86ce",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/ab3513ba8542d9486a40368ad3b939369d5845891f78ba5c34b0a24a866a86ce/payload.CHARSAVE.GFF.gz",
+     "sha256": "2c8414370ca879540e2a2f4a62db7b41af3837d2bdd6178380f35ad6f28463aa",
+     "size": 4949
+    },
+    "DARKRUN.GFF": {
+     "compressed_sha256": "7fc08d90f5349c18de3e155016c1640de31feba6d5109b4a1e234167b847e54c",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/7fc08d90f5349c18de3e155016c1640de31feba6d5109b4a1e234167b847e54c/payload.DARKRUN.GFF.gz",
+     "sha256": "7dbf56b9fda861d58362dfa9302981486e5e2c24daf9fa16790bc90db3b6e039",
+     "size": 121743
+    },
+    "SAVE01.SAV": {
+     "compressed_sha256": "7fc08d90f5349c18de3e155016c1640de31feba6d5109b4a1e234167b847e54c",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/7fc08d90f5349c18de3e155016c1640de31feba6d5109b4a1e234167b847e54c/payload.SAVE01.SAV.gz",
+     "sha256": "7dbf56b9fda861d58362dfa9302981486e5e2c24daf9fa16790bc90db3b6e039",
+     "size": 121743
+    },
+    "VMSHELL.TMP": {
+     "compressed_sha256": "48d11f6fede5b8bef9e5550bc1cf6545a672e4bb40a355d2a081748da5caac0c",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/48d11f6fede5b8bef9e5550bc1cf6545a672e4bb40a355d2a081748da5caac0c/payload.VMSHELL.TMP.gz",
+     "sha256": "19f59e338adb5e05d41f52a58add578f242d7e18ef070d423857a681bec7fb26",
+     "size": 1097728
+    }
+   }
+  },
+  {
+   "checkpoint": {
+    "compressed_sha256": "160026699124738e27f3cb317bce100face6adccc98d19b17de2d77af6a7f9ff",
+    "encoding": "gzip",
+    "path": "build/saves/oracle/cr17/objects/160026699124738e27f3cb317bce100face6adccc98d19b17de2d77af6a7f9ff/payload.checkpoint.gz",
+    "sha256": "2570b671c55ba902859d493ccbc7a2c9cfcf69eeaf2b41a6e8b3af2e68b5689a",
+    "size": 1443855
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/28bc15bb9b17614ecb07a1db37400d983d424c685191b610b40e7528f1af483d/payload.json.gz",
+    "sha256": "28bc15bb9b17614ecb07a1db37400d983d424c685191b610b40e7528f1af483d",
+    "size": 5262
+   },
+   "writable_files": {
+    "CHARSAVE.GFF": {
+     "compressed_sha256": "c7905de95363936674b26fab737d4c3d49a2fcf6a580d372119b24965e1932af",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/c7905de95363936674b26fab737d4c3d49a2fcf6a580d372119b24965e1932af/payload.CHARSAVE.GFF.gz",
+     "sha256": "b10d5ee5515ccbeba7c4dc4b9a196c976e1c26623b5e18d070a2323cf56c8e09",
+     "size": 4949
+    },
+    "DARKRUN.GFF": {
+     "compressed_sha256": "c04f45058cf6e5ecbe50f6ca9beab0cba64bf83aa9e79283a3734bd481296cac",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/c04f45058cf6e5ecbe50f6ca9beab0cba64bf83aa9e79283a3734bd481296cac/payload.DARKRUN.GFF.gz",
+     "sha256": "c9c421c7f860973716b3152892524c8e3b1e6c03592338365b4cf8907e00897c",
+     "size": 123007
+    },
+    "SAVE01.SAV": {
+     "compressed_sha256": "c04f45058cf6e5ecbe50f6ca9beab0cba64bf83aa9e79283a3734bd481296cac",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/c04f45058cf6e5ecbe50f6ca9beab0cba64bf83aa9e79283a3734bd481296cac/payload.SAVE01.SAV.gz",
+     "sha256": "c9c421c7f860973716b3152892524c8e3b1e6c03592338365b4cf8907e00897c",
+     "size": 123007
+    },
+    "VMSHELL.TMP": {
+     "compressed_sha256": "1dcbb3d2327156931b3dace0b0ad2e586176e6190df503e8389f160becf74499",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/1dcbb3d2327156931b3dace0b0ad2e586176e6190df503e8389f160becf74499/payload.VMSHELL.TMP.gz",
+     "sha256": "10341d24f4cfcecf301595a75252cd8e9e7141fba376efa2d8e3450e23dbeefb",
+     "size": 1097728
+    }
+   }
+  }
+ ],
+ "attempt_provenance": {
+  "path": "build/saves/oracle/cr17/objects/cd1aeec8927cee2e0e5ed5a3ea2486588389f40c136e4199bbccc60b9064529d/payload.json.gz",
+  "sha256": "cd1aeec8927cee2e0e5ed5a3ea2486588389f40c136e4199bbccc60b9064529d",
+  "size": 50055
+ },
+ "functions": [
+  {
+   "backend": "fequiv_rt",
+   "binding": {
+    "file_offset": 41767,
+    "sha256": "10759e027b200622eb1a960e4bd4e4fc838617eb16131db2d73dbbfbac2b0a29",
+    "size": 31
+   },
+   "cases": [
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/4f1e50364d1dd5b0150c5d642a899e16a2de483a2eed875686703212160cae36/payload.json",
+      "sha256": "4f1e50364d1dd5b0150c5d642a899e16a2de483a2eed875686703212160cae36",
+      "size": 7204
+     },
+     "entry_ram_sha256": "576afddb249e5c8a78ea0bf9eaa2e3b3b139701681569622577c152eb9850326",
+     "entry_sha256": "f7bc4ad2f811c69d731d94876da952588486fe4e2c454c6686237d5572bc1701",
+     "exit_ram_sha256": "3ce3671a8766c9884dd7a5bcf3103008548bea1bd706dcf56503e607f18c8e52",
+     "exit_sha256": "6238e9158329fdcb64d21a1614b616d05bb4c0591e135e79d05ef1acc33c22c7",
+     "external_requests_total": 0,
+     "id": "b13-f00a327-state00",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 22,
+     "source_capture_sha256": "4a4467ffb28ce36097ff9c35b5f132118a86cfe201ca761ad005fe56794ce4fb",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 8,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "f9ce4bbbd6f7dc4a8bb806d1f4fc2ccfb2d69cb086c86418a7f2caf5a4efcd2c",
+      "script_size": 4747,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/97016927b32624babe30d8c484e71cb187c6c6ac140a81f0fb71a4b583602b75/payload.json",
+      "sha256": "97016927b32624babe30d8c484e71cb187c6c6ac140a81f0fb71a4b583602b75",
+      "size": 7209
+     },
+     "entry_ram_sha256": "46023df4bdb0e4cc636f5cf8b1a40cbe5286590a1ba45dffbd6aa1ac62935a3e",
+     "entry_sha256": "08a8333de620c68b10e5c7e9485a7c9f1a70c16f3ed0ca4bf764c23d1c206bdf",
+     "exit_ram_sha256": "3f8bfb825b90fe26b8f1f967f746421e47ca150339b0f8536e22950a5bd524e6",
+     "exit_sha256": "f610b8db394d0f4fd4ffccf98ef61f18b79df8a6019008048c7caf26c07b00c1",
+     "external_requests_total": 0,
+     "id": "b13-f00a327-state01",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 22,
+     "source_capture_sha256": "af33c3dacca690553242ffee55837a0d281fb643e31b842f5f84604fac4acd40",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 85,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "ec897afe0e9aea8f02aa4ff442af2028d3a0c31fc1a9120c413c59d3769d8ee1",
+      "script_size": 2031,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/2a43f6b1582d1a4ecd1cf5728a6a902b67b0a98bdebca3b42db8f21bfc85cc23/payload.json",
+      "sha256": "2a43f6b1582d1a4ecd1cf5728a6a902b67b0a98bdebca3b42db8f21bfc85cc23",
+      "size": 7134
+     },
+     "entry_ram_sha256": "2be1ad0e4c9e11df7b2dbbde03c6828ecc1ccd401cded5b4f58f66f3c7424e26",
+     "entry_sha256": "09012dbe17e6e9da5830bce239ec50cd16c95e8090864a33d51d78e3744ea2b4",
+     "exit_ram_sha256": "d168634bc8de1856480239411255906308b1eff14928d4865c69eca03ef51fdf",
+     "exit_sha256": "792681cc6f71953b330ecc50819d5161593db81921ef5cea704d31040330279b",
+     "external_requests_total": 0,
+     "id": "b13-f00a327-state04",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 22,
+     "source_capture_sha256": "0e26d84887b8ec1af5db5bf49950156c373c620ed6eb798cddb6ced26930493c",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 8,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "f9ce4bbbd6f7dc4a8bb806d1f4fc2ccfb2d69cb086c86418a7f2caf5a4efcd2c",
+      "script_size": 4747,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/a797e260154649d3647646047ad2241313aa20a6aedb75cc531973c7ea39a8da/payload.json",
+      "sha256": "a797e260154649d3647646047ad2241313aa20a6aedb75cc531973c7ea39a8da",
+      "size": 7140
+     },
+     "entry_ram_sha256": "4ad49628a641569839d4edc1d62b32874e15f829f0251a127b41db12262d479b",
+     "entry_sha256": "ed6464654ef851a1968e64e1f9db47a1a65efe25a1094d47d6db649e6cf5b658",
+     "exit_ram_sha256": "674d9b2c3530a1551c5836aa074049fef822a3ecc41ef4a66df6f7a26cc843b2",
+     "exit_sha256": "9b4f5ebf1b2e1f13831eb3e9ea0e1dcdb907e50873daf7b6d7922b007ce26199",
+     "external_requests_total": 0,
+     "id": "b13-f00a327-state05",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 22,
+     "source_capture_sha256": "b474e4d4c13dd7eeaed831681fe67ac07a0795a129c63476612392dda0a042ac",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 85,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "ec897afe0e9aea8f02aa4ff442af2028d3a0c31fc1a9120c413c59d3769d8ee1",
+      "script_size": 2031,
+      "type": 1
+     }
+    }
+   ],
+   "file_offset": 41767,
+   "name": "sub_14F27",
+   "subsystem": "Scripting"
+  },
+  {
+   "backend": "fequiv_rt",
+   "binding": {
+    "file_offset": 42348,
+    "sha256": "a057a39bd6edbd3034330446949b54b67d1916314e66c4da73e4a2fcbde031b5",
+    "size": 55
+   },
+   "cases": [
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/0acd2760260156fa5f8e5344a224da887c43df502ea9ec14d69444bc3b5d7371/payload.json",
+      "sha256": "0acd2760260156fa5f8e5344a224da887c43df502ea9ec14d69444bc3b5d7371",
+      "size": 6410
+     },
+     "entry_ram_sha256": "b0038a81cea91b7f532227b8b874106beecf8ff7756905ecb40460c3a94d6ee7",
+     "entry_sha256": "ff8d3da5a5f0b75c374d9eb9ad5c91624a36f3efb1045f28076665fc8998685c",
+     "exit_ram_sha256": "52ec6f3f698cfdf2205c2dc1c43d64a7e0229eab1ed042fe4c4c5fd57a823876",
+     "exit_sha256": "26f8d8a44aa31ae221efd97a4c23f5f26fd55c9a24d8de52bc6863f46d304f9e",
+     "external_requests_total": 0,
+     "id": "b13-f00a56c-state00",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 4,
+     "source_capture_sha256": "4437094676ce6ea6358ebf5d455a0ffa9988fd50dbbd125c81c7690374d267a6",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 85,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "ec897afe0e9aea8f02aa4ff442af2028d3a0c31fc1a9120c413c59d3769d8ee1",
+      "script_size": 2031,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/727d7dbb07c13915a179ee14b3aabd34ace569a528bbaa254f3b49fad38ad893/payload.json",
+      "sha256": "727d7dbb07c13915a179ee14b3aabd34ace569a528bbaa254f3b49fad38ad893",
+      "size": 6420
+     },
+     "entry_ram_sha256": "aea0502ade5d86fd94d0b93164b37ad829c751237cba0f264d1f4019af230ba7",
+     "entry_sha256": "9d81018fbadde4a12188725d70ad694532dd44643d90e6056192f7159cdc6b95",
+     "exit_ram_sha256": "b3e40cb5fbb744627106277f3b143e1355cf9a8676f6f467bc35f12f02f3df85",
+     "exit_sha256": "c3451daea5ea251fe45eca7a8d2b9cfaf704b1556f29e24e3bc519a615531dae",
+     "external_requests_total": 0,
+     "id": "b13-f00a56c-state01",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 4,
+     "source_capture_sha256": "4437094676ce6ea6358ebf5d455a0ffa9988fd50dbbd125c81c7690374d267a6",
+     "source_record_offset": 983575,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 85,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "ec897afe0e9aea8f02aa4ff442af2028d3a0c31fc1a9120c413c59d3769d8ee1",
+      "script_size": 2031,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/f14a2b64fe14e36a5afb066b3a375780139875b19d25d4b1e3263b34f8b3a143/payload.json",
+      "sha256": "f14a2b64fe14e36a5afb066b3a375780139875b19d25d4b1e3263b34f8b3a143",
+      "size": 6378
+     },
+     "entry_ram_sha256": "1a6d5a4c17d0d3fbf2985d49318c854046cd9ed6c76cf8d2f5c3a2da87c4ee36",
+     "entry_sha256": "0f880667bd11e287b7a446e4354f842ede4a646f18285df27da838fceff30daa",
+     "exit_ram_sha256": "5990a2423484de7126f27614b5f2de14aa7348451108f84ac286c5e457224080",
+     "exit_sha256": "bd08e049bccb36ea78a161fdf041c5f0b34a1c17c88176ff4a209a44cf389284",
+     "external_requests_total": 0,
+     "id": "b13-f00a56c-state02",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 4,
+     "source_capture_sha256": "66fbcd7bd6ca531a63be4b8d2a04093126c8aa582bc6e486895957e3b0b0b605",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 85,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "ec897afe0e9aea8f02aa4ff442af2028d3a0c31fc1a9120c413c59d3769d8ee1",
+      "script_size": 2031,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/c9559a75c98e5e3de72ac27c65be4c558895566f721fab2d2edb2d6925a59b5f/payload.json",
+      "sha256": "c9559a75c98e5e3de72ac27c65be4c558895566f721fab2d2edb2d6925a59b5f",
+      "size": 6340
+     },
+     "entry_ram_sha256": "29cb33120748eb8690cf1e56950608afe80f01f35e106d0c344af9f177988dae",
+     "entry_sha256": "384dcaeb1cf88fa58cc8c6e4bd1a00660c1107d8ba6ab1ec52c3098e4a236dd6",
+     "exit_ram_sha256": "60924f345e1f27ab054efcd37fe9fce9deb7ad8b332f6ee5aaf0e34904224fc2",
+     "exit_sha256": "dae12a8c416170926992d029d504cc006ffe266bbc16e1e5140ec0824ce53fe5",
+     "external_requests_total": 0,
+     "id": "b13-f00a56c-state03",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 4,
+     "source_capture_sha256": "8fb53776ff98c3130ba139de7a9d10295b83e85c3af03a68f664d10369cc87c7",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 85,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "ec897afe0e9aea8f02aa4ff442af2028d3a0c31fc1a9120c413c59d3769d8ee1",
+      "script_size": 2031,
+      "type": 1
+     }
+    }
+   ],
+   "file_offset": 42348,
+   "name": "sub_1516C",
+   "subsystem": "Scripting"
+  },
+  {
+   "backend": "fequiv_rt",
+   "binding": {
+    "file_offset": 42667,
+    "sha256": "f811559a77c8a6d123549910330844e63f61f10dd44e4a74454a0f8d30a12a5c",
+    "size": 55
+   },
+   "cases": [
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/85f27b858a41bc20aa4ce0cc8c4c2bb471843eda1caea1de1976dbfaff51781d/payload.json",
+      "sha256": "85f27b858a41bc20aa4ce0cc8c4c2bb471843eda1caea1de1976dbfaff51781d",
+      "size": 7049
+     },
+     "entry_ram_sha256": "a2365305603255b4b7922fde6d0c08b8373159d53f3c7775fe22984467e09c79",
+     "entry_sha256": "1619e020112243393addb2b3027f4b1048caf503b9fcb0470cc667c102106d7c",
+     "exit_ram_sha256": "c73ce513d5570f4a33594c931f3dc9304262225fda034402fa3e2c5ec249fe20",
+     "exit_sha256": "dde3ec624a5c066e70c9b7e27ec2a1ec7eaa61d88ed57145f610029dd08dcbea",
+     "external_requests_total": 0,
+     "id": "b13-f00a6ab-state00",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 32,
+     "source_capture_sha256": "f63b4beab8b6b0778e6c4f7d5946056548746965cf32607bbb14fec92e438992",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 24,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "f9cde0c2a70e7a3200dc3ed61f3e1dad291549075c2a56bd0cb7945e4810cde4",
+      "script_size": 3306,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/688c613f05553dde3945b25acafb2b96857c44d10afddf8f702ad2391c61394c/payload.json",
+      "sha256": "688c613f05553dde3945b25acafb2b96857c44d10afddf8f702ad2391c61394c",
+      "size": 7019
+     },
+     "entry_ram_sha256": "9da9c0cfd6e4d939f03cda5cfb5060f406a40ee7d8759e24e13c3948ae64ba97",
+     "entry_sha256": "aad7da58f1cbb01278ef7dfdadc94a57cccfcb47b3da69114b62720142b24474",
+     "exit_ram_sha256": "00aa0f2b4454a1bb218bfa947846b171d8b1dc20c65d7fd80b4e2a410cd1a439",
+     "exit_sha256": "dc613245fdf6cb1de73bdaee7c5b97b67dbf61e069831cf6e3a389e3d825c712",
+     "external_requests_total": 0,
+     "id": "b13-f00a6ab-state01",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 32,
+     "source_capture_sha256": "0e5c6a386a9311aff073cf8d9d0cbd5b757cb22f107b19078bbed041b909e4c4",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 116,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "c1110e4c3a011b2c92b93c8e313eb2312447de632a387ea2e7a7be273b2b2591",
+      "script_size": 6915,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/764d8e1b28ace5c479788df90ea07db6b0905b5fce1720fac0ee8067cf85611e/payload.json",
+      "sha256": "764d8e1b28ace5c479788df90ea07db6b0905b5fce1720fac0ee8067cf85611e",
+      "size": 6996
+     },
+     "entry_ram_sha256": "d092b7cc1096197cc4c34830cf6548b66aeaafe59f025238fb5ce93699ebd1de",
+     "entry_sha256": "a2d7cd2adb1abf4f5be25285bfe796a0857e06e6369ee38cf63ac6ea692b6c24",
+     "exit_ram_sha256": "04cf1c1a4d0c88386143b58cccffbe935785d8bedb16bd85d4b20ce6fc64c26c",
+     "exit_sha256": "a186b95afbc822ae5fdf128a817fbac313a91fa22f0b48f9ae697909f961c6c0",
+     "external_requests_total": 0,
+     "id": "b13-f00a6ab-state02",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 32,
+     "source_capture_sha256": "ddd4dcc32d0af38c624b3d0bd18a7f88dbdbfdeb1e54be261a3c95d58ed327c7",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 159,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "041292efc7a21fb93789e20476472d82f158c2e24f5c3b0bd66c427f023385f8",
+      "script_size": 3831,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/53bb6562d8a9192686c35c29e435244fa9abbe9a75b2aee6a4356f63f7deb121/payload.json",
+      "sha256": "53bb6562d8a9192686c35c29e435244fa9abbe9a75b2aee6a4356f63f7deb121",
+      "size": 7004
+     },
+     "entry_ram_sha256": "22aaaf8738d0a318c6e6a116d0da98665464013cb6c83af1cd55ea6a6bbe61cd",
+     "entry_sha256": "4f48d2182386b9b8dffe94649ff95e62a095256ee654a3619ffc5172879f9ebc",
+     "exit_ram_sha256": "5c8d2e0875e1220e0344ad7de4e41819558fcec71946ea3a4135ed829c0398be",
+     "exit_sha256": "94f5c859e117f33ccfa8a673885d2c6a8fa422e70410a3264de7af0248e1c7a0",
+     "external_requests_total": 0,
+     "id": "b13-f00a6ab-state03",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 32,
+     "source_capture_sha256": "a9c9e1a3acc440228557140a932c4cd50c03f5d95360976dfca6c437ff5ab511",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 24,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "f9cde0c2a70e7a3200dc3ed61f3e1dad291549075c2a56bd0cb7945e4810cde4",
+      "script_size": 3306,
+      "type": 1
+     }
+    }
+   ],
+   "file_offset": 42667,
+   "name": "sub_152AB",
+   "subsystem": "Scripting"
+  },
+  {
+   "backend": "fequiv_rt",
+   "binding": {
+    "file_offset": 48029,
+    "sha256": "abb6968a92ea3c30248de25464c15e5194e779d7b8c9f19e07a52e0a70865b75",
+    "size": 51
+   },
+   "cases": [
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/5053a4775884f22df73d08eb11968980b50a97c96f222702a83b19bb0d4b14be/payload.json",
+      "sha256": "5053a4775884f22df73d08eb11968980b50a97c96f222702a83b19bb0d4b14be",
+      "size": 7069
+     },
+     "entry_ram_sha256": "9666a9817b546ddb51c40ef490362ba19cae0e9bb622a17351a8cf4c0a989688",
+     "entry_sha256": "f555f6caeb874d659403f7b8346b5c55f7c10aa507ec0164f006a69cae414fe4",
+     "exit_ram_sha256": "67334a89844d46df2e77b68e7906d748b6b99a63441d1f76bbb12801ecdc593a",
+     "exit_sha256": "563393c91984bc2d4d976ff9003259fa3d16c424a9cc91ba37506494cfebd0b6",
+     "external_requests_total": 0,
+     "id": "b13-f00bb9d-state00",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 30,
+     "source_capture_sha256": "28982c1411c695a7da5d2b04997c036b8c2495229a5e1b34ad6067bca01401a2",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 29,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "eb908dad67be3d10f2793defe345d15b0bd3aeab39bc23360cc5e9e139f3b53b",
+      "script_size": 5277,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/8f3f0c96c5165c4a6c19fa1a82ebe7d8260070240319dd2b45d7b2611152d859/payload.json",
+      "sha256": "8f3f0c96c5165c4a6c19fa1a82ebe7d8260070240319dd2b45d7b2611152d859",
+      "size": 7039
+     },
+     "entry_ram_sha256": "add8f2aedd0f31654cf9c53c6811cb4f3ee2e5f1a554504f386869b43ab645ac",
+     "entry_sha256": "c04f5154cf7602884bdaa048190b3f46d4d2eec77b8adecb03f0740c54e70704",
+     "exit_ram_sha256": "974d6547f0858909a7c500e3bc92b716e177395662909cd922995e1ce7fdef3d",
+     "exit_sha256": "e3c6002c84155c4e3ce170fb459d7bebfd51df2780cf8c4fed7b1b195c3957fa",
+     "external_requests_total": 0,
+     "id": "b13-f00bb9d-state01",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 30,
+     "source_capture_sha256": "9da28a4f948ae82de08c6191bd859710ab48e4b73475cfd53088df7f4c59c59d",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 109,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "df9be4025e7d14e79abe794e08e65a3e3d881cf3fdb8b87f3099bf1d7751cb24",
+      "script_size": 3888,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/20db07515fb19c486b219c8eff832fda1a95c753a2aabdde67fabc106faf7462/payload.json",
+      "sha256": "20db07515fb19c486b219c8eff832fda1a95c753a2aabdde67fabc106faf7462",
+      "size": 6989
+     },
+     "entry_ram_sha256": "88754fa9a31287c6b8f31c61cdaa10e3ddec3ac4ecc80696af107497cd106ea1",
+     "entry_sha256": "31d86df35483788743858c483e65d498f42238285994ef50bc4a693ef93b9bb9",
+     "exit_ram_sha256": "a9f65e64d99eea6096a71c8cf6a20088bc2cf51eb087f9c5588e779d4b67fe5a",
+     "exit_sha256": "94ca444fb013a2bce560a969f7e6cc6e8501127758f44971033c703b3eb2387f",
+     "external_requests_total": 0,
+     "id": "b13-f00bb9d-state02",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 30,
+     "source_capture_sha256": "826852af696e9e5f2b9fa908f131c384594f48bbb7a6471894ce04376b5001b5",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 114,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "2416c553b6d939585046c38a619fdfa4f4aeb38b9a3ab19879a0224aa95f6e2e",
+      "script_size": 3280,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/7d7054c264330aa1d940bab9bfbe201c2e7b3ffed65c7f765cffbe2a084b4276/payload.json",
+      "sha256": "7d7054c264330aa1d940bab9bfbe201c2e7b3ffed65c7f765cffbe2a084b4276",
+      "size": 7044
+     },
+     "entry_ram_sha256": "36ac3c42e7d174120d210650fb5fe70ee402662f4d8591fba34f658dfebcbda0",
+     "entry_sha256": "cdfcbc96ee80a9263e3dddef6540fd4c958f07282d082bb4c662cddd5368abb3",
+     "exit_ram_sha256": "98420526c5c2a801ff56361121eb589f7900276d1809a5e8747ae95b544337eb",
+     "exit_sha256": "f39f5d51ddf216b8cc84175fa8de22d683805d1e529be049a11ae2adec1fbf3d",
+     "external_requests_total": 0,
+     "id": "b13-f00bb9d-state03",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 30,
+     "source_capture_sha256": "a023789b02af9b0a4597b6ee4b2fd0f3864db4999b14733d75da2ee55baefa0c",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 119,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "11153a720bc0996d9122ab6477f82f3645fdfba4a794f9e31b2ba02cdb079a07",
+      "script_size": 4639,
+      "type": 1
+     }
+    }
+   ],
+   "file_offset": 48029,
+   "name": "sub_1679D",
+   "subsystem": "Scripting"
+  },
+  {
+   "backend": "fequiv_rt",
+   "binding": {
+    "file_offset": 48194,
+    "sha256": "bdb8c2580c7aa66a3ddc148218c3efa910c52fc10e745d7f013e7e0969612f49",
+    "size": 41
+   },
+   "cases": [
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/103892a8e9ef638881a373f17a4eabb54966c7caf2f9dddcbc18a02d7f57a926/payload.json",
+      "sha256": "103892a8e9ef638881a373f17a4eabb54966c7caf2f9dddcbc18a02d7f57a926",
+      "size": 7035
+     },
+     "entry_ram_sha256": "7286f092a428911d458074d3f481de478d61e0877a0f8f953858b44caa53384a",
+     "entry_sha256": "07ea09080192e662a9f96d0b3149707bc1ed03f71a90b915ffe2e137fb7fa75a",
+     "exit_ram_sha256": "dc9b7f7fe2c49374a18c33522cfd12be94f91f8869980a4c4bc715bfab926302",
+     "exit_sha256": "6ba5f0af27e593aa4ea57d27b2de988557bcf59abced9d4a9bbc7a645189cd4e",
+     "external_requests_total": 0,
+     "id": "b13-f00bc42-state00",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 32,
+     "source_capture_sha256": "c2fc10c0f37e93b29c541adb41636360ac2a10ce22f022ed0ca39e38402c2696",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 24,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "f9cde0c2a70e7a3200dc3ed61f3e1dad291549075c2a56bd0cb7945e4810cde4",
+      "script_size": 3306,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/d0cd3aaec7086d432a164bc2890a8a827a0ec6a7fab1b6601ddc33a4c05fe251/payload.json",
+      "sha256": "d0cd3aaec7086d432a164bc2890a8a827a0ec6a7fab1b6601ddc33a4c05fe251",
+      "size": 7878
+     },
+     "entry_ram_sha256": "3c8b1cd301d49ceff58a67d2bb5bcd91c7f36508b428c1a1f421cf2981cb25f5",
+     "entry_sha256": "ab7422349ec6674c7f868770b7cdb6cace110cb3f77a36dff07069132c670c68",
+     "exit_ram_sha256": "20bb9f89c24564dd3f7bdeb17fe0c3254053620c3ce3ccb259b80d698c74a566",
+     "exit_sha256": "dadb480807ff66f9e7d148dafb3e5bc5e0f7053f190330562ee18576f2154126",
+     "external_requests_total": 0,
+     "id": "b13-f00bc42-state01",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 157,
+     "source_capture_sha256": "d7133ab98a5ca77ae3e8d83ff7fe3bed01252d87a8c03d7ec5958fb7582c1963",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 55,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "1a8dbe8acc7c9e5ec4fc6e5702af1d26fd2bd7e1ca04458544e29d6c497b4622",
+      "script_size": 2692,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/6cdece0aa6888a65eb8896b185990433a6ea7efe5accf69083b56e97bc7c5fba/payload.json",
+      "sha256": "6cdece0aa6888a65eb8896b185990433a6ea7efe5accf69083b56e97bc7c5fba",
+      "size": 6966
+     },
+     "entry_ram_sha256": "e8cc4007ac2789314cc6471cb400c6cae775d711bb262f73bd0466d25ae4ee04",
+     "entry_sha256": "a0c649c379ce4ff74549b1102992320e02c9e21b581c6676528e26b1684587d4",
+     "exit_ram_sha256": "bc8dbc8f638763058f9fbdab3c584454eb756f16fa2d61331931b07d436ec8cf",
+     "exit_sha256": "4aeef12a0d42f8bbb178b49c4a2fa43cb4474dc8e230d1e7b76cc12910f66701",
+     "external_requests_total": 0,
+     "id": "b13-f00bc42-state02",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 32,
+     "source_capture_sha256": "96d98daf6b319617b454508ffe6e601be50ae2430ca7b9559954c44ff64c29bb",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 24,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "f9cde0c2a70e7a3200dc3ed61f3e1dad291549075c2a56bd0cb7945e4810cde4",
+      "script_size": 3306,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/b39ee1c45ed05ab1f48cb92e357655ea2751cc2cab0c5937dc48b358c8900b1d/payload.json",
+      "sha256": "b39ee1c45ed05ab1f48cb92e357655ea2751cc2cab0c5937dc48b358c8900b1d",
+      "size": 7854
+     },
+     "entry_ram_sha256": "049509e0cb7beb0802c092ffd8400a88278b5c70416ad9faaf842061748695d5",
+     "entry_sha256": "db7580ab58ccc2dcddc9aa7d1222433390a3a20bb2571aff41261074aa3f2058",
+     "exit_ram_sha256": "b244e0e9e6218aa90a749188ce6eca1c323f16499139d640dbf71605a655ad1f",
+     "exit_sha256": "26eb9a2a4d0b0108c360dc9623936acdb4ed652ae66e8dc8df48f55305608370",
+     "external_requests_total": 0,
+     "id": "b13-f00bc42-state03",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 157,
+     "source_capture_sha256": "f50d68d8fe97672760f3de42b93314168c08c8866351ab534f34084313bf9bff",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 55,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "1a8dbe8acc7c9e5ec4fc6e5702af1d26fd2bd7e1ca04458544e29d6c497b4622",
+      "script_size": 2692,
+      "type": 1
+     }
+    }
+   ],
+   "file_offset": 48194,
+   "name": "sub_16842",
+   "subsystem": "Scripting"
+  },
+  {
+   "backend": "fequiv_rt",
+   "binding": {
+    "file_offset": 48235,
+    "sha256": "dff9461d7c6c398e74ef7e414f7367659b568613518797dcbc0db01d8a26dd11",
+    "size": 41
+   },
+   "cases": [
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/7538dc03627e484be29640936da6a17b8736be12b6dea7e1fc97453e167c0aaa/payload.json",
+      "sha256": "7538dc03627e484be29640936da6a17b8736be12b6dea7e1fc97453e167c0aaa",
+      "size": 7069
+     },
+     "entry_ram_sha256": "bafddca50dcdd7399fa3e6c216d9a58ebd620a8faeafd00f5ca4c6ecdc040ff8",
+     "entry_sha256": "2edaaff9eaed6b5e3e1e660cebb6449baa8e2a7e44cb35f9aa178e6ad6d0ebd1",
+     "exit_ram_sha256": "ff8ab81466d9af709c4350824ed5f8478ed762b1a6f2ea6fbc6a599de3766da6",
+     "exit_sha256": "c2777bb1d5f20f5f1900092d6f744b2bd1256f519d76c270396ccc8c77b58daa",
+     "external_requests_total": 0,
+     "id": "b13-f00bc6b-state00",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 32,
+     "source_capture_sha256": "672cddfc6140c36d56349748a70579d51a7f115a428713f667239377944bb856",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 65,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "8c15013667542635e01472ce6ab5cef0a186d8b18c2e778fc81a22c889e0161b",
+      "script_size": 3158,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/810020f9ebd82b015eaf3e2d21bb0c844c69d6fd7b49bb55c3ef2fb342001db5/payload.json",
+      "sha256": "810020f9ebd82b015eaf3e2d21bb0c844c69d6fd7b49bb55c3ef2fb342001db5",
+      "size": 7035
+     },
+     "entry_ram_sha256": "7125836b0ec44ec151af47d81f1af13a66684a0499800a831da84724272b0e8f",
+     "entry_sha256": "768005ac278069e936bc5b626787d5a739f285f13eaedc028f9335012361dde9",
+     "exit_ram_sha256": "2b9052bb943fef68449b7c3e4ff136c72bf8d59ea9dd1880c2c678a882fab0c9",
+     "exit_sha256": "273ee511d7fcf9ecf614ec1bfc576f7a5d5617dfa1004cbea1e99f1092cf1145",
+     "external_requests_total": 0,
+     "id": "b13-f00bc6b-state01",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 32,
+     "source_capture_sha256": "83acb92681b55678f3f30d28280c6b46044af3ec5323eb2319fd51c7094752f9",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 152,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "960ccb1563c207c2c66b881bfdd46a0f6a2bcc6317a6c0b2c69a48b5a3e7cc1e",
+      "script_size": 2112,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/ac01d1cbd300d0d861d3f785b7eeb56e4475036c47641837c9042072626a39a7/payload.json",
+      "sha256": "ac01d1cbd300d0d861d3f785b7eeb56e4475036c47641837c9042072626a39a7",
+      "size": 6969
+     },
+     "entry_ram_sha256": "d8cbdb375064aaf3cb8d9654f9161c8142408a6d3bf898da70f33be46ba6cec4",
+     "entry_sha256": "52dc789332a2df3559cd88be9271ac890193000d9e5421fa7a2df76185ddba70",
+     "exit_ram_sha256": "59c10a5c96a0f72c2c1ed954c2971f91d47641b39046bca71a6da7fa52d6f773",
+     "exit_sha256": "7670039ba732e07d33498bec8e43ad03c6047588f03dde6113778936c016e0a3",
+     "external_requests_total": 0,
+     "id": "b13-f00bc6b-state02",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 32,
+     "source_capture_sha256": "adc6aa9a89fcf0239a6110a843b5fdea6fd11adadc0e4188c911bb1ef2d8712a",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 65,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "8c15013667542635e01472ce6ab5cef0a186d8b18c2e778fc81a22c889e0161b",
+      "script_size": 3158,
+      "type": 1
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/f4f282d282e1f3a9e2d83049aaa55d76debfa8087ec5121eacd711d20792bc8c/payload.json",
+      "sha256": "f4f282d282e1f3a9e2d83049aaa55d76debfa8087ec5121eacd711d20792bc8c",
+      "size": 7047
+     },
+     "entry_ram_sha256": "17e2e3f7b40a270abdc3ab351b077b3ad93f0756a8d75927d110c1ba41effd51",
+     "entry_sha256": "f7ac6247fd706a9c11213d6e87c8ea6d3eddabbd05c83077be8f568d665f616d",
+     "exit_ram_sha256": "209199847a3e2801ad6db0ec94acf7c9ce1aef0dfe816c34ef14fda0663ac939",
+     "exit_sha256": "64cc09c55ce4aa7ecbcd3bc0d73e995835ef7e705e867353d25b5b4c96c5c924",
+     "external_requests_total": 0,
+     "id": "b13-f00bc6b-state03",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 32,
+     "source_capture_sha256": "83acb92681b55678f3f30d28280c6b46044af3ec5323eb2319fd51c7094752f9",
+     "source_record_offset": 983575,
+     "status": "ret",
+     "vm_input_proof": {
+      "all_cached_script_bytes_observed": true,
+      "chunk": 152,
+      "fully_observed_vm_fields": 70,
+      "layout_sha256": "7c5c61c42c1a14608289cabebda126ab82f98eace18eba6e29bd2edc73cc8c0d",
+      "load_segment": 2064,
+      "script_matches_player_archive": true,
+      "script_sha256": "960ccb1563c207c2c66b881bfdd46a0f6a2bcc6317a6c0b2c69a48b5a3e7cc1e",
+      "script_size": 2112,
+      "type": 1
+     }
+    }
+   ],
+   "file_offset": 48235,
+   "name": "sub_1686B",
+   "subsystem": "Scripting"
+  },
+  {
+   "backend": "fequiv_rt",
+   "binding": {
+    "file_offset": 491712,
+    "sha256": "a128d1c3a3d59f7ea680b1920ee829a393b34e58f88d98d210e898efab4b5fe4",
+    "size": 14
+   },
+   "cases": [
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/1823fe2313b907567e7316bac6114dc9537736ae3e67a1d951fdcb8963ab45ac/payload.json",
+      "sha256": "1823fe2313b907567e7316bac6114dc9537736ae3e67a1d951fdcb8963ab45ac",
+      "size": 6270
+     },
+     "entry_ram_sha256": "80df42ad43a00b40820cf366529090b32d9e0de03538011f16399126e673bef0",
+     "entry_sha256": "05a2a24549b0fbc85760959e2b9adce27e604935a84394b88eb55330e68d2cd5",
+     "exit_ram_sha256": "8f8a08ad10b25026fb82ac8298135d294335d7dab30f060a276b1cde91d1349b",
+     "exit_sha256": "d06484121701d8fb316c0dba89e5e126b1bde9689e2a0ab24414f322a23fd6a5",
+     "external_requests_total": 0,
+     "id": "b13-f0780c0-state00",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 0,
+     "source_capture_sha256": "93e25b7e53124e4c37f748f249bf36152d11fa4e39b63c6bbd7ebaf67293f009",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/2bae7dd3a54958f59ae73c57ca8d4a30748ebdaa7e953d9a49c31fd0b0bd81c2/payload.json",
+      "sha256": "2bae7dd3a54958f59ae73c57ca8d4a30748ebdaa7e953d9a49c31fd0b0bd81c2",
+      "size": 6249
+     },
+     "entry_ram_sha256": "008ba2e3558558015aee3b51c08864338b24c7279838cd72f9b9b6ec5ea4df17",
+     "entry_sha256": "4cd46bb3f80a25ab1646c4d764eb12c96acb1c93a74972d1fb6da06f2b4d8290",
+     "exit_ram_sha256": "0b5f13c54ae00226bea7b4f871452db8fc8a0e565f8ae70839915026610bbd05",
+     "exit_sha256": "841bcf4fe1e3693c72809301d5c5dbeb51c95fe3ff597f7cd6db649d290a5d59",
+     "external_requests_total": 0,
+     "id": "b13-f0780c0-state01",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 0,
+     "source_capture_sha256": "bdd81d96831ec97bbf0c83712e153dfe0ef064ee75d380fbfe9b008f34a32130",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/74e10c7cb0f16cdd8f7cdf698ddb9f7b666c5b0e695753cd3cd02dfedbd15db2/payload.json",
+      "sha256": "74e10c7cb0f16cdd8f7cdf698ddb9f7b666c5b0e695753cd3cd02dfedbd15db2",
+      "size": 6337
+     },
+     "entry_ram_sha256": "2cac7e72b8bb769d39d9101927b0e622af2afc2bfa9cd27706e7596d95ac4baf",
+     "entry_sha256": "0caabee54b3a40026fae008044e5b646c520b4efb99baa395e9c063152e5d226",
+     "exit_ram_sha256": "e3b6a2f35ed3a27ee97e22f3fe82707066678616618b94b68abb431f65171be1",
+     "exit_sha256": "02a1a6a9928526a01e276ebf30d20828e4f3ab00728a0aae6679861765c8ba21",
+     "external_requests_total": 0,
+     "id": "b13-f0780c0-state02",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 0,
+     "source_capture_sha256": "fd55285a22bb7489744a3104013b09307d6ab7acff8b6fcdf25c99e804d93cf4",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/a6b5d710d3d27f7e5299098c628369a6491443e0f308b1ced5e4601b54ea181e/payload.json",
+      "sha256": "a6b5d710d3d27f7e5299098c628369a6491443e0f308b1ced5e4601b54ea181e",
+      "size": 6218
+     },
+     "entry_ram_sha256": "251579a7d3a000ddbbeee5a9b4045bf61f52c92216d5bf4b511f2db3004bd21a",
+     "entry_sha256": "ace33e73d1594f33e7e970269e46a5ac7ccb482197bf893d01b6a0053dfee973",
+     "exit_ram_sha256": "50fb4a8533fee9fc18069ab8829bcd86eda3bc242c24900273129b8850d167a5",
+     "exit_sha256": "b380537f79ad5ddfc2c25ff40198952bb28b35a5a370b30edf8c0f2177e09e33",
+     "external_requests_total": 0,
+     "id": "b13-f0780c0-state03",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 0,
+     "source_capture_sha256": "fcea149f32343d81eb9b5e37024caa3717e847a615abf9e0a3489dce1f0a3d90",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    }
+   ],
+   "file_offset": 491712,
+   "name": "sub_80560",
+   "subsystem": "World"
+  },
+  {
+   "backend": "fequiv_rt",
+   "binding": {
+    "file_offset": 525295,
+    "sha256": "a69a9a7f67786b2178b24d2df3718e4efa358ed3245504600db11df2663f8c36",
+    "size": 27
+   },
+   "cases": [
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/2a1083edf90ef3b834c193493e5673933c714da24073c12caedad964ff9a67ed/payload.json",
+      "sha256": "2a1083edf90ef3b834c193493e5673933c714da24073c12caedad964ff9a67ed",
+      "size": 7148
+     },
+     "entry_ram_sha256": "29a84a1c60775a860d6db70f6cba3f290e924a68dbfeadb0f47cfc53ace5f2c5",
+     "entry_sha256": "07268b158a635953237c0bb0d7b6e15b8c75ab3152c2e9ed2dcb019db3c0dfa9",
+     "exit_ram_sha256": "4cc08eecc801550581761ba52d439f871e763d3b07c6d8a93fe8062fc5a1e028",
+     "exit_sha256": "db29e771dcb39c5fce2ee78f6e0a02170dfd2d4efbcc8e9fab27a81f2dbe14af",
+     "external_requests_total": 0,
+     "id": "b13-f0803ef-state00",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 10,
+     "source_capture_sha256": "8674fe0a5ccb7e7d3e46a5964c84509fb073eec54424012aea3408dd8c64938f",
+     "source_record_offset": 983540,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/676fbf53a4c9ecc48cb5ca8f2d63128f21e6a887eb218ad7b53abf8581c0c8bf/payload.json",
+      "sha256": "676fbf53a4c9ecc48cb5ca8f2d63128f21e6a887eb218ad7b53abf8581c0c8bf",
+      "size": 7057
+     },
+     "entry_ram_sha256": "ac9716ae77af33076dcc3e84214895b029a30055dbf8e35ff30516a5040c83cd",
+     "entry_sha256": "7ca8588778e9b003c1c4a09decbbc9e9e6b1a28141f698923a4a2253e28a7ba4",
+     "exit_ram_sha256": "b361ffc0f91eeec73811d5e8105b164a8e35381563287b1e51d1221bc7241548",
+     "exit_sha256": "b624666cf98e98e5438175ad83dede5fa709a4dcfae7642da986dbdcbc76ff00",
+     "external_requests_total": 0,
+     "id": "b13-f0803ef-state01",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 10,
+     "source_capture_sha256": "1510242cf462754985250d76b748984ada911bd866eda8808d9e4fffaebceaa5",
+     "source_record_offset": 983539,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/2263f682cde4e43d0068ebf3a4a27e2640d34926735cd4077acb34727beef584/payload.json",
+      "sha256": "2263f682cde4e43d0068ebf3a4a27e2640d34926735cd4077acb34727beef584",
+      "size": 7280
+     },
+     "entry_ram_sha256": "9dc8e7ddf738225015a3a04ae640d7d3cc8f94e7c8d11b98d629301b642d28b1",
+     "entry_sha256": "9b43ff773b0c81fcf8231dbab48f1093c8e38209983a3b280ddc9dfaf2df20b2",
+     "exit_ram_sha256": "1d28344df13f3fe039fe9d20972b5605fa991a420617bcd49782204f77e9c1e4",
+     "exit_sha256": "9ef53a8de1d6ad166b900a65c18ca3694b7b3a2ccb70ba9112f2e11198aef670",
+     "external_requests_total": 0,
+     "id": "b13-f0803ef-state02",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 10,
+     "source_capture_sha256": "73fd6e12da377819e503ececcc366c3ff35dafd8e0e3f35439d417d812cb52b1",
+     "source_record_offset": 983575,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/e83d003dbe8aa31cad4a7e893bd0f57f5ccbc98ef379b478c3a5e24bd002f168/payload.json",
+      "sha256": "e83d003dbe8aa31cad4a7e893bd0f57f5ccbc98ef379b478c3a5e24bd002f168",
+      "size": 7098
+     },
+     "entry_ram_sha256": "85eea77b4480e790083ff5c296054b44569f9397fde8f46a0c5a2c1ac095f431",
+     "entry_sha256": "bf07665f2c8d434ad9b452c88b56c57bb4d7030cc92b6ebd213ce9c47c2dc576",
+     "exit_ram_sha256": "a3180224327b50688f5bec16596e28ad9c5e3352cbf8bb6d9f660d50ed25e6fd",
+     "exit_sha256": "92bb0bc8b11e905f0daeb5027970ae0f3213a76e210e3da149fab1f0407824f0",
+     "external_requests_total": 0,
+     "id": "b13-f0803ef-state03",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 10,
+     "source_capture_sha256": "04ff34710675e3fd30e850246547be2b4e8d538bd1e22beb4c94dd1a83c4162b",
+     "source_record_offset": 983576,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    }
+   ],
+   "file_offset": 525295,
+   "name": "sub_8802F",
+   "subsystem": "World"
+  },
+  {
+   "backend": "fequiv_rt",
+   "binding": {
+    "file_offset": 525322,
+    "sha256": "ddab3c8aa3194c5e5cf7071f436047f449b769f73d647b1ec34a2467fe435299",
+    "size": 27
+   },
+   "cases": [
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/9e63e7eda8aa2e189d1ea499a45f50f9736051fad8ea1c2e30a613d5cac5bc9a/payload.json",
+      "sha256": "9e63e7eda8aa2e189d1ea499a45f50f9736051fad8ea1c2e30a613d5cac5bc9a",
+      "size": 7170
+     },
+     "entry_ram_sha256": "29a84a1c60775a860d6db70f6cba3f290e924a68dbfeadb0f47cfc53ace5f2c5",
+     "entry_sha256": "8789614e82484e3e5165f3f8a35b40ec856077a914eb9ce5380ece81e57362af",
+     "exit_ram_sha256": "821782f98505a20991a57f1e7915faa6747ba41ac64e2054659ea365ac38600e",
+     "exit_sha256": "e959f757d339389248ae84f1bffd68d7488e41fb6451c861f125bd4c1735bba3",
+     "external_requests_total": 0,
+     "id": "b13-f08040a-state00",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 10,
+     "source_capture_sha256": "711f4f2d06e3197ab46b5620b09fb6051eea96cce9dc65dc3364c19f4d9c37c1",
+     "source_record_offset": 983540,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/85ba0a5c39140c6aa7bd70c093f6229cf273fb14a8a1aeeee6f1bec242b8ab4d/payload.json",
+      "sha256": "85ba0a5c39140c6aa7bd70c093f6229cf273fb14a8a1aeeee6f1bec242b8ab4d",
+      "size": 7079
+     },
+     "entry_ram_sha256": "ac9716ae77af33076dcc3e84214895b029a30055dbf8e35ff30516a5040c83cd",
+     "entry_sha256": "2797f842c25afc05656012dd0d585df111e619074bc12a3cd5086140dd1cbd7f",
+     "exit_ram_sha256": "8922393aaf8d42d09ad81cd69618124d31d2712bfa2ed6e30b9ef952247c6f86",
+     "exit_sha256": "ef89cb7037fc50095e491f380f977cdabbc6c0827c3ad13a0fdb2c7cbce02e79",
+     "external_requests_total": 0,
+     "id": "b13-f08040a-state01",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 10,
+     "source_capture_sha256": "135fcf56f038863cc640b0b969d02028a5a855946c0f5caef4bb6001a5f4d967",
+     "source_record_offset": 983539,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/899631cb8897e724f4f9d586725679bd713898922ab7283353cb0a874509f48b/payload.json",
+      "sha256": "899631cb8897e724f4f9d586725679bd713898922ab7283353cb0a874509f48b",
+      "size": 7280
+     },
+     "entry_ram_sha256": "9dc8e7ddf738225015a3a04ae640d7d3cc8f94e7c8d11b98d629301b642d28b1",
+     "entry_sha256": "e2fca6d8c542ddae0f0c67c175c9f9362dbe18a36a09f325ef7f5a3b873a477b",
+     "exit_ram_sha256": "591d6ac359328798c02cda94d7e200e1bdc6345150f2ae01a8bb4389cf5f8582",
+     "exit_sha256": "96a415a37a8bf1d9a0b6bb450a2c9d143fe7d0038ab8d47a63ad8ffb731bf883",
+     "external_requests_total": 0,
+     "id": "b13-f08040a-state02",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 10,
+     "source_capture_sha256": "3530edecdb7c91e8387a4b6161447916dc0eda95da6dc835eece7197d6a9bd2a",
+     "source_record_offset": 983575,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/8c02b8c4d2e4835f01fbc395c78e09cffbf4a0c89ab25db0555262c0ca2aabbf/payload.json",
+      "sha256": "8c02b8c4d2e4835f01fbc395c78e09cffbf4a0c89ab25db0555262c0ca2aabbf",
+      "size": 7121
+     },
+     "entry_ram_sha256": "85eea77b4480e790083ff5c296054b44569f9397fde8f46a0c5a2c1ac095f431",
+     "entry_sha256": "fd85879d47337183f0b9df9ffb3c1ce459524a62e1f4964263e0c944cb7b331d",
+     "exit_ram_sha256": "7db0fa01dc245943d8db0daa1167dbe9c6d6eb3679fa7ed301b31a9205715f0e",
+     "exit_sha256": "e97876f7a3617754fc0942da1c387c19c3bcb70b4c05b2ac95810ca971f1d0f3",
+     "external_requests_total": 0,
+     "id": "b13-f08040a-state03",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 10,
+     "source_capture_sha256": "1e4d31f417f88fed0f8aa8239a542c732e5fb5b29d950949490ec6f6d003ef7c",
+     "source_record_offset": 983576,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    }
+   ],
+   "file_offset": 525322,
+   "name": "sub_8804A",
+   "subsystem": "World"
+  },
+  {
+   "backend": "fequiv_rt",
+   "binding": {
+    "file_offset": 525730,
+    "sha256": "ea9a1a8ea66c96b8c3e28e9714bb77fbb6ebae610b96acc793f254ffd717de00",
+    "size": 203
+   },
+   "cases": [
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/5cbec869357d93a7c5545ec24aa2769d05f66efc3a010ee7447c9c9ffb319601/payload.json",
+      "sha256": "5cbec869357d93a7c5545ec24aa2769d05f66efc3a010ee7447c9c9ffb319601",
+      "size": 7134
+     },
+     "entry_ram_sha256": "75880a504cbe1f833001fc5b0cd09ea934390a07cd2861c4f9eb0512866a90a2",
+     "entry_sha256": "6d5afce692dc0885bf5f54643fa28fee73062a7c4cee8f9db92c52e5ae442655",
+     "exit_ram_sha256": "4cc08eecc801550581761ba52d439f871e763d3b07c6d8a93fe8062fc5a1e028",
+     "exit_sha256": "1ba195da9b84c8328f35bfabd510bf16e06e4f176e3adee41daaebfeaf68ef7a",
+     "external_requests_total": 0,
+     "id": "b13-f0805a2-state00",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 10,
+     "source_capture_sha256": "8674fe0a5ccb7e7d3e46a5964c84509fb073eec54424012aea3408dd8c64938f",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/ab3e1be8b3613fe1df66da46f8b891a7d7dc0c59629cc9f535cd92db4cab3ce0/payload.json",
+      "sha256": "ab3e1be8b3613fe1df66da46f8b891a7d7dc0c59629cc9f535cd92db4cab3ce0",
+      "size": 7043
+     },
+     "entry_ram_sha256": "9124ee6c441563810f55567a31c1ead85cf565f72a68ee3faf6b6b15a6d25bf1",
+     "entry_sha256": "7d41066cb3f0c52f135a9ba9d587fa0e14f9f199aea47b9366bbec7fe7bbaa3c",
+     "exit_ram_sha256": "b361ffc0f91eeec73811d5e8105b164a8e35381563287b1e51d1221bc7241548",
+     "exit_sha256": "a16362464b5702a583054626f296eae6d9958fd11eeb2697b13d34ac10806bdb",
+     "external_requests_total": 0,
+     "id": "b13-f0805a2-state01",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 10,
+     "source_capture_sha256": "1510242cf462754985250d76b748984ada911bd866eda8808d9e4fffaebceaa5",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/17ab92fbac499b236b10f1a0fab9e4816519dcb74dd3d57020710795fec29d8e/payload.json",
+      "sha256": "17ab92fbac499b236b10f1a0fab9e4816519dcb74dd3d57020710795fec29d8e",
+      "size": 7266
+     },
+     "entry_ram_sha256": "defd99519bcc33ab32161bd20646c43e096b164cfab658167943979c55b26c0b",
+     "entry_sha256": "1bccad6279d73e456000a4d491a6bd22914bf2e60c10487077530401c8c09a62",
+     "exit_ram_sha256": "1d28344df13f3fe039fe9d20972b5605fa991a420617bcd49782204f77e9c1e4",
+     "exit_sha256": "d79dbeefa05978949d624d17ba40d2079569b005e80a5f1ae8bf6875331442e7",
+     "external_requests_total": 0,
+     "id": "b13-f0805a2-state02",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 10,
+     "source_capture_sha256": "73fd6e12da377819e503ececcc366c3ff35dafd8e0e3f35439d417d812cb52b1",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    },
+    {
+     "admission": {
+      "admitted": true,
+      "field_mapping": "C# field mapping and equivalence remain pending",
+      "reasons": [],
+      "unmapped_writes": [],
+      "unobserved_input_reads": []
+     },
+     "bundle": {
+      "path": "build/saves/oracle/cr17/objects/a5fce32296520237123f0a9b19ac5e1806d27291e70c7520624b36d765e9e2b7/payload.json",
+      "sha256": "a5fce32296520237123f0a9b19ac5e1806d27291e70c7520624b36d765e9e2b7",
+      "size": 7084
+     },
+     "entry_ram_sha256": "c7d1a7fbffddc666f2534042337a6bd36158d358f88cab706eddf64e2e096a85",
+     "entry_sha256": "9a520f8a69abfff8c5662685ebb059c9a77642e26492a37507a08cfc3bbd2db8",
+     "exit_ram_sha256": "a3180224327b50688f5bec16596e28ad9c5e3352cbf8bb6d9f660d50ed25e6fd",
+     "exit_sha256": "ce05efe1ace776a1ce90e621907dd8d6b2b813540b2f9e9a79a93217a6c42b86",
+     "external_requests_total": 0,
+     "id": "b13-f0805a2-state03",
+     "observed_entry_bytes": 983040,
+     "outside_frame_effect_bytes": 10,
+     "source_capture_sha256": "04ff34710675e3fd30e850246547be2b4e8d538bd1e22beb4c94dd1a83c4162b",
+     "source_record_offset": 0,
+     "status": "ret",
+     "vm_input_proof": {
+      "applicable_to_vm": false,
+      "load_segment": 2064,
+      "observed_entry_bytes": 983040,
+      "scope": "Whole conventional entry observations plus explicit footprints. Complete read-before-write/effect admission is checked; C# address-to-field mapping remains pending."
+     }
+    }
+   ],
+   "file_offset": 525730,
+   "name": "sub_881E2",
+   "subsystem": "World"
+  }
+ ],
+ "functions_admitted": 10,
+ "id": "cr17-entry-batch13",
+ "native_arithmetic_proof": {
+  "changed_targets": 17,
+  "path": "rewrite/oracle/contracts/entries/batch13-arithmetic-writes.json",
+  "scope": "Original body postconditions only;C# mapping/equality pending.",
+  "sha256": "69c706db1633c74779247168d42251fa30167939d1c8febed4eb74c109e296ae",
+  "states": 24
+ },
+ "natural_parent": {
+  "checkpoint": {
+   "compressed_sha256": "4193d177f9a1a3c403c6af5d364b5eed5efb7fd9d0bb971747b8c55c58d28c75",
+   "encoding": "gzip",
+   "path": "build/saves/oracle/cr17/objects/4193d177f9a1a3c403c6af5d364b5eed5efb7fd9d0bb971747b8c55c58d28c75/payload.checkpoint.gz",
+   "sha256": "cd26f2e20b7f2cb1a67d43d73211bf931f0894b8b4fbaeec2ff59d936fb378ec",
+   "size": 1443911
+  },
+  "receipt": {
+   "path": "build/saves/oracle/cr17/objects/ae517bd72029949c05613337e71b2f77adba650ae7369464fca99e2238b0b79a/payload.json.gz",
+   "sha256": "ae517bd72029949c05613337e71b2f77adba650ae7369464fca99e2238b0b79a",
+   "size": 5269
+  },
+  "writable_files": {
+   "CHARSAVE.GFF": {
+    "compressed_sha256": "ab3513ba8542d9486a40368ad3b939369d5845891f78ba5c34b0a24a866a86ce",
+    "encoding": "gzip",
+    "path": "build/saves/oracle/cr17/objects/ab3513ba8542d9486a40368ad3b939369d5845891f78ba5c34b0a24a866a86ce/payload.CHARSAVE.GFF.gz",
+    "sha256": "2c8414370ca879540e2a2f4a62db7b41af3837d2bdd6178380f35ad6f28463aa",
+    "size": 4949
+   },
+   "DARKRUN.GFF": {
+    "compressed_sha256": "21b6dc4c1f90e0ffe6917a7097edcb5e411af6ec35a347973dc8e11dcb030d5f",
+    "encoding": "gzip",
+    "path": "build/saves/oracle/cr17/objects/21b6dc4c1f90e0ffe6917a7097edcb5e411af6ec35a347973dc8e11dcb030d5f/payload.DARKRUN.GFF.gz",
+    "sha256": "eaa55e83c063aa60f49465976d192c5d2a1b415cb79b4cf0d5ff3adcdf475cfd",
+    "size": 121719
+   },
+   "SAVE01.SAV": {
+    "compressed_sha256": "21b6dc4c1f90e0ffe6917a7097edcb5e411af6ec35a347973dc8e11dcb030d5f",
+    "encoding": "gzip",
+    "path": "build/saves/oracle/cr17/objects/21b6dc4c1f90e0ffe6917a7097edcb5e411af6ec35a347973dc8e11dcb030d5f/payload.SAVE01.SAV.gz",
+    "sha256": "eaa55e83c063aa60f49465976d192c5d2a1b415cb79b4cf0d5ff3adcdf475cfd",
+    "size": 121719
+   },
+   "VMSHELL.TMP": {
+    "compressed_sha256": "bb97551bf9876489d01ca52442bf7f36dcc927d011ae90e6c2131f3f1de76bcd",
+    "encoding": "gzip",
+    "path": "build/saves/oracle/cr17/objects/bb97551bf9876489d01ca52442bf7f36dcc927d011ae90e6c2131f3f1de76bcd/payload.VMSHELL.TMP.gz",
+    "sha256": "ecfc2b8a481ae5415ae4bb56684dc9369166062336ce9d8e0edaf56647b7e3b7",
+    "size": 1097728
+   }
+  }
+ },
+ "not_admitted_functions": [],
+ "rejected_functions": [],
+ "runtime": {
+  "executable": {
+   "path": "build/saves/oracle/cr17/objects/3fb537a2a4197d19b183a71129301e9e290010e82ffe71dda3e78cdd2f85def0/payload.exe",
+   "sha256": "3fb537a2a4197d19b183a71129301e9e290010e82ffe71dda3e78cdd2f85def0",
+   "size": 262624
+  },
+  "exporter": {
+   "path": "build/saves/oracle/cr17/objects/87d9903ae7e50b82947bb5bbae1e6ffc8b18429ccd819dd825bd6d0728f88b4e/payload.py",
+   "sha256": "87d9903ae7e50b82947bb5bbae1e6ffc8b18429ccd819dd825bd6d0728f88b4e",
+   "size": 24074
+  },
+  "fequiv_rt": {
+   "path": "build/saves/oracle/cr17/objects/743ba499c876594463feb4e9c18b67729425217a102d1008fa5977a7513b2270/payload.c",
+   "sha256": "743ba499c876594463feb4e9c18b67729425217a102d1008fa5977a7513b2270",
+   "size": 70503
+  },
+  "publisher": {
+   "path": "build/saves/oracle/cr17/objects/1c168845fe6cdfd29ca35cdef920d7dc8744168f68abcaae69c39eab694b71fe/payload.py",
+   "sha256": "1c168845fe6cdfd29ca35cdef920d7dc8744168f68abcaae69c39eab694b71fe",
+   "size": 25350
+  }
+ },
+ "schema": "dsun.cr17-entry-batch.v1",
+ "scope": "Original boot/load calls, natural continuations and explicitly identified controlled original routine calls from native checkpoints. Source receipts retain their phase, arguments and ABI recipes. No supplied bytecode or variable pokes. VM fields and cached chunks are archive-checked where the subsystem is Scripting. Full conventional RAM and C0000..110000 are observed; VGA and transport slack remain unobserved. Rejected calls retain their effects and requests, with no proof credit.",
+ "selection_source": {
+  "path": "build/saves/oracle/cr17/objects/0b55c0ec2dc7f85ff36506e1fa0185ab7357a31bec9869524c5f2e97f1b85d1c/payload.py",
+  "sha256": "0b55c0ec2dc7f85ff36506e1fa0185ab7357a31bec9869524c5f2e97f1b85d1c",
+  "size": 13097
+ },
+ "source_inputs": {
+  "build/runtime/2026-11-07-cr17-batch13/full-equipment-list-a-r06/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "cd961035767fa3e1c9a8a38922e308ef4b977fc4bef418e7f30b02bf4985c43c",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/cd961035767fa3e1c9a8a38922e308ef4b977fc4bef418e7f30b02bf4985c43c/payload.base.bin.gz",
+     "sha256": "e0614d71bcff7a3d3699019f702b6690167dd907f29c2176b97d09bed4f66d6f",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "baa6e19fa8f076b199b75d8a3e5fc652f26d853dfa9729b1a7e3c6366bb6b612",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/baa6e19fa8f076b199b75d8a3e5fc652f26d853dfa9729b1a7e3c6366bb6b612/payload.captures.bin.gz",
+     "sha256": "73fd6e12da377819e503ececcc366c3ff35dafd8e0e3f35439d417d812cb52b1",
+     "size": 1967150
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/2b39071e01a86f43213288839d09f3f6875903c868894f40f8275c83f4dbaba2/payload.json.gz",
+    "sha256": "2b39071e01a86f43213288839d09f3f6875903c868894f40f8275c83f4dbaba2",
+    "size": 2255
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-equipment-list-a-r12/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "8d89965d73c73e07538284cccde929601a2862746da74852f11553dbcf1cb12c",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/8d89965d73c73e07538284cccde929601a2862746da74852f11553dbcf1cb12c/payload.base.bin.gz",
+     "sha256": "fc886fed7487650b318424d240d7a54a795ac8dcf575e3bcfd742c66f44cabed",
+     "size": 1443569
+    },
+    "captures.bin": {
+     "compressed_sha256": "f0de8e51112e81ccb048bc728f501b5a61c149a3b7ba1a892825a8694b7e7061",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/f0de8e51112e81ccb048bc728f501b5a61c149a3b7ba1a892825a8694b7e7061/payload.captures.bin.gz",
+     "sha256": "04ff34710675e3fd30e850246547be2b4e8d538bd1e22beb4c94dd1a83c4162b",
+     "size": 1967152
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/e80466162940f8d22e9af89e838a563fee8c96af83672f01f3ca55ecaedd231f/payload.json.gz",
+    "sha256": "e80466162940f8d22e9af89e838a563fee8c96af83672f01f3ca55ecaedd231f",
+    "size": 2267
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-equipment-list-a-r23/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "2ef74f70dc9596a26df70d61fade67026b95c39f99ddacbdfdd4f9f7619828e1",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/2ef74f70dc9596a26df70d61fade67026b95c39f99ddacbdfdd4f9f7619828e1/payload.base.bin.gz",
+     "sha256": "f5d6e864dacf119a0fc593b99d3814f2e4dd7bdd1d8388a87371fa1bcd33c4f0",
+     "size": 1443532
+    },
+    "captures.bin": {
+     "compressed_sha256": "087bf8b2dceb86b74b14f85d6e4e9d3dc5ca7154f087edf83df15d9ba8060e30",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/087bf8b2dceb86b74b14f85d6e4e9d3dc5ca7154f087edf83df15d9ba8060e30/payload.captures.bin.gz",
+     "sha256": "1510242cf462754985250d76b748984ada911bd866eda8808d9e4fffaebceaa5",
+     "size": 1967078
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/3be7fc7e748ed2b51cad2159239d66ad2833aa7905cd8d775433d9ae3b7e948b/payload.json.gz",
+    "sha256": "3be7fc7e748ed2b51cad2159239d66ad2833aa7905cd8d775433d9ae3b7e948b",
+    "size": 2259
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-equipment-list-a-r29/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "674910a2c9053f5f57ddb77837697828c01a3632cdf419dfd3a5c9aba65d8400",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/674910a2c9053f5f57ddb77837697828c01a3632cdf419dfd3a5c9aba65d8400/payload.base.bin.gz",
+     "sha256": "66ce3be6890738a5bf9721e3a35e64b69ee5f7d854c7fd6bb889c95f28f5753f",
+     "size": 1443533
+    },
+    "captures.bin": {
+     "compressed_sha256": "5577cd2e34eab93bea5e7c43198fdfaeea1bd399de0db039dc7977d92a11b0d3",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/5577cd2e34eab93bea5e7c43198fdfaeea1bd399de0db039dc7977d92a11b0d3/payload.captures.bin.gz",
+     "sha256": "8674fe0a5ccb7e7d3e46a5964c84509fb073eec54424012aea3408dd8c64938f",
+     "size": 1967080
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/dda0477e19b6845ad6dd9ec2bccf88786506c7a68b02ac95a8ea97977fcbd581/payload.json.gz",
+    "sha256": "dda0477e19b6845ad6dd9ec2bccf88786506c7a68b02ac95a8ea97977fcbd581",
+    "size": 2255
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-equipment-list-b-r06/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "253a1bed9bcc6dc57b89c23476d1775244d3000cf29c2974c3a7b043bc33f41c",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/253a1bed9bcc6dc57b89c23476d1775244d3000cf29c2974c3a7b043bc33f41c/payload.base.bin.gz",
+     "sha256": "7b42dd6321f4b7b341e530fd0417948bb8deed52d671ac647e0098042d7f7aa8",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "a44db9af86659c33cc0ff12599c1bdcede25a293037ac8781a5b8760b75f7f4f",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/a44db9af86659c33cc0ff12599c1bdcede25a293037ac8781a5b8760b75f7f4f/payload.captures.bin.gz",
+     "sha256": "3530edecdb7c91e8387a4b6161447916dc0eda95da6dc835eece7197d6a9bd2a",
+     "size": 1967150
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/dac8a9cebcae47c246e916c4c101d185b87542a465eac5fa5dadc94f6173b169/payload.json.gz",
+    "sha256": "dac8a9cebcae47c246e916c4c101d185b87542a465eac5fa5dadc94f6173b169",
+    "size": 2248
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-equipment-list-b-r12/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "6ca9de16187e12db84474aa4c9e48fe38dea6d04a7a557143d970284e692294e",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/6ca9de16187e12db84474aa4c9e48fe38dea6d04a7a557143d970284e692294e/payload.base.bin.gz",
+     "sha256": "95f40a783dc5b35d4dd6975296349eb98bb726631f18d385dc7f93c2ae21b8c5",
+     "size": 1443569
+    },
+    "captures.bin": {
+     "compressed_sha256": "333a3bab839d4c926bc98fdf8a66b56fb9dcfcedf0d196c74009b9bd4fc38792",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/333a3bab839d4c926bc98fdf8a66b56fb9dcfcedf0d196c74009b9bd4fc38792/payload.captures.bin.gz",
+     "sha256": "1e4d31f417f88fed0f8aa8239a542c732e5fb5b29d950949490ec6f6d003ef7c",
+     "size": 1967152
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/6afeec78c1cd91baaa4d364af735a476725c3d8aa9205ce6ac361a8cd804092f/payload.json.gz",
+    "sha256": "6afeec78c1cd91baaa4d364af735a476725c3d8aa9205ce6ac361a8cd804092f",
+    "size": 2263
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-equipment-list-b-r23/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "14b0d3c3706f1aa7ad5be39613d24c47b0a8045f4fb82a3936df5b7bbdc6aa54",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/14b0d3c3706f1aa7ad5be39613d24c47b0a8045f4fb82a3936df5b7bbdc6aa54/payload.base.bin.gz",
+     "sha256": "a276bb6df72abe1beb64481b2756c9f6cfaf4e38fa78bbbaef8a031a8f21fafc",
+     "size": 1443532
+    },
+    "captures.bin": {
+     "compressed_sha256": "1773353b8e33edb022401b779192c270eff02f90a9b80dcf54a2915731b61284",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/1773353b8e33edb022401b779192c270eff02f90a9b80dcf54a2915731b61284/payload.captures.bin.gz",
+     "sha256": "135fcf56f038863cc640b0b969d02028a5a855946c0f5caef4bb6001a5f4d967",
+     "size": 1967078
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/d6826ae5359eb8e29e1d0974a9a715916d43afdcb8b2bc945545b99469d8dc1d/payload.json.gz",
+    "sha256": "d6826ae5359eb8e29e1d0974a9a715916d43afdcb8b2bc945545b99469d8dc1d",
+    "size": 2263
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-equipment-list-b-r29/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "230d35a4ab44ae2fef675305b794e1e4b2f7c9692d47c30ae6aa2fef54a96259",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/230d35a4ab44ae2fef675305b794e1e4b2f7c9692d47c30ae6aa2fef54a96259/payload.base.bin.gz",
+     "sha256": "71337cd8e5d2d706c16e26694d04bc4bb427a745afcfba639a8ceda136122819",
+     "size": 1443533
+    },
+    "captures.bin": {
+     "compressed_sha256": "3d73e5d5744da3c44c8e8177867301029c0b0a3e72a1244dba3a588f422c97d0",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/3d73e5d5744da3c44c8e8177867301029c0b0a3e72a1244dba3a588f422c97d0/payload.captures.bin.gz",
+     "sha256": "711f4f2d06e3197ab46b5620b09fb6051eea96cce9dc65dc3364c19f4d9c37c1",
+     "size": 1967080
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/8e5d69dff6875581c1153be6d870af4c672fcf0fe5b6cb3b6b71c92ff258bea3/payload.json.gz",
+    "sha256": "8e5d69dff6875581c1153be6d870af4c672fcf0fe5b6cb3b6b71c92ff258bea3",
+    "size": 2256
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-round-clock-r06/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "c10d9b61a5d7e9b9b43353582880b343a1575b214cbbbd5f53379d5a248f1266",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/c10d9b61a5d7e9b9b43353582880b343a1575b214cbbbd5f53379d5a248f1266/payload.base.bin.gz",
+     "sha256": "732d2dbf9b1454fdc4e12a200a5fcd46d55bac371491580d45cca5181b388e3b",
+     "size": 1443563
+    },
+    "captures.bin": {
+     "compressed_sha256": "42c9ac610929042d777f8207c03c9418e5ad286a4b7a285cde4cf15476fde6be",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/42c9ac610929042d777f8207c03c9418e5ad286a4b7a285cde4cf15476fde6be/payload.captures.bin.gz",
+     "sha256": "fd55285a22bb7489744a3104013b09307d6ab7acff8b6fcdf25c99e804d93cf4",
+     "size": 983570
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/a131c91fb78a3d1d2518873bd38cd1d2739334a96b6adff595ed3368bc6dfd03/payload.json.gz",
+    "sha256": "a131c91fb78a3d1d2518873bd38cd1d2739334a96b6adff595ed3368bc6dfd03",
+    "size": 2173
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-round-clock-r12/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "95fe185b7d9c62aea15e940aef517a6e956b54a66c82685f8ce6ef9d8745a006",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/95fe185b7d9c62aea15e940aef517a6e956b54a66c82685f8ce6ef9d8745a006/payload.base.bin.gz",
+     "sha256": "3775ee2ca5120205a7a1e8463e9915a6c34a88038816de96a36d28ac0699fbd0",
+     "size": 1443564
+    },
+    "captures.bin": {
+     "compressed_sha256": "681f9e51469f6b49ffc02e7390d0fd1ca3e3fec66171e5b91400595a2cf6059e",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/681f9e51469f6b49ffc02e7390d0fd1ca3e3fec66171e5b91400595a2cf6059e/payload.captures.bin.gz",
+     "sha256": "fcea149f32343d81eb9b5e37024caa3717e847a615abf9e0a3489dce1f0a3d90",
+     "size": 983571
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/43f98d713fa8b971b15dd829d5f2c48687e705c50e59bf07d14f8f9a04e76401/payload.json.gz",
+    "sha256": "43f98d713fa8b971b15dd829d5f2c48687e705c50e59bf07d14f8f9a04e76401",
+    "size": 2178
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-round-clock-r23/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "57705788487d8986da2c2a9531352746d774b104efc55ca0cb024b58d2cabd8e",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/57705788487d8986da2c2a9531352746d774b104efc55ca0cb024b58d2cabd8e/payload.base.bin.gz",
+     "sha256": "5b9076c6d508f7941e054e1af7394e526eabdb5582437bc60640c4de541684cb",
+     "size": 1443527
+    },
+    "captures.bin": {
+     "compressed_sha256": "99a61595ab2b853d1fc41848906fe4e0738caad2cb13d92ecc74b62e776cd96c",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/99a61595ab2b853d1fc41848906fe4e0738caad2cb13d92ecc74b62e776cd96c/payload.captures.bin.gz",
+     "sha256": "bdd81d96831ec97bbf0c83712e153dfe0ef064ee75d380fbfe9b008f34a32130",
+     "size": 983534
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/0abb09ca34dac5794887471e7386f616b02946cc264cdc435e4f1ea9e7b97bdb/payload.json.gz",
+    "sha256": "0abb09ca34dac5794887471e7386f616b02946cc264cdc435e4f1ea9e7b97bdb",
+    "size": 2173
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-round-clock-r29/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "5ce4e5c18a9114f2455a589b28c26f70db99fb7b83eece177f72904cc2ef5699",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/5ce4e5c18a9114f2455a589b28c26f70db99fb7b83eece177f72904cc2ef5699/payload.base.bin.gz",
+     "sha256": "cb1489b4cee14f664f0da53f4b512c3537e8bb7304f8d44af73904f53e7489dd",
+     "size": 1443528
+    },
+    "captures.bin": {
+     "compressed_sha256": "41b7a486619f31d2b058d492df5d7d571f2be301991ef1d7e43682d0af9830af",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/41b7a486619f31d2b058d492df5d7d571f2be301991ef1d7e43682d0af9830af/payload.captures.bin.gz",
+     "sha256": "93e25b7e53124e4c37f748f249bf36152d11fa4e39b63c6bbd7ebaf67293f009",
+     "size": 983535
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/7c95103670f4e6cc7de07b8fb34eff25ee6b1d7f71c249c20ae84ef25f4828f6/payload.json.gz",
+    "sha256": "7c95103670f4e6cc7de07b8fb34eff25ee6b1d7f71c249c20ae84ef25f4828f6",
+    "size": 2175
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0a327-r06-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "e4092ca3b7f9cb36abcc4e345cac4594e43bbb432b44e66da2eab8490558f65a",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/e4092ca3b7f9cb36abcc4e345cac4594e43bbb432b44e66da2eab8490558f65a/payload.base.bin.gz",
+     "sha256": "5e1728efeb560800d96cdf19198e3ced55ff29226c4c38be3989d86d1b87b3d3",
+     "size": 1443567
+    },
+    "captures.bin": {
+     "compressed_sha256": "7280ade6a55ba6151a37b216a58aa422619610d0e2f49669aafd7c54ebe09c6d",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/7280ade6a55ba6151a37b216a58aa422619610d0e2f49669aafd7c54ebe09c6d/payload.captures.bin.gz",
+     "sha256": "4a4467ffb28ce36097ff9c35b5f132118a86cfe201ca761ad005fe56794ce4fb",
+     "size": 983574
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/a18bf9fbb7b18f79e1f516ced22b475be7ebd737dcf0799e3fba1d600d5178a3/payload.json.gz",
+    "sha256": "a18bf9fbb7b18f79e1f516ced22b475be7ebd737dcf0799e3fba1d600d5178a3",
+    "size": 1859
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0a327-r06-r04/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "1c6addabb93341553ff1fdefb1072498aa198f8a91646922625d125624a1176f",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/1c6addabb93341553ff1fdefb1072498aa198f8a91646922625d125624a1176f/payload.base.bin.gz",
+     "sha256": "5cea32aa29f0b7566d0ad8091f45b943fb69475834707a65c044b59d8541e53e",
+     "size": 1443567
+    },
+    "captures.bin": {
+     "compressed_sha256": "f12685774131a98252e8a41e066c0fed993e5ea236c1f5cf59c8121370751061",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/f12685774131a98252e8a41e066c0fed993e5ea236c1f5cf59c8121370751061/payload.captures.bin.gz",
+     "sha256": "af33c3dacca690553242ffee55837a0d281fb643e31b842f5f84604fac4acd40",
+     "size": 983575
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/4b5c2df7c79b83adf0f09c2d9538d12dab14d2ec49b214799fc2efd5d5ec4e8f/payload.json.gz",
+    "sha256": "4b5c2df7c79b83adf0f09c2d9538d12dab14d2ec49b214799fc2efd5d5ec4e8f",
+    "size": 1857
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0a327-r23-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "b95747f2102b2555d2ebb73aa4b0581932bd4009bbc0e731ff73d078b77cfc04",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/b95747f2102b2555d2ebb73aa4b0581932bd4009bbc0e731ff73d078b77cfc04/payload.base.bin.gz",
+     "sha256": "014bf1c203dbe7a200a102db53fa84ca7b0a831f3eea07de894ae9f34e0dabe7",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "870374554cd2a15c29499b36f8c24556ba73b8c9699877eab0865620e739ee5a",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/870374554cd2a15c29499b36f8c24556ba73b8c9699877eab0865620e739ee5a/payload.captures.bin.gz",
+     "sha256": "0e26d84887b8ec1af5db5bf49950156c373c620ed6eb798cddb6ced26930493c",
+     "size": 983538
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/36b390f32f1e585018967616dd8254492239ea92fe4588d2fc57d6016e301ee1/payload.json.gz",
+    "sha256": "36b390f32f1e585018967616dd8254492239ea92fe4588d2fc57d6016e301ee1",
+    "size": 1862
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0a327-r23-r04/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "2191cc3f72765538adb33f9bdb6b36fb102a43a5eb9bae5f2afb775b802660c2",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/2191cc3f72765538adb33f9bdb6b36fb102a43a5eb9bae5f2afb775b802660c2/payload.base.bin.gz",
+     "sha256": "223a9884838e842e4804785434ecd62b31eabbb919ec0489769cbeacb2e0a68c",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "66d309aea9b4a7b1839eea6863b12a49b5634158d2f15909ea0733f19a887ccd",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/66d309aea9b4a7b1839eea6863b12a49b5634158d2f15909ea0733f19a887ccd/payload.captures.bin.gz",
+     "sha256": "b474e4d4c13dd7eeaed831681fe67ac07a0795a129c63476612392dda0a042ac",
+     "size": 983539
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/e2e1b29da441e5d62ab749fef269c07047b1af211d27127fc34723493a1a1a78/payload.json.gz",
+    "sha256": "e2e1b29da441e5d62ab749fef269c07047b1af211d27127fc34723493a1a1a78",
+    "size": 1857
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0a56c-r06-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "3ac60793ec2763943149f6576fa5c55205a981465f3051c0481fce075da3e27f",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/3ac60793ec2763943149f6576fa5c55205a981465f3051c0481fce075da3e27f/payload.base.bin.gz",
+     "sha256": "ca450cef90a8052edf73c564af74f52f96e281812b2784a8b52d3429ad929ee3",
+     "size": 1443567
+    },
+    "captures.bin": {
+     "compressed_sha256": "23a87ca1e60322bd76277ba1ed73806a86b60d38ee26c2a9139d15bb9275c3b4",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/23a87ca1e60322bd76277ba1ed73806a86b60d38ee26c2a9139d15bb9275c3b4/payload.captures.bin.gz",
+     "sha256": "4437094676ce6ea6358ebf5d455a0ffa9988fd50dbbd125c81c7690374d267a6",
+     "size": 1967150
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/e74d614a74df6ded9d79edb79926357c7014a1ebeed06d3be39357b7de8683b5/payload.json.gz",
+    "sha256": "e74d614a74df6ded9d79edb79926357c7014a1ebeed06d3be39357b7de8683b5",
+    "size": 1859
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0a56c-r12-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "0cec2be8944d300be7f43e609e9b67064547faecee1a8f1b6f8d46e14e559dfe",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/0cec2be8944d300be7f43e609e9b67064547faecee1a8f1b6f8d46e14e559dfe/payload.base.bin.gz",
+     "sha256": "35415b26893b3af83d5df3501eb9b8ae639ea1bb75401af1059920300d462a45",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "10228315ef3e7b0a2e14d44ae621ad1fd7e326cc7ef17b24643281dea7394152",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/10228315ef3e7b0a2e14d44ae621ad1fd7e326cc7ef17b24643281dea7394152/payload.captures.bin.gz",
+     "sha256": "66fbcd7bd6ca531a63be4b8d2a04093126c8aa582bc6e486895957e3b0b0b605",
+     "size": 983575
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/11593d4cbc8827ad3bee3322f957a82160e7e8ff0dc2a3facc6015cff9c7fb4b/payload.json.gz",
+    "sha256": "11593d4cbc8827ad3bee3322f957a82160e7e8ff0dc2a3facc6015cff9c7fb4b",
+    "size": 1858
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0a56c-r23-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "a2c88ebd5cc63bbb21a58f06e6667d564652a52514000379b6a48b2c38c3a4c9",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/a2c88ebd5cc63bbb21a58f06e6667d564652a52514000379b6a48b2c38c3a4c9/payload.base.bin.gz",
+     "sha256": "aabde6bc9380cd4882527971db4fcf452fc4689d162636b5ec468fc6571502d1",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "4b467772ea7ef0949b3abf11997bfa01b85772819313d05f630e3534dbb47a41",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/4b467772ea7ef0949b3abf11997bfa01b85772819313d05f630e3534dbb47a41/payload.captures.bin.gz",
+     "sha256": "8fb53776ff98c3130ba139de7a9d10295b83e85c3af03a68f664d10369cc87c7",
+     "size": 1967078
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/543c747d2024bd72946033d14b31b03ba86fcc2ce95293af3c12aa97cb084dbf/payload.json.gz",
+    "sha256": "543c747d2024bd72946033d14b31b03ba86fcc2ce95293af3c12aa97cb084dbf",
+    "size": 1860
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0a6ab-r06-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "ec5cd5ab06568ea24365c82bfb2c080397cfae2dbbe9661302751780b67199ce",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/ec5cd5ab06568ea24365c82bfb2c080397cfae2dbbe9661302751780b67199ce/payload.base.bin.gz",
+     "sha256": "29756b54dd273d5351d4ce616c2a127a62fb2d48d5e2c0fb0f1bea1a969f9d99",
+     "size": 1443566
+    },
+    "captures.bin": {
+     "compressed_sha256": "ba2f4d53b720ef4cb269764abefc9554cb4919e61686ef69bd912633408e95ec",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/ba2f4d53b720ef4cb269764abefc9554cb4919e61686ef69bd912633408e95ec/payload.captures.bin.gz",
+     "sha256": "f63b4beab8b6b0778e6c4f7d5946056548746965cf32607bbb14fec92e438992",
+     "size": 983575
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/c3ae40583d7ef3d13b0a0e0425a5a1aea3cc528575f4088003a3d22d816c90a0/payload.json.gz",
+    "sha256": "c3ae40583d7ef3d13b0a0e0425a5a1aea3cc528575f4088003a3d22d816c90a0",
+    "size": 1862
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0a6ab-r12-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "eb6b66bb8e0cfb5d2192cc5cf6ecf434d0938f620e560d65f768542dadf4a7d3",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/eb6b66bb8e0cfb5d2192cc5cf6ecf434d0938f620e560d65f768542dadf4a7d3/payload.base.bin.gz",
+     "sha256": "f9071b196b16dd14980beea3ce38ee8fa6622cab48554e14ee6f1da4b39344a9",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "43d208f16f677a9cf3e341a5167fef3b9e6c8a770cb6698a7e5e8bad060f9ded",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/43d208f16f677a9cf3e341a5167fef3b9e6c8a770cb6698a7e5e8bad060f9ded/payload.captures.bin.gz",
+     "sha256": "0e5c6a386a9311aff073cf8d9d0cbd5b757cb22f107b19078bbed041b909e4c4",
+     "size": 983575
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/860df809c9a546cc044ed3dcf22fd57beb779ff50351c3b9d5899662dc33a45e/payload.json.gz",
+    "sha256": "860df809c9a546cc044ed3dcf22fd57beb779ff50351c3b9d5899662dc33a45e",
+    "size": 1860
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0a6ab-r23-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "727d82da18a5962d6624444530d93a8936ead95e7e3e7dce65dfb7c3649e9aca",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/727d82da18a5962d6624444530d93a8936ead95e7e3e7dce65dfb7c3649e9aca/payload.base.bin.gz",
+     "sha256": "428c1e00197fed3bee4f49dd15ad984daca560273df49e593562ec204f88aa78",
+     "size": 1443532
+    },
+    "captures.bin": {
+     "compressed_sha256": "bcd8d340cc38b2f428f6d08123510dff5396da51211dc02c7ee4fce3fcf1d418",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/bcd8d340cc38b2f428f6d08123510dff5396da51211dc02c7ee4fce3fcf1d418/payload.captures.bin.gz",
+     "sha256": "ddd4dcc32d0af38c624b3d0bd18a7f88dbdbfdeb1e54be261a3c95d58ed327c7",
+     "size": 983539
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/c347cc96c070416069b0f0155fc1efd658def214fd78d3ff33457a5c4974dafc/payload.json.gz",
+    "sha256": "c347cc96c070416069b0f0155fc1efd658def214fd78d3ff33457a5c4974dafc",
+    "size": 1862
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0a6ab-r29-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "ceba07391546b044ecea2e4c41941f024b99650c970f075471ea4ec7596f24cd",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/ceba07391546b044ecea2e4c41941f024b99650c970f075471ea4ec7596f24cd/payload.base.bin.gz",
+     "sha256": "b0d4cd010b37be65b5f7051b15b57b2a6d618211915e9f486e0a40a167c28ff1",
+     "size": 1443567
+    },
+    "captures.bin": {
+     "compressed_sha256": "9a8504a8c807b83e60abd2edc755c73233a842fd495f93849cbd6d029b8a6312",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/9a8504a8c807b83e60abd2edc755c73233a842fd495f93849cbd6d029b8a6312/payload.captures.bin.gz",
+     "sha256": "a9c9e1a3acc440228557140a932c4cd50c03f5d95360976dfca6c437ff5ab511",
+     "size": 983539
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/390d4a73192e741a073073b0df0753874137a7c9730dbada3ef5677616c2d3d3/payload.json.gz",
+    "sha256": "390d4a73192e741a073073b0df0753874137a7c9730dbada3ef5677616c2d3d3",
+    "size": 1865
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0bb9d-r06-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "6a6d750c8632bd699b099fc67ee46a51b832a6e84388711916a763c2c05b91b6",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/6a6d750c8632bd699b099fc67ee46a51b832a6e84388711916a763c2c05b91b6/payload.base.bin.gz",
+     "sha256": "1ed8bea400637b72fbfa2bb8febc4b891a39e9420b52d312931281ae6df512cf",
+     "size": 1443567
+    },
+    "captures.bin": {
+     "compressed_sha256": "c3c4535bed703816ea89ebb16394f47364095b1ef082bb5e3e802877d12d7c4c",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/c3c4535bed703816ea89ebb16394f47364095b1ef082bb5e3e802877d12d7c4c/payload.captures.bin.gz",
+     "sha256": "28982c1411c695a7da5d2b04997c036b8c2495229a5e1b34ad6067bca01401a2",
+     "size": 983575
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/639098311257639372361f6c984ef9d047e646522dd88038bc5b90f7d3d3e93d/payload.json.gz",
+    "sha256": "639098311257639372361f6c984ef9d047e646522dd88038bc5b90f7d3d3e93d",
+    "size": 1863
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0bb9d-r12-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "d5cf8540efe80d4009c55ad9f1485e30fd1ee456ba4df0a6c05dc0a705f17b40",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/d5cf8540efe80d4009c55ad9f1485e30fd1ee456ba4df0a6c05dc0a705f17b40/payload.base.bin.gz",
+     "sha256": "783bee065ffc81229124ed2bd2af92336254b09288ac9af4d097f74a5eabbae2",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "0bb75d42d4d8d74c33f0621f0ffed4b6c535a044a08287ed0ac406b6b9e37767",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/0bb75d42d4d8d74c33f0621f0ffed4b6c535a044a08287ed0ac406b6b9e37767/payload.captures.bin.gz",
+     "sha256": "9da28a4f948ae82de08c6191bd859710ab48e4b73475cfd53088df7f4c59c59d",
+     "size": 983575
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/bd39dbab549558678befe290cb9b805b01765737186f7f9709fb96c569e64f0a/payload.json.gz",
+    "sha256": "bd39dbab549558678befe290cb9b805b01765737186f7f9709fb96c569e64f0a",
+    "size": 1862
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0bb9d-r23-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "a9384e19ec6c807794f06a2d2532cac3ee63558bbdc5f35dad74355ae325a8ee",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/a9384e19ec6c807794f06a2d2532cac3ee63558bbdc5f35dad74355ae325a8ee/payload.base.bin.gz",
+     "sha256": "54c4269fb28fb36ae1862bcbb14e8852c29f2ce10f55907b707e614ab7840822",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "e63ed7235c2f4e6828cfa052ca9bb4def194f94f4b47704439d86e809ab21050",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/e63ed7235c2f4e6828cfa052ca9bb4def194f94f4b47704439d86e809ab21050/payload.captures.bin.gz",
+     "sha256": "826852af696e9e5f2b9fa908f131c384594f48bbb7a6471894ce04376b5001b5",
+     "size": 983539
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/547bc866c5906980a42a908208d92cb9b226d69276715c896124a2aab39a5ef1/payload.json.gz",
+    "sha256": "547bc866c5906980a42a908208d92cb9b226d69276715c896124a2aab39a5ef1",
+    "size": 1865
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0bb9d-r29-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "5bb332bc0fd426c459e907cbbbd3a53ff89a55e7ad534492d1df633f54faf894",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/5bb332bc0fd426c459e907cbbbd3a53ff89a55e7ad534492d1df633f54faf894/payload.base.bin.gz",
+     "sha256": "72172c520fc379a3fb7de6e4951e035c92e912c1a1242cc620538227373efad2",
+     "size": 1443532
+    },
+    "captures.bin": {
+     "compressed_sha256": "63357d06e4266eed72f0c4ce6db21400e356dad1a6bfa6e1f055a2068ee99f80",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/63357d06e4266eed72f0c4ce6db21400e356dad1a6bfa6e1f055a2068ee99f80/payload.captures.bin.gz",
+     "sha256": "a023789b02af9b0a4597b6ee4b2fd0f3864db4999b14733d75da2ee55baefa0c",
+     "size": 983539
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/14a0ef507ba463b3920262b9c9a0b2836b1b126fd830080d3a45af5a8be91b64/payload.json.gz",
+    "sha256": "14a0ef507ba463b3920262b9c9a0b2836b1b126fd830080d3a45af5a8be91b64",
+    "size": 1861
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0bc42-r06-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "3572341125b4106439cdf757fc40171966afa044b04b93bc9a2ec9e0124846de",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/3572341125b4106439cdf757fc40171966afa044b04b93bc9a2ec9e0124846de/payload.base.bin.gz",
+     "sha256": "87e361d4501e9916aed54b1856c0488080e77ef2b026bfd43f385a99a40fbdbb",
+     "size": 1443567
+    },
+    "captures.bin": {
+     "compressed_sha256": "f3c57833da9caa11e2104e1577d5511dddd92a1aa8d569d0d3d209f7dbf98cec",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/f3c57833da9caa11e2104e1577d5511dddd92a1aa8d569d0d3d209f7dbf98cec/payload.captures.bin.gz",
+     "sha256": "c2fc10c0f37e93b29c541adb41636360ac2a10ce22f022ed0ca39e38402c2696",
+     "size": 983575
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/fc95478280b38ecc04b0d76f041c19d8c9b46de2d02f9dba89d2d3a333ad54ff/payload.json.gz",
+    "sha256": "fc95478280b38ecc04b0d76f041c19d8c9b46de2d02f9dba89d2d3a333ad54ff",
+    "size": 1861
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0bc42-r12-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "e63af48379d7a21d717aa02ee7ea1ea03faac7bbdb0c4f9af0a2e1eae9cdba36",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/e63af48379d7a21d717aa02ee7ea1ea03faac7bbdb0c4f9af0a2e1eae9cdba36/payload.base.bin.gz",
+     "sha256": "c6db24b23106ee80847aefd19281ca827e2f1d8e18d28165e0bc7bcc6ff8b812",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "a8aef6ef2b6803db57f9fb142e8ef4542ba452ed48aa1179555974a6ea5b6b28",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/a8aef6ef2b6803db57f9fb142e8ef4542ba452ed48aa1179555974a6ea5b6b28/payload.captures.bin.gz",
+     "sha256": "d7133ab98a5ca77ae3e8d83ff7fe3bed01252d87a8c03d7ec5958fb7582c1963",
+     "size": 983575
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/9b5fd7172085cd82527b52e9d1ecd1bdc86e5e0256ff3e2c62b9a2f51bd44c61/payload.json.gz",
+    "sha256": "9b5fd7172085cd82527b52e9d1ecd1bdc86e5e0256ff3e2c62b9a2f51bd44c61",
+    "size": 1856
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0bc42-r23-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "2000465907580894cf4c7069270b6543b40f0f751a5882d41796ffbe0425b447",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/2000465907580894cf4c7069270b6543b40f0f751a5882d41796ffbe0425b447/payload.base.bin.gz",
+     "sha256": "a22953ed308ee89885bf7e8e56fda7350588f58053faf0a60835386b656665c4",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "7219610209898cb78e6b204bef005f47e4896e8fd9f1877868fd79eeb5072afb",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/7219610209898cb78e6b204bef005f47e4896e8fd9f1877868fd79eeb5072afb/payload.captures.bin.gz",
+     "sha256": "96d98daf6b319617b454508ffe6e601be50ae2430ca7b9559954c44ff64c29bb",
+     "size": 983539
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/575c837835c8ac5c6ae7462a8dcd8b8c0f31e4b03b11417b4567dcd25a99bdcc/payload.json.gz",
+    "sha256": "575c837835c8ac5c6ae7462a8dcd8b8c0f31e4b03b11417b4567dcd25a99bdcc",
+    "size": 1862
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0bc42-r29-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "d5d94cd185e028c2874f735e2d887297372c557538439cf0d4f3129f54d3a6b9",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/d5d94cd185e028c2874f735e2d887297372c557538439cf0d4f3129f54d3a6b9/payload.base.bin.gz",
+     "sha256": "584ac18a31c355909bc50166263667db7ea07f0cc85e5c9b4cf45d38d2441f80",
+     "size": 1443569
+    },
+    "captures.bin": {
+     "compressed_sha256": "45b1d8e801e5f75d2a3db77d66a3e9ac4faea2303e971ca3077a4c80a292f80a",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/45b1d8e801e5f75d2a3db77d66a3e9ac4faea2303e971ca3077a4c80a292f80a/payload.captures.bin.gz",
+     "sha256": "f50d68d8fe97672760f3de42b93314168c08c8866351ab534f34084313bf9bff",
+     "size": 983539
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/ed40416bafa2a2ecddcb45b97f7b66b368001115ed5a7da197fbfb9baec6f6ca/payload.json.gz",
+    "sha256": "ed40416bafa2a2ecddcb45b97f7b66b368001115ed5a7da197fbfb9baec6f6ca",
+    "size": 1864
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0bc6b-r06-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "b7c3e0e54e9615b52636607ab42faa6d56d769e2190a3ff912e26a78746edb99",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/b7c3e0e54e9615b52636607ab42faa6d56d769e2190a3ff912e26a78746edb99/payload.base.bin.gz",
+     "sha256": "dda4aebecfba00a78df8474c173a1973291dcf5eab4259bd6c5ceaf100b2b917",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "fc7611b9f5f35ec935f5d547dbdc0ae2ad3db2a93ad50b655e56fc076106c91f",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/fc7611b9f5f35ec935f5d547dbdc0ae2ad3db2a93ad50b655e56fc076106c91f/payload.captures.bin.gz",
+     "sha256": "672cddfc6140c36d56349748a70579d51a7f115a428713f667239377944bb856",
+     "size": 983575
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/a55966ef4e8c4998c0a235ec1bf91828eee6390da1ee86504a9ef20b5cbdaf78/payload.json.gz",
+    "sha256": "a55966ef4e8c4998c0a235ec1bf91828eee6390da1ee86504a9ef20b5cbdaf78",
+    "size": 1861
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0bc6b-r12-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "904c8f3acf6c182168340535c2f7b13cbcd826c3ed0e50376041c4e37acf8c40",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/904c8f3acf6c182168340535c2f7b13cbcd826c3ed0e50376041c4e37acf8c40/payload.base.bin.gz",
+     "sha256": "536b0ffee466b7d86cce98406f05d80a44b6f9f2fc07842b41002941c9adcf90",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "378505967f7dae6c13bf54bd12cfedc204b0c2aba5bc8b517691b82af983b80b",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/378505967f7dae6c13bf54bd12cfedc204b0c2aba5bc8b517691b82af983b80b/payload.captures.bin.gz",
+     "sha256": "83acb92681b55678f3f30d28280c6b46044af3ec5323eb2319fd51c7094752f9",
+     "size": 1967150
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/5b2747841f7df6d7441c34491be72cc82547a1430e7add7e6fc1580ea65210ab/payload.json.gz",
+    "sha256": "5b2747841f7df6d7441c34491be72cc82547a1430e7add7e6fc1580ea65210ab",
+    "size": 1868
+   }
+  },
+  "build/runtime/2026-11-07-cr17-batch13/full-script-0bc6b-r23-r02/capture": {
+   "capture_stream_scope": "Only intact retained FEQC records are used. The legacy recorder stops appending at16MiB; this is not a complete call census.",
+   "inputs": {
+    "base.bin": {
+     "compressed_sha256": "c5bfebc6476d89d3c998779feccabed6692b5bbd4ccaab38d2ae74a03f760b7a",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/c5bfebc6476d89d3c998779feccabed6692b5bbd4ccaab38d2ae74a03f760b7a/payload.base.bin.gz",
+     "sha256": "b1b0cdd2f64c444752983e972a85e676c553e753fd9863d6b41806ca5563251d",
+     "size": 1443568
+    },
+    "captures.bin": {
+     "compressed_sha256": "484d142a89148a52e5a668ff9252b5e3aec9adae5260db4482a777f4a5bb7f6b",
+     "encoding": "gzip",
+     "path": "build/saves/oracle/cr17/objects/484d142a89148a52e5a668ff9252b5e3aec9adae5260db4482a777f4a5bb7f6b/payload.captures.bin.gz",
+     "sha256": "adc6aa9a89fcf0239a6110a843b5fdea6fd11adadc0e4188c911bb1ef2d8712a",
+     "size": 983539
+    }
+   },
+   "receipt": {
+    "path": "build/saves/oracle/cr17/objects/38bb97c7e8cca9339f619e393865ce1ad842b985bab58a7f3c7fd9cca4d56a64/payload.json.gz",
+    "sha256": "38bb97c7e8cca9339f619e393865ce1ad842b985bab58a7f3c7fd9cca4d56a64",
+    "size": 1866
+   }
+  }
+ },
+ "states_admitted": 40,
+ "status": "original-interpreter-admitted; C# methods/equivalence pending"
+}

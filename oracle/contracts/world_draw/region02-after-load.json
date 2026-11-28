@@ -1,0 +1,14 @@
+{
+ "boundary": "one synchronized VGA renderer frame after the last idle-pump observation",
+ "capture_vertical_ordinal": 9933,
+ "exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "png": "build/runtime/2026-10-22-world-step/region02-pixels/captures/dsun_000-320.png",
+ "png_sha256": "7bc9312f25014daadfbb5ee496886bad9bf55852504bc15951fee88f44afaa92",
+ "rgb_sha256": "67cf8d303206d517a878a668786948d16487bd43945b238c3202855212b10927",
+ "save_sha256": "a2bbd293d2b74f9282af9b377775a313780c76465637f8498ab904f32bcc2819",
+ "schema": "dsun.world-pixels.v1",
+ "size": [
+  320,
+  200
+ ]
+}

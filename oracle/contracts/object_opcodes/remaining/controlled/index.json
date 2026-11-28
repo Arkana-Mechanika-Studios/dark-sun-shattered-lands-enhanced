@@ -1,0 +1,60 @@
+{
+ "schema": "dsun.object-world-fixture-index.v1",
+ "original_exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "script_archive_sha256": "405fdadcf703b9ac15d05735e0a74cb41419e9178c6aced9f02538314dd6eb04",
+ "values_sha256": "bc642abcbe93c9242c98f85ebf10f6847e66b969ef2b3e2329223af48ff8824c",
+ "reachability_sha256": "73bda824930b8984caef7945675a5ed1015563fb58f728cae1ac0b629d497781",
+ "functions": [
+  {
+   "function": "seg_0898/sub_18A24",
+   "file_offset": 56868,
+   "opcodes": [],
+   "fixture": "cases/0de24.json",
+   "sha256": "0414ab89bbdd5e85836795ebafd317bcc46856714683fb53a10db859193b5610",
+   "cases": 4,
+   "complete_cases": 4,
+   "target": 20,
+   "controlled_argument_cases": 4,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 4
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1a0a/sub_2A356",
+   "file_offset": 128854,
+   "opcodes": [],
+   "fixture": "cases/1f756.json",
+   "sha256": "7fccc4caa954b5d573c9642d8150ba3a05327686cdaf22e25b9494b04844c984",
+   "cases": 7,
+   "complete_cases": 7,
+   "target": 20,
+   "controlled_argument_cases": 7,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 7
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "ovl_173/sub_74BA7",
+   "file_offset": 440343,
+   "opcodes": [],
+   "fixture": "cases/6b817.json",
+   "sha256": "f7c269f512b9b5bcb165ea53fbdd5f38181bea88e850df58e381613c24f755eb",
+   "cases": 2,
+   "complete_cases": 2,
+   "target": 20,
+   "controlled_argument_cases": 2,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 2
+   },
+   "status": "coverage gap"
+  }
+ ]
+}

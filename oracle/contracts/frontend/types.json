@@ -1,0 +1,751 @@
+{
+ "schema": "dsun.frontend-types.v1",
+ "exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "functions": [
+  {
+   "name": "title_callback",
+   "file_offset": 490592,
+   "size": 472,
+   "sha256": "d6b44f86ffce96172fdb56ebbf1750133f64ea5af9accb922ee3422b603f6789",
+   "argument_words": 12,
+   "function": "ovl_180/sub_80180",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "title_open",
+   "file_offset": 491112,
+   "size": 372,
+   "sha256": "ac5d8f7d4f50eb30f563241795a2cc30363b2eb12908c41ff7043c1ef36bce65",
+   "argument_words": 1,
+   "function": "ovl_180/sub_80388",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "title_close",
+   "file_offset": 491484,
+   "size": 87,
+   "sha256": "a3488634e2729e0b0958787f48da07df4ef078820fb1ac6eea68aa91f34868dd",
+   "argument_words": 1,
+   "function": "ovl_180/sub_804FC",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "statistics_open",
+   "file_offset": 566418,
+   "size": 713,
+   "sha256": "dd131531e43d134a50a5fdee5c89781d655ac5541521f4e25234a1f0d9922ca5",
+   "argument_words": 5,
+   "function": "ovl_199/sub_916D2",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "statistics_close",
+   "file_offset": 567131,
+   "size": 137,
+   "sha256": "515314f277af6730ad7d993c7df29390a49d07645db45e493523c0fafbdc59b1",
+   "argument_words": 0,
+   "function": "ovl_199/sub_9199B",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "creation_open",
+   "file_offset": 416831,
+   "size": 1487,
+   "sha256": "12149b95f44ea8346474077e7a8656263e54f20560a410c8ac0680c3e9f1223d",
+   "argument_words": 1,
+   "function": "ovl_168/sub_6F48F",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "creation_callback",
+   "file_offset": 418318,
+   "size": 395,
+   "sha256": "4518f0aa61a50571b2803ba2ebc75697b2504b9913de3eb30444bb14a73da44e",
+   "argument_words": 12,
+   "function": "ovl_168/sub_6FA5E",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "creation_done_gate",
+   "file_offset": 418819,
+   "size": 153,
+   "sha256": "caf36a40916a70bbc8881a0ca4479848143bbb66d1c7ab5607047b301da83400",
+   "argument_words": 0,
+   "function": "ovl_168/sub_6FC53",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "creation_finalize",
+   "file_offset": 418972,
+   "size": 1063,
+   "sha256": "3d2a2b442dd9daff2f28a554d2eac3f2607a1fc4c4bfc47996fffe86801b5994",
+   "argument_words": 2,
+   "function": "ovl_168/sub_6FCEC",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "creation_party_copy",
+   "file_offset": 420548,
+   "size": 557,
+   "sha256": "f636b6ae339fcee8993f6eaa25e27fd9276e858473115a44bec7d5d08282340b",
+   "argument_words": 1,
+   "function": "ovl_168/sub_70314",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "creation_discipline",
+   "file_offset": 421105,
+   "size": 262,
+   "sha256": "1992e31f667cef2875a18345cd2ad93cb07c423ecc15ccb759d5cfb4f5e5f8e7",
+   "argument_words": 1,
+   "function": "ovl_168/sub_70541",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "creation_class_toggle",
+   "file_offset": 408725,
+   "size": 597,
+   "sha256": "f90a877f592bf0c780f8e98b0e048cc380d639ca856188e13de2c3af00c96fb4",
+   "argument_words": 3,
+   "function": "ovl_167/sub_6D6E5",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "creation_level_xp",
+   "file_offset": 410997,
+   "size": 828,
+   "sha256": "d7d6ca6f4685ed36ecd86c4194df98982a5a0513b898703007d3785179ff34cb",
+   "argument_words": 0,
+   "function": "ovl_167/sub_6DFC5",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "creation_stat_roll",
+   "file_offset": 411917,
+   "size": 199,
+   "sha256": "2adefd658025633cfb2fecfb9a236b0f6e050f08185fc12b62c99fe1cc82217c",
+   "argument_words": 5,
+   "function": "ovl_167/sub_6E35D",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "load_selector",
+   "file_offset": 475904,
+   "size": 22,
+   "sha256": "0b0db96c6456b52691a21717182895c8f3fc6cdbf90eda48e4e629bdf6049c9a",
+   "argument_words": 0,
+   "function": "ovl_178/sub_7CBF0",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "save_selector",
+   "file_offset": 475926,
+   "size": 22,
+   "sha256": "c390c057d6e9c62b869df014854b8c259b10cce68bd3a0e818c2d82f0b76adc5",
+   "argument_words": 0,
+   "function": "ovl_178/sub_7CC06",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "save_dialog_open",
+   "file_offset": 476461,
+   "size": 288,
+   "sha256": "568d884fea0c3cc71fc538444c329935c7ca70654e182ab6ba7848d47c0ffe5c",
+   "argument_words": 0,
+   "function": "ovl_178/sub_7CE1D",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "save_dialog_cleanup",
+   "file_offset": 476749,
+   "size": 62,
+   "sha256": "f5f0dea946f0c9ccb251554992c3c21503524ed37936ce7d6abbd8ef78da1ee9",
+   "argument_words": 0,
+   "function": "ovl_178/sub_7CF3D",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "menu_save",
+   "file_offset": 476811,
+   "size": 288,
+   "sha256": "475b2a3e5db13ff0f0210b8a2156b56052e7f72f46433189c87e134cb417e77d",
+   "argument_words": 1,
+   "function": "ovl_178/sub_7CF7B",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "menu_load",
+   "file_offset": 477099,
+   "size": 287,
+   "sha256": "21b0e7130b909e501f93860b285f23e3d2ba006a23fc8a06ab7d09c69afc2055",
+   "argument_words": 1,
+   "function": "ovl_178/sub_7D09B",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "save_dialog_callback",
+   "file_offset": 477386,
+   "size": 1320,
+   "sha256": "2ce857553b98e77ee883c0afd8bbdc87c40873e85aa08e24b72a0d2d8a7d9917",
+   "argument_words": 12,
+   "function": "ovl_178/sub_7D1BA",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "save_to_disk",
+   "file_offset": 430381,
+   "size": 235,
+   "sha256": "1d5ff0a5b54cd7d857656cf95835cd2ef1fffc0606579f5aa6c021b2415cd7b2",
+   "argument_words": 4,
+   "function": "ovl_172/sub_7269D",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "load_from_disk",
+   "file_offset": 430616,
+   "size": 246,
+   "sha256": "a2196df38855dbd72c1ce48942ef9c1b6938a804339d6fdd565477abfce33b14",
+   "argument_words": 2,
+   "function": "ovl_172/sub_72788",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "party_death_normalize",
+   "file_offset": 367904,
+   "size": 313,
+   "sha256": "e5b5d32c556e9d3b8804d6988ad9c3649ea3f025d4b4af1f25e05ed82ecf28f9",
+   "argument_words": 0,
+   "function": "ovl_156/sub_64340",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "game_over",
+   "file_offset": 517209,
+   "size": 224,
+   "sha256": "7d6e7f5a7cc2d8d45ea0d36e1df948b6cd75f70d74b2dbcc083af46aa7dc7960",
+   "argument_words": 0,
+   "function": "ovl_186/sub_862E9",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "apply_damage",
+   "file_offset": 361882,
+   "size": 469,
+   "sha256": "e3cccd471ad0d562b34fbbb1348420707ac66485b272f46c7ba42eff0f8dafdf",
+   "argument_words": 2,
+   "function": "ovl_156/sub_62BBA",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "death_enqueue",
+   "file_offset": 362351,
+   "size": 50,
+   "sha256": "8b9859d072cf645724b4cb09f8dee9ec25b3d08787b53bb10ff6764af53aad16",
+   "argument_words": 1,
+   "function": "ovl_156/sub_62D8F",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "game_over_callback",
+   "file_offset": 517433,
+   "size": 48,
+   "sha256": "b21b0a684f025588a73c6be472e454d76f0c25aa63c59a53e73d117966d82116",
+   "argument_words": 12,
+   "function": "ovl_186/sub_863C9",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "game_over_cleanup",
+   "file_offset": 517481,
+   "size": 62,
+   "sha256": "a80648c338cf06cb74cffa02b87c7166c9d962d1af78d893541b60ea6f270541",
+   "argument_words": 0,
+   "function": "ovl_186/sub_863F9",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "gui_append",
+   "file_offset": 217690,
+   "size": 180,
+   "sha256": "f2c89f1273bec4effa388b7711e6eb241ff870272524a700ca5addc773120846",
+   "argument_words": 2,
+   "function": "seg_2fc2/sub_3FE5A",
+   "address_kind": "res"
+  },
+  {
+   "name": "gui_poll_message",
+   "file_offset": 176245,
+   "size": 601,
+   "sha256": "56d8ceec77007b0a76d6b048e50401072af35bc0be0ae2a7debb1d136c9d23c8",
+   "argument_words": 4,
+   "function": "seg_2531/sub_35C75",
+   "address_kind": "res"
+  },
+  {
+   "name": "modal_window_poll",
+   "file_offset": 175948,
+   "size": 191,
+   "sha256": "181498671e14101d5e276d5592864697d93296033edadef08f33979f5cbd8161",
+   "argument_words": 4,
+   "function": "seg_2531/sub_35B4C",
+   "address_kind": "res"
+  },
+  {
+   "name": "gui_dispatch_message",
+   "file_offset": 175639,
+   "size": 51,
+   "sha256": "6ec51de140c5e72666457bf5083394951d68bfb948ab5cc92df0210c1c46d1d6",
+   "argument_words": 12,
+   "function": "seg_2531/sub_35A17",
+   "address_kind": "res"
+  },
+  {
+   "name": "button_set_state",
+   "file_offset": 195818,
+   "size": 212,
+   "sha256": "d794e0b2a10fb1dd63c0880b7e37bf144e4c6f30699a0b200dda64f8f99859ef",
+   "argument_words": 5,
+   "function": "seg_2a1d/sub_3A8EA",
+   "address_kind": "res"
+  },
+  {
+   "name": "find_control",
+   "file_offset": 175022,
+   "size": 325,
+   "sha256": "4cb6470b8c5f5ac2024db63c415dc8831c307e63b311fea5cf0ac85684f6f096",
+   "argument_words": 5,
+   "function": "seg_2531/sub_357AE",
+   "address_kind": "res"
+  }
+ ],
+ "globals": [
+  [
+   3017,
+   "region_mode",
+   "i16"
+  ],
+  [
+   4570,
+   "character_dialog",
+   "i16"
+  ],
+  [
+   4458,
+   "all_party_dead",
+   "i16"
+  ],
+  [
+   4566,
+   "clock",
+   "u32"
+  ],
+  [
+   16674,
+   "random_state",
+   "u32"
+  ],
+  [
+   18816,
+   "creation_sphere_mask",
+   "u16"
+  ],
+  [
+   18818,
+   "creation_school_mask",
+   "u16"
+  ]
+ ],
+ "pointers": [
+  [
+   15487,
+   0,
+   "title_window"
+  ],
+  [
+   16606,
+   0,
+   "statistics_window"
+  ],
+  [
+   15271,
+   1254,
+   "save_window"
+  ],
+  [
+   17238,
+   4516,
+   "active_window"
+  ],
+  [
+   17238,
+   4508,
+   "active_character"
+  ],
+  [
+   17238,
+   4512,
+   "active_combat"
+  ],
+  [
+   16268,
+   0,
+   "game_over_window"
+  ]
+ ],
+ "optional_globals": [
+  {
+   "offset": 4476,
+   "name": "region",
+   "type": "i16",
+   "case_flag": "region_projection"
+  }
+ ],
+ "characters": {
+  "pool_pointer": 5729,
+  "active_pointer": 4508,
+  "stride": 71,
+  "count": 4,
+  "fields": [
+   [
+    8,
+    "base_hit_points",
+    "i16"
+   ],
+   [
+    12,
+    "base_psionic_points",
+    "i16"
+   ],
+   [
+    18,
+    "legal_classes",
+    "u16"
+   ],
+   [
+    24,
+    "field_18",
+    "i8"
+   ],
+   [
+    41,
+    "magic_resistance",
+    "i8"
+   ],
+   [
+    60,
+    "allegiance",
+    "u8"
+   ],
+   [
+    62,
+    "spell_group",
+    "u8"
+   ],
+   [
+    70,
+    "psionic_group",
+    "u8"
+   ],
+   [
+    27,
+    "byte_1b",
+    "i8"
+   ],
+   [
+    28,
+    "byte_1c",
+    "i8"
+   ],
+   [
+    29,
+    "byte_1d",
+    "i8"
+   ],
+   [
+    30,
+    "byte_1e",
+    "i8"
+   ],
+   [
+    31,
+    "byte_1f",
+    "i8"
+   ],
+   [
+    32,
+    "byte_20",
+    "i8"
+   ],
+   [
+    33,
+    "byte_21",
+    "i8"
+   ],
+   [
+    34,
+    "byte_22",
+    "i8"
+   ],
+   [
+    35,
+    "byte_23",
+    "i8"
+   ],
+   [
+    36,
+    "byte_24",
+    "i8"
+   ],
+   [
+    37,
+    "byte_25",
+    "i8"
+   ],
+   [
+    38,
+    "byte_26",
+    "i8"
+   ],
+   [
+    54,
+    "byte_36",
+    "i8"
+   ],
+   [
+    55,
+    "byte_37",
+    "i8"
+   ],
+   [
+    56,
+    "byte_38",
+    "i8"
+   ],
+   [
+    57,
+    "byte_39",
+    "i8"
+   ],
+   [
+    58,
+    "byte_3a",
+    "i8"
+   ],
+   [
+    59,
+    "byte_3b",
+    "i8"
+   ],
+   [
+    10,
+    "maximum_hit_points",
+    "i16"
+   ],
+   [
+    14,
+    "load_word",
+    "i16"
+   ],
+   [
+    16,
+    "external_id",
+    "i16"
+   ]
+  ],
+  "classes": {
+   "offset": 33,
+   "count": 3,
+   "type": "u8"
+  },
+  "attribute_offsets": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "level_offsets": [
+   36,
+   37,
+   38
+  ]
+ },
+ "optional_combat": {
+  "case_flag": "combat_projection",
+  "pool_pointer": 5733,
+  "stride": 58,
+  "count": 4,
+  "fields": [
+   [
+    0,
+    "hit_points",
+    "i16"
+   ],
+   [
+    2,
+    "psionic_points",
+    "i16"
+   ],
+   [
+    4,
+    "character_index",
+    "i16"
+   ],
+   [
+    6,
+    "external_id",
+    "i16"
+   ],
+   [
+    8,
+    "ready_item",
+    "i16"
+   ],
+   [
+    10,
+    "weapon",
+    "i16"
+   ],
+   [
+    12,
+    "pack",
+    "i16"
+   ],
+   [
+    22,
+    "special_attack",
+    "u8"
+   ],
+   [
+    23,
+    "special_defense",
+    "u8"
+   ],
+   [
+    24,
+    "icon",
+    "i16"
+   ],
+   [
+    26,
+    "armor_class",
+    "i8"
+   ],
+   [
+    27,
+    "movement",
+    "i8"
+   ],
+   [
+    28,
+    "status",
+    "i8"
+   ],
+   [
+    29,
+    "allegiance",
+    "u8"
+   ],
+   [
+    31,
+    "thac0",
+    "i8"
+   ],
+   [
+    32,
+    "priority",
+    "u8"
+   ],
+   [
+    33,
+    "flags",
+    "u8"
+   ],
+   [
+    34,
+    "strength",
+    "u8"
+   ],
+   [
+    35,
+    "dexterity",
+    "u8"
+   ],
+   [
+    36,
+    "constitution",
+    "u8"
+   ],
+   [
+    37,
+    "intelligence",
+    "u8"
+   ],
+   [
+    38,
+    "wisdom",
+    "u8"
+   ],
+   [
+    39,
+    "charisma",
+    "u8"
+   ],
+   [
+    56,
+    "last_direction",
+    "i16"
+   ]
+  ],
+  "party_slots": {
+   "image_segment": 14706,
+   "offset": 3126,
+   "stride": 3,
+   "fields": [
+    [
+     0,
+     "state",
+     "u8"
+    ],
+    [
+     1,
+     "combat_index",
+     "i16"
+    ]
+   ]
+  },
+  "death_queue": {
+   "image_segment": 14269,
+   "count_offset": 4,
+   "records_offset": 7,
+   "stride": 2,
+   "maximum": 42,
+   "type": "i16",
+   "selection": "active count only"
+  }
+ },
+ "gui_message": {
+  "words": 12,
+  "event_word": 0,
+  "control_word": 1,
+  "keyboard_word": 6,
+  "passing": "by_value"
+ },
+ "modal_poll": {
+  "file_offset": 175948,
+  "window_pointer_word": 0,
+  "output_pointer_word": 2,
+  "output_words": 12,
+  "input_boundary": "Post-init modal poll with exact live game-over window pointer"
+ },
+ "save_records": {
+  "image_segment": 15271,
+  "count": 10,
+  "stride": 125,
+  "filename_offset": 2,
+  "caption_offset": 82,
+  "publication": "string lengths and SHA256 only"
+ },
+ "state_hash": "SHA256 canonical sorted JSON"
+}

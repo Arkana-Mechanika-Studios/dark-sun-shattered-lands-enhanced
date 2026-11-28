@@ -1,0 +1,2496 @@
+{
+ "actions": [
+  {
+   "resource": 4,
+   "service": "controlled-native-movie-run"
+  }
+ ],
+ "caller_and_scaffolding_restored": true,
+ "clock": "native XMIDI trigger counter 3931:02C5; separate 70Hz palette-pump timer",
+ "events": [
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    4,
+    0
+   ],
+   "file_offset": 597264,
+   "name": "movie_run",
+   "phase": "entry",
+   "sequence": 0,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 0,
+    "cycles_active": 0,
+    "end_of_chunk": 0,
+    "first_frame": 0,
+    "frame": 0,
+    "initialized": 1,
+    "last_frame": 0,
+    "last_tick": 798,
+    "movie_tick": 815,
+    "registered": 0,
+    "resource": 1,
+    "script_position": 86,
+    "stream_offset": 0
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    65535
+   ],
+   "file_offset": 600638,
+   "name": "movie_error",
+   "phase": "entry",
+   "sequence": 1,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 0,
+    "cycles_active": 0,
+    "end_of_chunk": 0,
+    "first_frame": 0,
+    "frame": 0,
+    "initialized": 1,
+    "last_frame": 0,
+    "last_tick": 798,
+    "movie_tick": 815,
+    "registered": 0,
+    "resource": 1,
+    "script_position": 86,
+    "stream_offset": 0
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 0,
+   "entry_sequence": 1,
+   "name": "movie_error",
+   "phase": "return",
+   "sequence": 2,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 0,
+    "cycles_active": 0,
+    "end_of_chunk": 0,
+    "first_frame": 0,
+    "frame": 0,
+    "initialized": 1,
+    "last_frame": 0,
+    "last_tick": 798,
+    "movie_tick": 815,
+    "registered": 0,
+    "resource": 1,
+    "script_position": 86,
+    "stream_offset": 0
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    7,
+    0
+   ],
+   "file_offset": 600288,
+   "name": "palette_load",
+   "phase": "entry",
+   "sequence": 3,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 0,
+    "first_frame": 0,
+    "frame": 0,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 798,
+    "movie_tick": 0,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 0,
+    "stream_offset": 0
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    256
+   ],
+   "file_offset": 166036,
+   "name": "palette_write",
+   "palette": {
+    "count": 256,
+    "first": 0,
+    "sha256": "cd4d0a306513a0276a719507449055f53f5b8220d25b84fc23fee0450dfb4de4"
+   },
+   "phase": "entry",
+   "sequence": 4,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 0,
+    "first_frame": 0,
+    "frame": 0,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 798,
+    "movie_tick": 0,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 0,
+    "stream_offset": 0
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 4,
+   "name": "palette_write",
+   "phase": "return",
+   "sequence": 5,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 0,
+    "first_frame": 0,
+    "frame": 0,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 798,
+    "movie_tick": 0,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 0,
+    "stream_offset": 0
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 3,
+   "name": "palette_load",
+   "phase": "return",
+   "sequence": 6,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 0,
+    "first_frame": 0,
+    "frame": 0,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 798,
+    "movie_tick": 0,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 0,
+    "stream_offset": 0
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [],
+   "file_offset": 599722,
+   "name": "stream_frame",
+   "phase": "entry",
+   "sequence": 7,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 0,
+    "first_frame": 0,
+    "frame": 0,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 798,
+    "movie_tick": 0,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 2,
+    "stream_offset": 0
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bitmap": {
+    "frame": 0,
+    "page": 0,
+    "x": 0,
+    "y": 0
+   },
+   "file_offset": 140832,
+   "name": "bitmap",
+   "phase": "entry",
+   "sequence": 8,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 0,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 798,
+    "movie_tick": 0,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 2,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 8,
+   "frame_index": 0,
+   "name": "bitmap",
+   "phase": "return",
+   "readback_clock": {
+    "after": 22,
+    "before": 22
+   },
+   "sequence": 9,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 0,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 798,
+    "movie_tick": 22,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 2,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 1,
+   "entry_sequence": 7,
+   "name": "stream_frame",
+   "phase": "return",
+   "sequence": 10,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 1,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 0,
+    "movie_tick": 22,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 2,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    4,
+    0
+   ],
+   "file_offset": 600288,
+   "name": "palette_load",
+   "phase": "entry",
+   "sequence": 11,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 1,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 0,
+    "movie_tick": 22,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 3,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    256
+   ],
+   "file_offset": 166036,
+   "name": "palette_write",
+   "palette": {
+    "count": 256,
+    "first": 0,
+    "sha256": "d0c2c65568897ef012b7929338275f59891b1ed6021b12792e2315fc67826c68"
+   },
+   "phase": "entry",
+   "sequence": 12,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 1,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 0,
+    "movie_tick": 22,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 3,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 12,
+   "name": "palette_write",
+   "phase": "return",
+   "sequence": 13,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 1,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 0,
+    "movie_tick": 22,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 3,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 11,
+   "name": "palette_load",
+   "phase": "return",
+   "sequence": 14,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 1,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 0,
+    "movie_tick": 22,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 3,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [],
+   "file_offset": 599722,
+   "name": "stream_frame",
+   "phase": "entry",
+   "sequence": 15,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 1,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 0,
+    "movie_tick": 22,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 5,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "bitmap": {
+    "frame": 1,
+    "page": 0,
+    "x": 0,
+    "y": 0
+   },
+   "file_offset": 140832,
+   "name": "bitmap",
+   "phase": "entry",
+   "sequence": 16,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 1,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 0,
+    "movie_tick": 22,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 5,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 16,
+   "frame_index": 1,
+   "name": "bitmap",
+   "phase": "return",
+   "readback_clock": {
+    "after": 23,
+    "before": 23
+   },
+   "sequence": 17,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 1,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 0,
+    "movie_tick": 23,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 5,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 1,
+   "entry_sequence": 15,
+   "name": "stream_frame",
+   "phase": "return",
+   "sequence": 18,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 2,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 22,
+    "movie_tick": 23,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 5,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [],
+   "file_offset": 599722,
+   "name": "stream_frame",
+   "phase": "entry",
+   "sequence": 19,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 2,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 22,
+    "movie_tick": 23,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 6,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   "bitmap": {
+    "frame": 2,
+    "page": 0,
+    "x": 0,
+    "y": 0
+   },
+   "file_offset": 140832,
+   "name": "bitmap",
+   "phase": "entry",
+   "sequence": 20,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 2,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 22,
+    "movie_tick": 23,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 6,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 20,
+   "frame_index": 2,
+   "name": "bitmap",
+   "phase": "return",
+   "readback_clock": {
+    "after": 26,
+    "before": 26
+   },
+   "sequence": 21,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 2,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 22,
+    "movie_tick": 26,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 6,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 1,
+   "entry_sequence": 19,
+   "name": "stream_frame",
+   "phase": "return",
+   "sequence": 22,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 3,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 23,
+    "movie_tick": 26,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 6,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [],
+   "file_offset": 599722,
+   "name": "stream_frame",
+   "phase": "entry",
+   "sequence": 23,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 3,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 23,
+    "movie_tick": 26,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 7,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    0,
+    0,
+    0,
+    3
+   ],
+   "bitmap": {
+    "frame": 3,
+    "page": 0,
+    "x": 0,
+    "y": 0
+   },
+   "file_offset": 140832,
+   "name": "bitmap",
+   "phase": "entry",
+   "sequence": 24,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 3,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 23,
+    "movie_tick": 26,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 7,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 24,
+   "frame_index": 3,
+   "name": "bitmap",
+   "phase": "return",
+   "readback_clock": {
+    "after": 35,
+    "before": 35
+   },
+   "sequence": 25,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 3,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 23,
+    "movie_tick": 35,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 7,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 1,
+   "entry_sequence": 23,
+   "name": "stream_frame",
+   "phase": "return",
+   "sequence": 26,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 4,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 26,
+    "movie_tick": 35,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 7,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [],
+   "file_offset": 599722,
+   "name": "stream_frame",
+   "phase": "entry",
+   "sequence": 27,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 4,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 26,
+    "movie_tick": 35,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 8,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    0,
+    0,
+    0,
+    4
+   ],
+   "bitmap": {
+    "frame": 4,
+    "page": 0,
+    "x": 0,
+    "y": 0
+   },
+   "file_offset": 140832,
+   "name": "bitmap",
+   "phase": "entry",
+   "sequence": 28,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 4,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 26,
+    "movie_tick": 35,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 8,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 28,
+   "frame_index": 4,
+   "name": "bitmap",
+   "phase": "return",
+   "readback_clock": {
+    "after": 48,
+    "before": 48
+   },
+   "sequence": 29,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 4,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 26,
+    "movie_tick": 48,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 8,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 1,
+   "entry_sequence": 27,
+   "name": "stream_frame",
+   "phase": "return",
+   "sequence": 30,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 5,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 35,
+    "movie_tick": 48,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 8,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [],
+   "file_offset": 599722,
+   "name": "stream_frame",
+   "phase": "entry",
+   "sequence": 31,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 5,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 35,
+    "movie_tick": 48,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 9,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    0,
+    0,
+    0,
+    5
+   ],
+   "bitmap": {
+    "frame": 5,
+    "page": 0,
+    "x": 0,
+    "y": 0
+   },
+   "file_offset": 140832,
+   "name": "bitmap",
+   "phase": "entry",
+   "sequence": 32,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 5,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 35,
+    "movie_tick": 48,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 9,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 32,
+   "frame_index": 5,
+   "name": "bitmap",
+   "phase": "return",
+   "readback_clock": {
+    "after": 49,
+    "before": 49
+   },
+   "sequence": 33,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 5,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 35,
+    "movie_tick": 49,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 9,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 1,
+   "entry_sequence": 31,
+   "name": "stream_frame",
+   "phase": "return",
+   "sequence": 34,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 6,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 48,
+    "movie_tick": 49,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 9,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [],
+   "file_offset": 599722,
+   "name": "stream_frame",
+   "phase": "entry",
+   "sequence": 35,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 6,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 48,
+    "movie_tick": 49,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 10,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    0,
+    0,
+    0,
+    6
+   ],
+   "bitmap": {
+    "frame": 6,
+    "page": 0,
+    "x": 0,
+    "y": 0
+   },
+   "file_offset": 140832,
+   "name": "bitmap",
+   "phase": "entry",
+   "sequence": 36,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 6,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 48,
+    "movie_tick": 49,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 10,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 36,
+   "frame_index": 6,
+   "name": "bitmap",
+   "phase": "return",
+   "readback_clock": {
+    "after": 50,
+    "before": 50
+   },
+   "sequence": 37,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 6,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 48,
+    "movie_tick": 50,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 10,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 1,
+   "entry_sequence": 35,
+   "name": "stream_frame",
+   "phase": "return",
+   "sequence": 38,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 7,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 49,
+    "movie_tick": 50,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 10,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [],
+   "file_offset": 599722,
+   "name": "stream_frame",
+   "phase": "entry",
+   "sequence": 39,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 7,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 49,
+    "movie_tick": 50,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 11,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    0,
+    0,
+    0,
+    7
+   ],
+   "bitmap": {
+    "frame": 7,
+    "page": 0,
+    "x": 0,
+    "y": 0
+   },
+   "file_offset": 140832,
+   "name": "bitmap",
+   "phase": "entry",
+   "sequence": 40,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 7,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 49,
+    "movie_tick": 50,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 11,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 40,
+   "frame_index": 7,
+   "name": "bitmap",
+   "phase": "return",
+   "readback_clock": {
+    "after": 51,
+    "before": 51
+   },
+   "sequence": 41,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 7,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 49,
+    "movie_tick": 51,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 11,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 1,
+   "entry_sequence": 39,
+   "name": "stream_frame",
+   "phase": "return",
+   "sequence": 42,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 8,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 50,
+    "movie_tick": 51,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 11,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [],
+   "file_offset": 599722,
+   "name": "stream_frame",
+   "phase": "entry",
+   "sequence": 43,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 8,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 50,
+    "movie_tick": 51,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 12,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    0,
+    0,
+    0,
+    8
+   ],
+   "bitmap": {
+    "frame": 8,
+    "page": 0,
+    "x": 0,
+    "y": 0
+   },
+   "file_offset": 140832,
+   "name": "bitmap",
+   "phase": "entry",
+   "sequence": 44,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 8,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 50,
+    "movie_tick": 51,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 12,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 44,
+   "frame_index": 8,
+   "name": "bitmap",
+   "phase": "return",
+   "readback_clock": {
+    "after": 51,
+    "before": 51
+   },
+   "sequence": 45,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 8,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 50,
+    "movie_tick": 51,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 12,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 1,
+   "entry_sequence": 43,
+   "name": "stream_frame",
+   "phase": "return",
+   "sequence": 46,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 9,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 51,
+    "movie_tick": 51,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 12,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [],
+   "file_offset": 599722,
+   "name": "stream_frame",
+   "phase": "entry",
+   "sequence": 47,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 9,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 51,
+    "movie_tick": 51,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 13,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    0,
+    0,
+    0,
+    9
+   ],
+   "bitmap": {
+    "frame": 9,
+    "page": 0,
+    "x": 0,
+    "y": 0
+   },
+   "file_offset": 140832,
+   "name": "bitmap",
+   "phase": "entry",
+   "sequence": 48,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 9,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 51,
+    "movie_tick": 52,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 13,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 48,
+   "frame_index": 9,
+   "name": "bitmap",
+   "phase": "return",
+   "readback_clock": {
+    "after": 52,
+    "before": 52
+   },
+   "sequence": 49,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 9,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 51,
+    "movie_tick": 52,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 13,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 1,
+   "entry_sequence": 47,
+   "name": "stream_frame",
+   "phase": "return",
+   "sequence": 50,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 10,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 52,
+    "movie_tick": 52,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 13,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [],
+   "file_offset": 599722,
+   "name": "stream_frame",
+   "phase": "entry",
+   "sequence": 51,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 10,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 52,
+    "movie_tick": 52,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 14,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    0,
+    0,
+    0,
+    10
+   ],
+   "bitmap": {
+    "frame": 10,
+    "page": 0,
+    "x": 0,
+    "y": 0
+   },
+   "file_offset": 140832,
+   "name": "bitmap",
+   "phase": "entry",
+   "sequence": 52,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 10,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 52,
+    "movie_tick": 53,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 14,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 52,
+   "frame_index": 10,
+   "name": "bitmap",
+   "phase": "return",
+   "readback_clock": {
+    "after": 53,
+    "before": 53
+   },
+   "sequence": 53,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 10,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 52,
+    "movie_tick": 53,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 14,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 1,
+   "entry_sequence": 51,
+   "name": "stream_frame",
+   "phase": "return",
+   "sequence": 54,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 11,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 53,
+    "movie_tick": 53,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 14,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [],
+   "file_offset": 599722,
+   "name": "stream_frame",
+   "phase": "entry",
+   "sequence": 55,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 11,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 53,
+    "movie_tick": 53,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 15,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [
+    0,
+    0,
+    0,
+    0,
+    11
+   ],
+   "bitmap": {
+    "frame": 11,
+    "page": 0,
+    "x": 0,
+    "y": 0
+   },
+   "file_offset": 140832,
+   "name": "bitmap",
+   "phase": "entry",
+   "sequence": 56,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 11,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 53,
+    "movie_tick": 54,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 15,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 56,
+   "frame_index": 11,
+   "name": "bitmap",
+   "phase": "return",
+   "readback_clock": {
+    "after": 54,
+    "before": 54
+   },
+   "sequence": 57,
+   "state": {
+    "chunk": 0,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 1,
+    "first_frame": 0,
+    "frame": 11,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 53,
+    "movie_tick": 54,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 15,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 1,
+   "entry_sequence": 55,
+   "name": "stream_frame",
+   "phase": "return",
+   "sequence": 58,
+   "state": {
+    "chunk": 1,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 0,
+    "first_frame": 12,
+    "frame": 12,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 54,
+    "movie_tick": 54,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 15,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "argument_words": [],
+   "file_offset": 599969,
+   "name": "wait_ticks",
+   "phase": "entry",
+   "sequence": 59,
+   "state": {
+    "chunk": 1,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 0,
+    "first_frame": 12,
+    "frame": 12,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 54,
+    "movie_tick": 54,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 16,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "entry_sequence": 59,
+   "name": "wait_ticks",
+   "phase": "return",
+   "sequence": 60,
+   "state": {
+    "chunk": 1,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 0,
+    "first_frame": 12,
+    "frame": 12,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 69,
+    "movie_tick": 69,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 16,
+    "stream_offset": 63325
+   }
+  },
+  {
+   "action": "natural-opening-scene",
+   "ax": 1,
+   "entry_sequence": 0,
+   "name": "movie_run",
+   "phase": "return",
+   "sequence": 61,
+   "state": {
+    "chunk": 1,
+    "chunk_count": 1,
+    "cycles_active": 0,
+    "end_of_chunk": 0,
+    "first_frame": 12,
+    "frame": 12,
+    "initialized": 1,
+    "last_frame": 11,
+    "last_tick": 69,
+    "movie_tick": 69,
+    "registered": 1,
+    "resource": 4,
+    "script_position": 22,
+    "stream_offset": 63325
+   }
+  }
+ ],
+ "final_state": {
+  "chunk": 1,
+  "chunk_count": 1,
+  "cycles_active": 0,
+  "end_of_chunk": 0,
+  "first_frame": 12,
+  "frame": 12,
+  "initialized": 1,
+  "last_frame": 11,
+  "last_tick": 69,
+  "movie_tick": 69,
+  "registered": 1,
+  "resource": 4,
+  "script_position": 22,
+  "stream_offset": 63325
+ },
+ "frames": [
+  {
+   "compressed_sha256": "74ac660773a57419dead43efc3d6a04a081cc5afcbb8d60101b2cd41760b8c54",
+   "encoding": "gzip: 64000 top-left row-major index bytes, then 768 active palette RGB8 bytes",
+   "event_sequence": 9,
+   "height": 200,
+   "id": "frame-0000",
+   "indices_sha256": "a526be68c21ba8e65f964ccd8ac15c44550ef2dc36ac86ef079766340960e23c",
+   "palette_rgb8_sha256": "6bacc9560e820bc1c2ddaa817456facaa5b7217690ba8282a1274e4a0239ba93",
+   "payload_sha256": "75719ca7297365eea1c2f934197ff6e57d965645ec9075cd2435aca5f83ae7c0",
+   "private_checkout_from_project": ".worktrees/recorder",
+   "private_file": "build/runtime/2026-10-25-cr3-cinematics/native-stream4/frame-0000/frame-0000.frame.gz",
+   "recipe": {
+    "action": "natural-opening-scene",
+    "sequence": 9
+   },
+   "recorder_sha256": "8bd4a050f35ad725b85081b68f9b045e70e3c58bb2bb1ce5bd78cbf7a7e57c80",
+   "rgb_sha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5",
+   "schema": "dsun.original-indexed-frame.v1",
+   "scope": "Original presentation observation; no function-equivalence or full-script-return claim. Pixel/palette bytes remain private.",
+   "source_png_sha256": "0a502900337a0c34bee732f0237435e892c612985169a242f8bc93f217919c59",
+   "synchronization": {
+    "method": "paused VGA planes and active DAC at native draw return",
+    "video": {
+     "access_registers_and_borrowed_stack_restored": true,
+     "dac_sha256": "cd4d0a306513a0276a719507449055f53f5b8220d25b84fc23fee0450dfb4de4",
+     "registers": {
+      "crtc_mode": 227,
+      "memory": 6,
+      "mode": 64,
+      "offset": 40,
+      "read_map": 3,
+      "start_hi": 0,
+      "start_lo": 0,
+      "underline": 0
+     },
+     "start_factor": 1,
+     "stride": 80
+    }
+   },
+   "width": 320
+  },
+  {
+   "compressed_sha256": "b780a52596d03b20a08b8a8a9d8ec73893bf63d695ea032cb5ddd9a233df9924",
+   "encoding": "gzip: 64000 top-left row-major index bytes, then 768 active palette RGB8 bytes",
+   "event_sequence": 17,
+   "height": 200,
+   "id": "frame-0001",
+   "indices_sha256": "4eac46c221b3992ff8b12e13375793109d1e52b3de5fbe204db397f50a9ad168",
+   "palette_rgb8_sha256": "4af37a8c50a46c55d4e2c59387b6d5a699e89efd61358664558989eb646803a4",
+   "payload_sha256": "a4555beb6c7eb864aa21d603e36faaeed2d9594debe787fc4f0080d4cb160d9d",
+   "private_checkout_from_project": ".worktrees/recorder",
+   "private_file": "build/runtime/2026-10-25-cr3-cinematics/native-stream4/frame-0001/frame-0001.frame.gz",
+   "recipe": {
+    "action": "natural-opening-scene",
+    "sequence": 17
+   },
+   "recorder_sha256": "8bd4a050f35ad725b85081b68f9b045e70e3c58bb2bb1ce5bd78cbf7a7e57c80",
+   "rgb_sha256": "f37eff2b3b02783c38f6b5de3894fabfdb275b748575a8f3bcd766d48d821519",
+   "schema": "dsun.original-indexed-frame.v1",
+   "scope": "Original presentation observation; no function-equivalence or full-script-return claim. Pixel/palette bytes remain private.",
+   "source_png_sha256": "ed69e505317a89dcdea786d51d0837e41d72ecbbf3813094720a7be4cd45114f",
+   "synchronization": {
+    "method": "paused VGA planes and active DAC at native draw return",
+    "video": {
+     "access_registers_and_borrowed_stack_restored": true,
+     "dac_sha256": "d0c2c65568897ef012b7929338275f59891b1ed6021b12792e2315fc67826c68",
+     "registers": {
+      "crtc_mode": 227,
+      "memory": 6,
+      "mode": 64,
+      "offset": 40,
+      "read_map": 3,
+      "start_hi": 0,
+      "start_lo": 0,
+      "underline": 0
+     },
+     "start_factor": 1,
+     "stride": 80
+    }
+   },
+   "width": 320
+  },
+  {
+   "compressed_sha256": "31f0dea962f7d8d6622ad266942c1e12457339d2d0fc86d2cd583c1b279ac093",
+   "encoding": "gzip: 64000 top-left row-major index bytes, then 768 active palette RGB8 bytes",
+   "event_sequence": 21,
+   "height": 200,
+   "id": "frame-0002",
+   "indices_sha256": "73bd99daf4ba53df898f404d7e45b197d5bea2d6c99ca8595b36ec21f1507a9f",
+   "palette_rgb8_sha256": "4af37a8c50a46c55d4e2c59387b6d5a699e89efd61358664558989eb646803a4",
+   "payload_sha256": "3b7f148ed905ccc81080345be92b136861f2d27b68e3d07227339a57e4645910",
+   "private_checkout_from_project": ".worktrees/recorder",
+   "private_file": "build/runtime/2026-10-25-cr3-cinematics/native-stream4/frame-0002/frame-0002.frame.gz",
+   "recipe": {
+    "action": "natural-opening-scene",
+    "sequence": 21
+   },
+   "recorder_sha256": "8bd4a050f35ad725b85081b68f9b045e70e3c58bb2bb1ce5bd78cbf7a7e57c80",
+   "rgb_sha256": "488dea07e119894362ea75176078a56117c6f374de0dd38103562aef6baac157",
+   "schema": "dsun.original-indexed-frame.v1",
+   "scope": "Original presentation observation; no function-equivalence or full-script-return claim. Pixel/palette bytes remain private.",
+   "source_png_sha256": "cd46bb2b8f960177c272de6e6b0727aa91f924d80f07f7abab0cd0c0379dee37",
+   "synchronization": {
+    "method": "paused VGA planes and active DAC at native draw return",
+    "video": {
+     "access_registers_and_borrowed_stack_restored": true,
+     "dac_sha256": "d0c2c65568897ef012b7929338275f59891b1ed6021b12792e2315fc67826c68",
+     "registers": {
+      "crtc_mode": 227,
+      "memory": 6,
+      "mode": 64,
+      "offset": 40,
+      "read_map": 3,
+      "start_hi": 0,
+      "start_lo": 0,
+      "underline": 0
+     },
+     "start_factor": 1,
+     "stride": 80
+    }
+   },
+   "width": 320
+  },
+  {
+   "compressed_sha256": "c917150beb1424f08999f6aae283b69b4d589a575b2d45d6c9ce72d934b12b4b",
+   "encoding": "gzip: 64000 top-left row-major index bytes, then 768 active palette RGB8 bytes",
+   "event_sequence": 25,
+   "height": 200,
+   "id": "frame-0003",
+   "indices_sha256": "abe3c5f853815cb1930cc400b8fa2e88c1fdd2a0a9e98d3a2c578b39c1a7a7ed",
+   "palette_rgb8_sha256": "4af37a8c50a46c55d4e2c59387b6d5a699e89efd61358664558989eb646803a4",
+   "payload_sha256": "e606cac788498ac55eb923905a20117f4079296b9536e64f23252248ac5d9bd6",
+   "private_checkout_from_project": ".worktrees/recorder",
+   "private_file": "build/runtime/2026-10-25-cr3-cinematics/native-stream4/frame-0003/frame-0003.frame.gz",
+   "recipe": {
+    "action": "natural-opening-scene",
+    "sequence": 25
+   },
+   "recorder_sha256": "8bd4a050f35ad725b85081b68f9b045e70e3c58bb2bb1ce5bd78cbf7a7e57c80",
+   "rgb_sha256": "cdcb7efa20336914327c7e764395672e610dcd56a37382188257559aeeecd83f",
+   "schema": "dsun.original-indexed-frame.v1",
+   "scope": "Original presentation observation; no function-equivalence or full-script-return claim. Pixel/palette bytes remain private.",
+   "source_png_sha256": "148a3018a30d45218778a093858a481e355955d810a74a5fc3a00d8ff12e215e",
+   "synchronization": {
+    "method": "paused VGA planes and active DAC at native draw return",
+    "video": {
+     "access_registers_and_borrowed_stack_restored": true,
+     "dac_sha256": "d0c2c65568897ef012b7929338275f59891b1ed6021b12792e2315fc67826c68",
+     "registers": {
+      "crtc_mode": 227,
+      "memory": 6,
+      "mode": 64,
+      "offset": 40,
+      "read_map": 3,
+      "start_hi": 0,
+      "start_lo": 0,
+      "underline": 0
+     },
+     "start_factor": 1,
+     "stride": 80
+    }
+   },
+   "width": 320
+  },
+  {
+   "compressed_sha256": "7cb05060d2d240db6df3d08575c0bc914edff5c49ec9b21049a5ed6ff168352d",
+   "encoding": "gzip: 64000 top-left row-major index bytes, then 768 active palette RGB8 bytes",
+   "event_sequence": 29,
+   "height": 200,
+   "id": "frame-0004",
+   "indices_sha256": "b3a5fb9d4fb4d58e5d1729f1331142f497118c139fcacc5fd352d1a3b294dbaa",
+   "palette_rgb8_sha256": "4af37a8c50a46c55d4e2c59387b6d5a699e89efd61358664558989eb646803a4",
+   "payload_sha256": "fa15cc9393dfc7e4387536ae066e76ebc913c846e2c55f4ec1fcbe03ecdf860c",
+   "private_checkout_from_project": ".worktrees/recorder",
+   "private_file": "build/runtime/2026-10-25-cr3-cinematics/native-stream4/frame-0004/frame-0004.frame.gz",
+   "recipe": {
+    "action": "natural-opening-scene",
+    "sequence": 29
+   },
+   "recorder_sha256": "8bd4a050f35ad725b85081b68f9b045e70e3c58bb2bb1ce5bd78cbf7a7e57c80",
+   "rgb_sha256": "cd63cd3ed0d0225507fed0eaee32a9095b6a89566f5cf9a46111ff78b6601982",
+   "schema": "dsun.original-indexed-frame.v1",
+   "scope": "Original presentation observation; no function-equivalence or full-script-return claim. Pixel/palette bytes remain private.",
+   "source_png_sha256": "acd962c7b1cee40cd2abb5c30691d937ef958095023cf1ab4014437483babaaf",
+   "synchronization": {
+    "method": "paused VGA planes and active DAC at native draw return",
+    "video": {
+     "access_registers_and_borrowed_stack_restored": true,
+     "dac_sha256": "d0c2c65568897ef012b7929338275f59891b1ed6021b12792e2315fc67826c68",
+     "registers": {
+      "crtc_mode": 227,
+      "memory": 6,
+      "mode": 64,
+      "offset": 40,
+      "read_map": 3,
+      "start_hi": 0,
+      "start_lo": 0,
+      "underline": 0
+     },
+     "start_factor": 1,
+     "stride": 80
+    }
+   },
+   "width": 320
+  },
+  {
+   "compressed_sha256": "4b95231eba3319edf5ec01aafdf78d7ba509a04981330c1d9ecb3f057acd9231",
+   "encoding": "gzip: 64000 top-left row-major index bytes, then 768 active palette RGB8 bytes",
+   "event_sequence": 33,
+   "height": 200,
+   "id": "frame-0005",
+   "indices_sha256": "d15b4060825e1fccb33c6cc2df1ed292751a836613e2bbd7c65126d9b15dd3ff",
+   "palette_rgb8_sha256": "4af37a8c50a46c55d4e2c59387b6d5a699e89efd61358664558989eb646803a4",
+   "payload_sha256": "90ce5ee56d11b1b6850fd0be9e9eeae1bda8f24fb1d25c227b872fa3b111972f",
+   "private_checkout_from_project": ".worktrees/recorder",
+   "private_file": "build/runtime/2026-10-25-cr3-cinematics/native-stream4/frame-0005/frame-0005.frame.gz",
+   "recipe": {
+    "action": "natural-opening-scene",
+    "sequence": 33
+   },
+   "recorder_sha256": "8bd4a050f35ad725b85081b68f9b045e70e3c58bb2bb1ce5bd78cbf7a7e57c80",
+   "rgb_sha256": "4ea8d350a6feace2fbddd281599dc3bd58939e9a5723aacd5ee0623dc9a2cf9c",
+   "schema": "dsun.original-indexed-frame.v1",
+   "scope": "Original presentation observation; no function-equivalence or full-script-return claim. Pixel/palette bytes remain private.",
+   "source_png_sha256": "7387f16de201a5ea1393554636cc0ee789999da82cb30ef97f29474b5a651ce1",
+   "synchronization": {
+    "method": "paused VGA planes and active DAC at native draw return",
+    "video": {
+     "access_registers_and_borrowed_stack_restored": true,
+     "dac_sha256": "d0c2c65568897ef012b7929338275f59891b1ed6021b12792e2315fc67826c68",
+     "registers": {
+      "crtc_mode": 227,
+      "memory": 6,
+      "mode": 64,
+      "offset": 40,
+      "read_map": 3,
+      "start_hi": 0,
+      "start_lo": 0,
+      "underline": 0
+     },
+     "start_factor": 1,
+     "stride": 80
+    }
+   },
+   "width": 320
+  },
+  {
+   "compressed_sha256": "006b98c03eac59bff69d1558b3f4ab77e465939e2db898d98ecd127d2d522cfd",
+   "encoding": "gzip: 64000 top-left row-major index bytes, then 768 active palette RGB8 bytes",
+   "event_sequence": 37,
+   "height": 200,
+   "id": "frame-0006",
+   "indices_sha256": "8ed4eaa89d090b92b948268c55dd4f11b2581cbe20991b94141d3b9b96ef0b54",
+   "palette_rgb8_sha256": "4af37a8c50a46c55d4e2c59387b6d5a699e89efd61358664558989eb646803a4",
+   "payload_sha256": "273403df173a251dd6e27732ce2f86efb1c475758b76405e8430f0e7c0b5c770",
+   "private_checkout_from_project": ".worktrees/recorder",
+   "private_file": "build/runtime/2026-10-25-cr3-cinematics/native-stream4/frame-0006/frame-0006.frame.gz",
+   "recipe": {
+    "action": "natural-opening-scene",
+    "sequence": 37
+   },
+   "recorder_sha256": "8bd4a050f35ad725b85081b68f9b045e70e3c58bb2bb1ce5bd78cbf7a7e57c80",
+   "rgb_sha256": "aa91a2f773efdced3e6b6441b1bca5958ad7841c86fee50031376b2bb1cc9d8d",
+   "schema": "dsun.original-indexed-frame.v1",
+   "scope": "Original presentation observation; no function-equivalence or full-script-return claim. Pixel/palette bytes remain private.",
+   "source_png_sha256": "c2181b47c72b631f7b5c384f753cba48c8e841dc55aa5dff5adab7187a0b6dc4",
+   "synchronization": {
+    "method": "paused VGA planes and active DAC at native draw return",
+    "video": {
+     "access_registers_and_borrowed_stack_restored": true,
+     "dac_sha256": "d0c2c65568897ef012b7929338275f59891b1ed6021b12792e2315fc67826c68",
+     "registers": {
+      "crtc_mode": 227,
+      "memory": 6,
+      "mode": 64,
+      "offset": 40,
+      "read_map": 3,
+      "start_hi": 0,
+      "start_lo": 0,
+      "underline": 0
+     },
+     "start_factor": 1,
+     "stride": 80
+    }
+   },
+   "width": 320
+  },
+  {
+   "compressed_sha256": "0daa65ecf12e997bd9c189ff16b1b79839ed2b361b93fdd8613ec706b2048121",
+   "encoding": "gzip: 64000 top-left row-major index bytes, then 768 active palette RGB8 bytes",
+   "event_sequence": 41,
+   "height": 200,
+   "id": "frame-0007",
+   "indices_sha256": "365ba2ade6aab346a3aeea8b2b22e9f8c1215a0d20dbf9a9a575e76ce65cf6b7",
+   "palette_rgb8_sha256": "4af37a8c50a46c55d4e2c59387b6d5a699e89efd61358664558989eb646803a4",
+   "payload_sha256": "6480b302716d2fb8a8e7fa21cf8dc634fd21202714687c61ff79c5b95dd7db2d",
+   "private_checkout_from_project": ".worktrees/recorder",
+   "private_file": "build/runtime/2026-10-25-cr3-cinematics/native-stream4/frame-0007/frame-0007.frame.gz",
+   "recipe": {
+    "action": "natural-opening-scene",
+    "sequence": 41
+   },
+   "recorder_sha256": "8bd4a050f35ad725b85081b68f9b045e70e3c58bb2bb1ce5bd78cbf7a7e57c80",
+   "rgb_sha256": "4157f52b0aec75ef20bfcfcbfa591b47ff39100484264d50ec72f74569f5cd24",
+   "schema": "dsun.original-indexed-frame.v1",
+   "scope": "Original presentation observation; no function-equivalence or full-script-return claim. Pixel/palette bytes remain private.",
+   "source_png_sha256": "c5ecda7044727a18bb1d5f79f7db4625adf4b0f9540d8dac2ad927091dca6911",
+   "synchronization": {
+    "method": "paused VGA planes and active DAC at native draw return",
+    "video": {
+     "access_registers_and_borrowed_stack_restored": true,
+     "dac_sha256": "d0c2c65568897ef012b7929338275f59891b1ed6021b12792e2315fc67826c68",
+     "registers": {
+      "crtc_mode": 227,
+      "memory": 6,
+      "mode": 64,
+      "offset": 40,
+      "read_map": 3,
+      "start_hi": 0,
+      "start_lo": 0,
+      "underline": 0
+     },
+     "start_factor": 1,
+     "stride": 80
+    }
+   },
+   "width": 320
+  },
+  {
+   "compressed_sha256": "8930e06352f69ef15ffbffcd67d676ea215a949f255985ab49a162c92b1d4424",
+   "encoding": "gzip: 64000 top-left row-major index bytes, then 768 active palette RGB8 bytes",
+   "event_sequence": 45,
+   "height": 200,
+   "id": "frame-0008",
+   "indices_sha256": "a7e6814e34f07d7626d958d2d14dbc1800dfdf74bd8857521575dc942013caa6",
+   "palette_rgb8_sha256": "4af37a8c50a46c55d4e2c59387b6d5a699e89efd61358664558989eb646803a4",
+   "payload_sha256": "74263d32699b3b9e02e20aae622dd8efa95df9edee336e7bdf94fbceaebcc598",
+   "private_checkout_from_project": ".worktrees/recorder",
+   "private_file": "build/runtime/2026-10-25-cr3-cinematics/native-stream4/frame-0008/frame-0008.frame.gz",
+   "recipe": {
+    "action": "natural-opening-scene",
+    "sequence": 45
+   },
+   "recorder_sha256": "8bd4a050f35ad725b85081b68f9b045e70e3c58bb2bb1ce5bd78cbf7a7e57c80",
+   "rgb_sha256": "15f9cd1d9b36b4f06c987a7ddc16b969019df5ff830f3409bf03b9b58e43f2a9",
+   "schema": "dsun.original-indexed-frame.v1",
+   "scope": "Original presentation observation; no function-equivalence or full-script-return claim. Pixel/palette bytes remain private.",
+   "source_png_sha256": "f2ee1c75cdd09e841218f240a6256b8a1ffb6bc70674723414235388819a2352",
+   "synchronization": {
+    "method": "paused VGA planes and active DAC at native draw return",
+    "video": {
+     "access_registers_and_borrowed_stack_restored": true,
+     "dac_sha256": "d0c2c65568897ef012b7929338275f59891b1ed6021b12792e2315fc67826c68",
+     "registers": {
+      "crtc_mode": 227,
+      "memory": 6,
+      "mode": 64,
+      "offset": 40,
+      "read_map": 3,
+      "start_hi": 0,
+      "start_lo": 0,
+      "underline": 0
+     },
+     "start_factor": 1,
+     "stride": 80
+    }
+   },
+   "width": 320
+  },
+  {
+   "compressed_sha256": "cfdc663a665c2b7e6e244d26b256fd2e2775d6f96eed6b28639a9a4816f99ca0",
+   "encoding": "gzip: 64000 top-left row-major index bytes, then 768 active palette RGB8 bytes",
+   "event_sequence": 49,
+   "height": 200,
+   "id": "frame-0009",
+   "indices_sha256": "00ef7fffd5e890de99ec6e1eab90d944d83282057a4814f817dd9d61fd0f9283",
+   "palette_rgb8_sha256": "4af37a8c50a46c55d4e2c59387b6d5a699e89efd61358664558989eb646803a4",
+   "payload_sha256": "b926f0d7592d988e925c5b83b067f12f8bfc55778b6234174a96874c7d570d98",
+   "private_checkout_from_project": ".worktrees/recorder",
+   "private_file": "build/runtime/2026-10-25-cr3-cinematics/native-stream4/frame-0009/frame-0009.frame.gz",
+   "recipe": {
+    "action": "natural-opening-scene",
+    "sequence": 49
+   },
+   "recorder_sha256": "8bd4a050f35ad725b85081b68f9b045e70e3c58bb2bb1ce5bd78cbf7a7e57c80",
+   "rgb_sha256": "6b4ccf7b66b369d33b8430112d5902fb56f212affcbefa36aa29293b71e78eaf",
+   "schema": "dsun.original-indexed-frame.v1",
+   "scope": "Original presentation observation; no function-equivalence or full-script-return claim. Pixel/palette bytes remain private.",
+   "source_png_sha256": "897beaf051f74a70c5f6ff6d822a78696d4c61aaffba6cb6d4d19948222b8ac7",
+   "synchronization": {
+    "method": "paused VGA planes and active DAC at native draw return",
+    "video": {
+     "access_registers_and_borrowed_stack_restored": true,
+     "dac_sha256": "d0c2c65568897ef012b7929338275f59891b1ed6021b12792e2315fc67826c68",
+     "registers": {
+      "crtc_mode": 227,
+      "memory": 6,
+      "mode": 64,
+      "offset": 40,
+      "read_map": 3,
+      "start_hi": 0,
+      "start_lo": 0,
+      "underline": 0
+     },
+     "start_factor": 1,
+     "stride": 80
+    }
+   },
+   "width": 320
+  },
+  {
+   "compressed_sha256": "2e7b4f3cd3d518e7f062e76fd2d4f9722894732c2c52db4b25d61af016e2f2a0",
+   "encoding": "gzip: 64000 top-left row-major index bytes, then 768 active palette RGB8 bytes",
+   "event_sequence": 53,
+   "height": 200,
+   "id": "frame-0010",
+   "indices_sha256": "518139d22d310c6bf5dce016c111b7031885925ac18ac6329fbf2345505e1c3c",
+   "palette_rgb8_sha256": "4af37a8c50a46c55d4e2c59387b6d5a699e89efd61358664558989eb646803a4",
+   "payload_sha256": "c301c8e586a7b7c8c3e27c09434e2ec7b0bdad960ac5dd3fb6b8dd801b67e7d9",
+   "private_checkout_from_project": ".worktrees/recorder",
+   "private_file": "build/runtime/2026-10-25-cr3-cinematics/native-stream4/frame-0010/frame-0010.frame.gz",
+   "recipe": {
+    "action": "natural-opening-scene",
+    "sequence": 53
+   },
+   "recorder_sha256": "8bd4a050f35ad725b85081b68f9b045e70e3c58bb2bb1ce5bd78cbf7a7e57c80",
+   "rgb_sha256": "2080372b991fde496febb8e02913215d4f615a3fdfeb0663d83562bba0e30d06",
+   "schema": "dsun.original-indexed-frame.v1",
+   "scope": "Original presentation observation; no function-equivalence or full-script-return claim. Pixel/palette bytes remain private.",
+   "source_png_sha256": "34e9555b8ade1f0e6d9ad23ca45d2de21711502c0dd3a17cd28917c28333cdd3",
+   "synchronization": {
+    "method": "paused VGA planes and active DAC at native draw return",
+    "video": {
+     "access_registers_and_borrowed_stack_restored": true,
+     "dac_sha256": "d0c2c65568897ef012b7929338275f59891b1ed6021b12792e2315fc67826c68",
+     "registers": {
+      "crtc_mode": 227,
+      "memory": 6,
+      "mode": 64,
+      "offset": 40,
+      "read_map": 3,
+      "start_hi": 0,
+      "start_lo": 0,
+      "underline": 0
+     },
+     "start_factor": 1,
+     "stride": 80
+    }
+   },
+   "width": 320
+  },
+  {
+   "compressed_sha256": "6c9b2004f886289129f2f6d4bc654e44674e05fe7e4b717d183a4b969e66e0b3",
+   "encoding": "gzip: 64000 top-left row-major index bytes, then 768 active palette RGB8 bytes",
+   "event_sequence": 57,
+   "height": 200,
+   "id": "frame-0011",
+   "indices_sha256": "6ec16dcaaa4461207b982a460fabfc255006f8beb0e711b1157ce18fae2f2200",
+   "palette_rgb8_sha256": "4af37a8c50a46c55d4e2c59387b6d5a699e89efd61358664558989eb646803a4",
+   "payload_sha256": "29ffe3fe00049070469358c8a8e7bf81688e5d7455becd6d54c836fd09396504",
+   "private_checkout_from_project": ".worktrees/recorder",
+   "private_file": "build/runtime/2026-10-25-cr3-cinematics/native-stream4/frame-0011/frame-0011.frame.gz",
+   "recipe": {
+    "action": "natural-opening-scene",
+    "sequence": 57
+   },
+   "recorder_sha256": "8bd4a050f35ad725b85081b68f9b045e70e3c58bb2bb1ce5bd78cbf7a7e57c80",
+   "rgb_sha256": "226deabed87bb7d99a7b7f760e69074c4befa18dee6e3f078e614909ebf64cb6",
+   "schema": "dsun.original-indexed-frame.v1",
+   "scope": "Original presentation observation; no function-equivalence or full-script-return claim. Pixel/palette bytes remain private.",
+   "source_png_sha256": "4dc7fc273f8ce2a238e67e068eb32d5092ab0f9f37f6997bbf63f084a9bb6b2d",
+   "synchronization": {
+    "method": "paused VGA planes and active DAC at native draw return",
+    "video": {
+     "access_registers_and_borrowed_stack_restored": true,
+     "dac_sha256": "d0c2c65568897ef012b7929338275f59891b1ed6021b12792e2315fc67826c68",
+     "registers": {
+      "crtc_mode": 227,
+      "memory": 6,
+      "mode": 64,
+      "offset": 40,
+      "read_map": 3,
+      "start_hi": 0,
+      "start_lo": 0,
+      "underline": 0
+     },
+     "start_factor": 1,
+     "stride": 80
+    }
+   },
+   "width": 320
+  }
+ ],
+ "functions": [
+  {
+   "argument_words": 1,
+   "file_offset": 354494,
+   "name": "story_scenes",
+   "sha256": "512be32540d4d05d0eaea78b4bb1f56037a2e8cd7ed1ac6b7f123f3f5237c5fd",
+   "size": 782
+  },
+  {
+   "argument_words": 2,
+   "file_offset": 597264,
+   "name": "movie_run",
+   "sha256": "55a9580cfe37d584bdda8415688f913f2f81f7239c8094297d09463ae5550136",
+   "size": 1298
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 599722,
+   "name": "stream_frame",
+   "sha256": "77eb63561ee1f75014dc326ec6477b3a655e7bd99f9e50f44877999665bd8d2d",
+   "size": 247
+  },
+  {
+   "argument_words": 7,
+   "file_offset": 140832,
+   "name": "bitmap",
+   "sha256": "9d7f21c48e279a7fe236122805c353f04ad98d7d1869012dae9c0abe43f32c0b",
+   "size": 85
+  },
+  {
+   "argument_words": 4,
+   "file_offset": 166036,
+   "name": "palette_write",
+   "sha256": "a96dbd7ecd26d647cabf459d4419af6fe6490f2dc175a29fae2b1c71354b6056",
+   "size": 48
+  },
+  {
+   "argument_words": 1,
+   "file_offset": 82964,
+   "name": "page_flip",
+   "sha256": "2e5f1b06af16e9da097dfe31cf12d1d2a888cd63d3b2e178295327700dcf35ee",
+   "size": 87
+  },
+  {
+   "argument_words": 2,
+   "file_offset": 600288,
+   "name": "palette_load",
+   "sha256": "af8312e0739c5e9aa6c1806ed27ea04958895e70903169bb3583fa5c063bc2c4",
+   "size": 78
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 610688,
+   "name": "palette_stage",
+   "sha256": "9c38ba7109cb102194d124502f898f8a9ad70118229fe026c2b631fce7eb5e75",
+   "size": 160
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 610848,
+   "name": "palette_commit",
+   "sha256": "d366ce2fc0ffd91ce29414dd69cfdedfb48904ae15a5cf7ebdff6d992e67cc86",
+   "size": 28
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 611067,
+   "name": "cycle_start",
+   "sha256": "ccb36c42df169e3a922dd8328e095e25e08192706d06f5c9dd7c9a90936e8e7d",
+   "size": 186
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 611253,
+   "name": "cycle_stop",
+   "sha256": "82c35d16f925f9b46a826ad35d84458eac242e0137a98e13bbdf51595478664c",
+   "size": 56
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 611309,
+   "name": "cycles_stop",
+   "sha256": "fd35bab6566c1640d048e097c09c8113453ac6a07b30a7530cdd7e269e42a475",
+   "size": 35
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 600050,
+   "name": "rewind",
+   "sha256": "80f3d2494ddc0e927b622cbd6e756b99646fc9fef0aa889bc1e9d0a0dbe3aa26",
+   "size": 83
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 599969,
+   "name": "wait_ticks",
+   "sha256": "03e9216de8b4190457a1c8e498fab562e9aead8c2512f4a50c6be9133b080839",
+   "size": 81
+  },
+  {
+   "argument_words": 2,
+   "file_offset": 600638,
+   "name": "movie_error",
+   "sha256": "696af8bf519fefaca1644d4ebff50366c4497f8c27af43c05a0d62e4733964f3",
+   "size": 18
+  }
+ ],
+ "initial_state": {
+  "chunk": 0,
+  "chunk_count": 0,
+  "cycles_active": 0,
+  "end_of_chunk": 0,
+  "first_frame": 0,
+  "frame": 0,
+  "initialized": 1,
+  "last_frame": 0,
+  "last_tick": 798,
+  "movie_tick": 815,
+  "registered": 0,
+  "resource": 1,
+  "script_position": 86,
+  "stream_offset": 0
+ },
+ "kind": "cinematics",
+ "limitations": [
+  "Original observation, not C# or PCM parity",
+  "VGA readback uses restored diagnostic I/O; per-frame clocks before/after are retained",
+  "Private frame bytes stay outside git and expire under capture retention"
+ ],
+ "native_return_observed": true,
+ "preparation": {
+  "handle": 2,
+  "initialise_ax": null,
+  "intercepted_resource": 2,
+  "native_initialise_file_offset": 599043,
+  "native_start_timer_file_offset": 235265,
+  "no_assigned_flags_ticks_or_resource_bytes": true,
+  "reused_original_initialized_player": true,
+  "state": {
+   "chunk": 0,
+   "chunk_count": 0,
+   "cycles_active": 0,
+   "end_of_chunk": 0,
+   "first_frame": 0,
+   "frame": 0,
+   "initialized": 1,
+   "last_frame": 0,
+   "last_tick": 798,
+   "movie_tick": 815,
+   "registered": 0,
+   "resource": 1,
+   "script_position": 86,
+   "stream_offset": 0
+  }
+ },
+ "recorder_bindings": {
+  "audio_state.py": "a4bfea6a315888d19522b1a8c0312db598965a407629d07b185ee86404cc1f5f",
+  "combat.py": "25c450fb945d12d4d8099e89a2516948be6561dd9a4b3d76ebc1e0dcd76dde77",
+  "dosbox_events.py": "7cc9dbdc95643a024f189d87777ecde8d332d6302e4ad37ec017bd510a24ba4c",
+  "events.py": "e15d04e8c035a6207a64440afb009eec466a4c4ce05dfbcb7ee289ed02e896f5",
+  "lockstep_v2.py": "3ee0a349fdbce87f0c2a15ff26e0e9965908a45d2ac66482ecc96157f4cdffe4",
+  "playthrough.py": "9518a9ce1dc1d5b0de62fd51e600ee3a057ba1daa8b3ca62a0c557d63357620d",
+  "powers.py": "2711c3ce48ed1006a5aa8b47eb25b8feb1465378767eba64f8bdc85c350f96e9",
+  "presentation_frames.py": "8bd4a050f35ad725b85081b68f9b045e70e3c58bb2bb1ce5bd78cbf7a7e57c80",
+  "sequence_evidence.py": "b2510f3676f85343a38887a5e74e0edd004e7e09d8e07de716428cc86f81f2fc",
+  "step6.py": "a1232c9aff470c64b9d421bcf70df24dc929d391f578a588a01d2aaa6f865f85",
+  "step7_divergences.py": "4a8f7af39d5623450fd41486cf77627030d3aa945d607ad3aa1668d05fa89bf2",
+  "travel.py": "e664443a5ea14469ed77685167c6009dcd0ede76931e275bbff77f8c4338273b",
+  "world_step.py": "f588b2342c0a3a4740418becf935289d46c443a8e542c42a876820a3a33a5d12"
+ },
+ "schema": "dsun.native-sequence-evidence.v1",
+ "selected_scene": 4,
+ "start": {
+  "archives": {
+   "BACKSAVE.GFF": "af5bb8e040de76ec795ffe7ab0bd2966a900de8e2c94c1250c5c49587935c7bb",
+   "CHARSAVE.GFF": "e407cc159a8a3de9913d89f3bd9e433548650a1d89c64e4ecb24a57a84945ba4",
+   "CINE.GFF": "353162f7ca6ff390300243eb8efbc04f72302c7b0765a28b3b704627464a9c97",
+   "DARKSAVE.GFF": "b0f2d474a62a541c5adb05e272d25dba7a539cd86f4507b67879cd00faa6c195",
+   "GM1.BNK": "843f012e7980e0a58722aa5c7a6e88b652f2f8d404834638cd994ca0869df5a8",
+   "GM2.BNK": "b4af656059a6afba5db2da972c3506ca08d899ca04c65389e0bec7aaf6536339",
+   "GPLDATA.GFF": "405fdadcf703b9ac15d05735e0a74cb41419e9178c6aced9f02538314dd6eb04",
+   "RESOURCE.GFF": "85d0afe53d40f6f1fa0285041531aeee153f170088826a87d1d3b976b5716179",
+   "RGN02.GFF": "fca4258a3fb6f6db81df95cf49c35852620354517ccbd2553dd590cd8eb0bc48",
+   "RGN03.GFF": "36e26d23fdcbdbff32170d4d9a652eab69bfe817b921d36e77a0aa9451d8c9b8",
+   "RGN04.GFF": "ddae048430ef1f3c41bf7853d44c5d50ea372a38bd735b5755816308efe3d15a",
+   "RGN05.GFF": "a45c6e43697f77227677c47cc75b96df7848a82d88e066d53c239870587ba747",
+   "RGN06.GFF": "ad6b388bbe616382878b7fac65f95174037179643e0d0a22c4b5fb1feb68dd68",
+   "RGN07.GFF": "bc7fc44d0319122529b46711123084eb9cd6d9204d2a61bfd1360d42adfa64a4",
+   "RGN08.GFF": "7ac06d472e2a9993d83c50e89de3a5c0eff03bf0542cc526516982eaa98ef378",
+   "RGN09.GFF": "2c2ed12dfc0a93bbcdde342c2d4461d44ab355eb847763ad905d25515a1b1238",
+   "RGN0A.GFF": "75762d8a6a3f32d69cbf6fd091920e83660526e26176c7d47a4942734ff961d1",
+   "RGN0B.GFF": "289ce600738c373c58dde4bc64370e3194bd52f018fb7b1329584cca0dcbc3ed",
+   "RGN0D.GFF": "05aba03712bc040bf962e8db0a04928723351354368f9517785dff7ac4075824",
+   "RGN0E.GFF": "25d9b258c5f23df5f50f0dec78b2c39ee1caba2b481295fc08a44f15e9e4e01e",
+   "RGN0F.GFF": "af238e6cc68eab92e7587620184ab8707fac8c9c78e6ef6d8035261ff0d7d60e",
+   "RGN12.GFF": "45824bbd1b1b964b8b0cd710b5d55575aaedb4430e2955c33c9b9b915b92f699",
+   "RGN14.GFF": "049ab2463e7372d3a6c0233a2138ca61c0851223087b0940426eec95bf039136",
+   "RGN1A.GFF": "bf6a6d88fd375aad7e42325a2a3e47997ffdcc48948548f7fc377c27d0e27bd1",
+   "RGN1B.GFF": "b382ff48d688ef75b3450929887dc424a849f7e738ab5db7a8ed6ba568dbe5f0",
+   "RGN1C.GFF": "48a5a139b2539e9cd3750959c7ade0e3ac69c5d0599cd2e80b1153d189905239",
+   "RGN1D.GFF": "4677f55a9bba12f5231b1e1dc5940967b36d32734ca7116f5492d40e81c3c099",
+   "RGN1E.GFF": "050bb7f41aa90cedf4fab1430bf5a58cdec40e5801571f7bf18c75a7dd585c7f",
+   "RGN1F.GFF": "c97cc0d9cb4b483ca76e0094f48c34e2823275ec229313838428a770b7be793b",
+   "RGN21.GFF": "6c8c60ed30e728392af5388ecae266a0160a5c32aa52fc659a2dd3df6a1c0cab",
+   "RGN22.GFF": "1328889d7bcced6fa51ec13952c374f3dcf62478782f37985177de702886fcfe",
+   "RGN23.GFF": "c7ccccd2eb1656df6bbf9c1b346428d17c3117bfcebf52dc5815139ec8bf271a",
+   "RGN26.GFF": "150c2ec11af635f19012419bd6212fe96717e784f89917516b766533a8f3768b",
+   "RGN27.GFF": "ee4624689eca719a736110be105c2c1bd21ed8050566474cf842661071a3bbe3",
+   "RGN28.GFF": "bc854e894c501b112a90f7eb78c3ccb130843d046081f3b0781d2911f214cc7a",
+   "RGN29.GFF": "b129ce9b6b7d0aa580f149214973a0bdca3534afa077e9e232f000903933790d",
+   "RGN2A.GFF": "2844212028b83accf00e84ed1398ef7a730f1db5709edb9575c2434b96ed3990",
+   "RGN2B.GFF": "93a124201959f8c6bc6cf7e7f72d0e53bcc30d07c365df32335824d25f5ffd7c",
+   "RGN2C.GFF": "bedf6c5a7d60a7a6b0d4e525bd51b804063301afee96078b729749d435b6119a",
+   "RGN2D.GFF": "33fe54dade1c97922f76e564610c1cd9a294ae2f3f76471ae057bbf1f2a26462",
+   "RGNFF.GFF": "6b3bd23b196848473f7c8b4a34050bb7bf36442cec3ebac60acc52992a923a55",
+   "SEGOBJEX.GFF": "8e9fd18debaa6389621dc72586c63465b88f40234637fd461a3ac84f911397ce",
+   "SOUND.CFG": "e529ba2cf33a4d9805eb5231d59d13c4fbe60c9fb55bd1d8c9baa274de084870",
+   "STDPATCH.AD": "c1999d9b247c960d62ca562aea5854fafe4efcdc0bc55fdbd4427854ed4125bd"
+  },
+  "clock": {
+   "initial_palette_due": false,
+   "initial_tick": 0,
+   "initial_tick_pending": false,
+   "mode": "manual-96hz"
+  },
+  "events": [],
+  "exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+  "projection": "dsun.world-state.v1",
+  "random_state": 12345,
+  "save": {
+   "bank": 0,
+   "path": "build/runtime/2026-10-23-step7/SAVE01.SAV",
+   "sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87"
+  },
+  "schema": "dsun.lockstep-events.v2"
+ },
+ "startup": "normal DSUN startup, no save load or input; native scene call at the first movie gateway",
+ "status": "complete",
+ "resource_bindings": [
+  {
+   "archive": "CINE.GFF",
+   "tag": "ACF ",
+   "id": 4,
+   "size": 46,
+   "sha256": "5674facc8e71662c4d2e8753c9cdbd8b9a8f32b34deaa6cef9200ef521b01993"
+  },
+  {
+   "archive": "CINE.GFF",
+   "tag": "BMA ",
+   "id": 4,
+   "size": 63325,
+   "sha256": "4cebe496f00a5dcf0f79f8c14b8a5ff4457ad3614702cea36e7bcdbeb4cb4802"
+  },
+  {
+   "archive": "CINE.GFF",
+   "tag": "PAL ",
+   "id": 4,
+   "size": 768,
+   "sha256": "d0c2c65568897ef012b7929338275f59891b1ed6021b12792e2315fc67826c68"
+  },
+  {
+   "archive": "CINE.GFF",
+   "tag": "PAL ",
+   "id": 7,
+   "size": 768,
+   "sha256": "cd4d0a306513a0276a719507449055f53f5b8220d25b84fc23fee0450dfb4de4"
+  }
+ ],
+ "private_capture": "build/runtime/2026-10-25-cr3-cinematics/native-stream4",
+ "private_checkout_from_project": ".worktrees/recorder",
+ "capture_clock_label": "original native movie timer at 70Hz; no injected ticks"
+}

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\DarkSun.Core\DarkSun.Core.csproj" />
+    <ProjectReference Include="..\DarkSun.Content\DarkSun.Content.csproj" />
+  </ItemGroup>
+</Project>

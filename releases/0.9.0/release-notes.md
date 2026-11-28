@@ -1,0 +1,90 @@
+# Dark Sun Shattered Lands Enhanced 0.9.0
+
+Dark Sun Shattered Lands Enhanced 0.9.0 is the first public release, a test version: Dark Sun: Shattered Lands in a new program, running
+natively on today's Windows and Linux, with no DOSBox needed. It plays the whole game, and every part of it
+has been compared with the original, but it has not yet been played through to the end. Please play it and tell us what
+you find.
+
+**You need your own copy of Dark Sun: Shattered Lands** (the DOS release, version 1.10, with `DSUN.EXE` and its `.GFF`
+files). Nothing from the game is included: the program reads your installation and never changes it.
+Dark Sun: Shattered Lands (c) 1993 SSI / TSR. This is an unofficial fan project, not affiliated with, endorsed or supported
+by the game's rights holders.
+
+## What it is
+
+The game's program rewritten in C#. It is not a remake and not an emulator: each rule is rewritten from the original's code
+and checked against recordings of the original, and the screens, sounds and music are the original's, read from your copy.
+The original's own bugs are kept (listed in `docs/ORIGINAL_BUGS.md` of the repository), so the game plays as it did.
+
+## What works
+
+* The opening, the title, character creation, the arena and the world: walking, talking, scripts and story scenes,
+  the inventory, psionics and spells, combat, saving and loading.
+* The original's in-game menu (save, load, quit), its keys and its mouse, its windows and pop-ups.
+* Sound effects, and the music on an emulated Roland MT-32 (with your own MT-32 ROM files), on Windows' General MIDI
+  synthesizer, or on the program's own FM (Sound Blaster) synthesizer, which plays the game's FM instruments and works on
+  every system.
+* Smooth movement (on by default), full screen and enlarging options; with smooth movement off the figures step as they
+  did in the original.
+
+## How far it is checked
+
+* Every one of the original's 1861 game functions is ported or replaced by the program's own services (the window, the
+  files, the sound card). Most are checked against recordings of the original: whole-game sessions that must end exactly as
+  the original's did, and single functions replayed with the original's inputs.
+* Every part of the game has been compared with the original in recorded sessions: all 250 scripts, all 33 regions, all
+  55 fights, the 27 windows, the 13 story scenes, the 181 sounds and the 31 pieces of music. Most of these sessions start
+  from a prepared point of the game rather than from continuous play.
+* The first three of the story's sixteen chapters (the arena, the escape and the sewers) have also been played
+  continuously on the original and in the program, and end in the same state.
+* **The game has not yet been played through to the end**, by hand or in a recording. Something late in the game may
+  still differ from the original or stop you; please report it.
+* So far the opening, the title, character creation and the arena have been played by hand.
+
+## Not yet the original's
+
+* The MT-32 music is set up as the original's driver does (checked against a recording of it), but the music itself has not
+  yet been compared message by message with the original's. The FM music is the program's own synthesizer, made from the
+  chip's documentation; it has not been compared with a recording of a real Sound Blaster.
+* Digital sounds are resampled to 44.1 kHz; the original's card played them at their own rate.
+* The Linux package is experimental: it has been built but not yet played on Linux.
+
+The full list is `docs/ROADMAP.md` in the repository.
+
+## Getting started
+
+1. Download `DarkSunShatteredLandsEnhanced-0.9.0-win-x64.zip` (Windows) or `DarkSunShatteredLandsEnhanced-0.9.0-linux-x64.tar.gz`
+   (Linux, experimental) and unpack it into a folder of its own. On Linux, unpack with
+   `tar xzf DarkSunShatteredLandsEnhanced-0.9.0-linux-x64.tar.gz` so that `DarkSun` stays executable.
+2. Start `DarkSun Launcher.exe` (`./DarkSun-Launcher` on Linux). The launcher asks for your game folder (the one with
+   `DSUN.EXE`), the display and sound settings and, on its Sound page, the folder of your MT-32 ROM files if you have them
+   (no ROM comes with the program; `MT32_ROMS/README.txt` says which files); press Play. The settings are kept for the next start, and `DarkSun.exe`
+   started directly goes straight to the game. On Linux, `./install-desktop-entries` adds the launcher to your application menu.
+3. If you like, check the download against its `.sha256` file.
+
+You do not need to install .NET. On Linux the program needs the SDL 3 library (`libsdl3-0` where the distribution has it) if
+the package does not carry it. Your saved games go to a folder of their own, never into the game folder.
+
+## Music
+
+`musicDevice` in the settings (or `--music-device` on the command line) chooses what plays the music: `midi` (Windows'
+General MIDI synthesizer), `fm` (the FM synthesizer, every system) or `auto` (MIDI on Windows, FM on Linux).
+`docs/SETTINGS.md` lists every setting and key.
+
+## Reporting a problem
+
+Tell us about a crash, something that looks or sounds wrong, or anything that plays differently from the game you
+remember. Press **Ctrl+F12** in the program: it packs a report (version, log, settings and your current saved game) into
+one zip and says where it is. Nothing is sent by itself; attach the zip to an issue on the repository.
+`docs/problems.md` in the package has the details, and `DarkSun --version` prints the version.
+
+## Files
+
+| File | |
+|---|---|
+| `DarkSunShatteredLandsEnhanced-0.9.0-win-x64.zip` | Windows x64: `DarkSun Launcher.exe`, `DarkSun.exe` (one file: the .NET runtime is inside) and `SDL3.dll`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `docs/SETTINGS.md`, `docs/problems.md`, these notes |
+| `DarkSunShatteredLandsEnhanced-0.9.0-linux-x64.tar.gz` | Linux x64 (experimental): `DarkSun-Launcher`, `install-desktop-entries`, `DarkSun`, the SDL 3 library when the build carries it, the same documents |
+| `*.sha256` | the SHA-256 checksum of each package |
+
+The program is free software under the GPL-3.0-or-later (`LICENSE`); the components it carries and their licences are in
+`THIRD_PARTY_NOTICES.md`.

@@ -1,0 +1,75 @@
+{
+ "schema": "dsun.step6-scene-index.v1",
+ "types": {
+  "file": "types.json",
+  "sha256": "5cf38bd416056fc8a2a177d91be204758910a045d199eb895eaf4e63a0850574"
+ },
+ "cases": [
+  {
+   "file": "party-character-sheet.json",
+   "sha256": "fccbbd4a05c19a01a3b740f44004a1e36845244d4043887d115b841feab82ceb",
+   "status": "complete",
+   "checkpoints": 5
+  },
+  {
+   "file": "party-inventory-move-equip-return-gap.json",
+   "sha256": "092a67bfa15fd589c2794054a87a2ba87cc3b46e2a7760e465203ce6e1d6fa4a",
+   "status": "incomplete",
+   "checkpoints": 26
+  },
+  {
+   "file": "party-inventory-move-equip.json",
+   "sha256": "7f511f231b2eaab75cd925de6f4d91605a4b50ad7cc9c871c03b8e8618722fb6",
+   "status": "complete",
+   "checkpoints": 31
+  },
+  {
+   "file": "party-inventory-stack-split.json",
+   "sha256": "9d75928f61d2c7d1961e4ba3518a0904de7b21dc19f7255a9def9218a495f0b3",
+   "status": "complete",
+   "checkpoints": 21
+  },
+  {
+   "file": "party-rest-condition35.json",
+   "sha256": "97b38cfeb49300f9ae4ac468501178fa6b1d258b65c1342dd46c7302cd92afd3",
+   "status": "complete",
+   "checkpoints": 9
+  },
+  {
+   "file": "party-rest-one-hour.json",
+   "sha256": "3f89c2973b69921bc9aebd11a964b55c5cf0e5bd90d020162692ae749c9f0887",
+   "status": "complete",
+   "checkpoints": 8
+  },
+  {
+   "file": "party-rest-revive-four-hours.json",
+   "sha256": "7ad09e117af8555a63d83ed9634e6a6d14df85b165e2834aa08a53d252532e9f",
+   "status": "complete",
+   "checkpoints": 8
+  },
+  {
+   "file": "party-rest-strength-condition13.json",
+   "sha256": "8001d5be6930207e5aa8f3e3e1131caa9453fe40570d595f125cdce35974911b",
+   "status": "complete",
+   "checkpoints": 15
+  },
+  {
+   "file": "party-trap-condition14-bypass.json",
+   "sha256": "43c98cedc8d6deb95e69e21d93f65f10abd04ce8a7106b3a63595590243fc8d3",
+   "status": "complete",
+   "checkpoints": 5
+  },
+  {
+   "file": "party-trap-damage.json",
+   "sha256": "45e2c296c9c3b1ff4ffbcc0a19b364ed7ce74b06e1cdd38f73aa66daac50c8ea",
+   "status": "complete",
+   "checkpoints": 11
+  },
+  {
+   "file": "party-wand-queued-use.json",
+   "sha256": "a9623c182857144cce66e2555a8113837c0761cbf2237be40ef3f2b6ea9578cd",
+   "status": "complete",
+   "checkpoints": 36
+  }
+ ]
+}

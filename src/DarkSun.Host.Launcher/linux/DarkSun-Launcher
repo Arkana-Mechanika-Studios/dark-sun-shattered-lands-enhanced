@@ -1,0 +1,5 @@
+#!/bin/sh
+# DarkSun Launcher: opens the launcher (the settings screen) of DarkSun, beside this script; its Play starts the game.
+# DarkSun started directly goes straight to the game.
+here=$(dirname "$0")
+exec "$here/DarkSun" --launcher "$@"

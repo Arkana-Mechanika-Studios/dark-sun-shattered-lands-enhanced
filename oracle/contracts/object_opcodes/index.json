@@ -1,0 +1,111 @@
+{
+ "schema": "dsun.object-world-fixture-index.v1",
+ "original_exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "script_archive_sha256": "405fdadcf703b9ac15d05735e0a74cb41419e9178c6aced9f02538314dd6eb04",
+ "values_sha256": "71e31947042c3465026d8eea16410d4e39978812fa7f37cff478d2368960796d",
+ "reachability_sha256": "73bda824930b8984caef7945675a5ed1015563fb58f728cae1ac0b629d497781",
+ "functions": [
+  {
+   "function": "seg_1a0a/sub_2BACD",
+   "file_offset": 134861,
+   "opcodes": [],
+   "fixture": "cases/20ecd.json",
+   "sha256": "d0a5db7d1ca385bf7a2ffad8313a448b01fc6c0b0db418725950f051fbbae652",
+   "cases": 4,
+   "complete_cases": 4,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 4
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1a0a/sub_2BDB1",
+   "file_offset": 135601,
+   "opcodes": [],
+   "fixture": "cases/211b1.json",
+   "sha256": "d2f1162f96d116fcddbd7b90171c805d106924e52dd449247e197f68719aaad3",
+   "cases": 4,
+   "complete_cases": 4,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 4
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1a0a/sub_2C18C",
+   "file_offset": 136588,
+   "opcodes": [],
+   "fixture": "cases/2158c.json",
+   "sha256": "f2c21f269458baf4576b6e6bc7b55619866d74941ad7c94b3b7b4a118d5573d7",
+   "cases": 3,
+   "complete_cases": 3,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 3
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1a0a/sub_2C469",
+   "file_offset": 137321,
+   "opcodes": [],
+   "fixture": "cases/21869.json",
+   "sha256": "984d1a86500efe617f617f99791254521ac81d71523d95bf61d79c02565d9e78",
+   "cases": 3,
+   "complete_cases": 3,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 3
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "ovl_173/sub_744D3",
+   "file_offset": 438595,
+   "opcodes": [],
+   "fixture": "cases/6b143.json",
+   "sha256": "11f99d03f79a8c9fd2c0b66ff851cef8753f4502067a1cde49e1f6dd5d191643",
+   "cases": 4,
+   "complete_cases": 4,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 4
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "ovl_173/sub_7472E",
+   "file_offset": 439198,
+   "opcodes": [],
+   "fixture": "cases/6b39e.json",
+   "sha256": "fa7f429dbd66a88b7f92b1d3898c537ef2b5ecb4e1b0bb2f9114c0a1f8a80292",
+   "cases": 4,
+   "complete_cases": 4,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 4
+   },
+   "status": "coverage gap"
+  }
+ ]
+}

@@ -1,0 +1,792 @@
+{
+ "events": 35,
+ "milestones": [
+  {
+   "classes": [],
+   "clock": 0,
+   "event_id": "cr12-s1-before-opening",
+   "region": 42
+  },
+  {
+   "classes": [],
+   "clock": 0,
+   "event_id": "cr12-s1-opening-scene-01",
+   "region": 42
+  },
+  {
+   "classes": [],
+   "clock": 0,
+   "event_id": "cr12-s1-opening-scene-02",
+   "region": 42
+  },
+  {
+   "classes": [],
+   "clock": 0,
+   "event_id": "cr12-s1-opening-scene-03",
+   "region": 42
+  },
+  {
+   "classes": [],
+   "clock": 0,
+   "event_id": "cr12-s1-opening-scene-04",
+   "region": 42
+  },
+  {
+   "classes": [],
+   "clock": 0,
+   "event_id": "cr12-s1-opening-scene-05",
+   "region": 42
+  },
+  {
+   "classes": [],
+   "clock": 0,
+   "event_id": "cr12-s1-opening-scene-06",
+   "region": 42
+  },
+  {
+   "classes": [],
+   "clock": 0,
+   "event_id": "cr12-s1-opening-scene-07",
+   "region": 42
+  },
+  {
+   "classes": [],
+   "clock": 0,
+   "event_id": "cr12-s1-opening-scene-08",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-title-ready",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-title-clock-suspended",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-title-create",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-0-statistics-close",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-0-creation-open",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-0-accept",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-1-statistics-close",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-1-creation-open",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-1-fighter-off",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-1-choose-class-8",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-1-accept",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-2-statistics-close",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-2-creation-open",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-2-fighter-off",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-2-choose-class-5",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-2-accept",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-3-statistics-close",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0
+    ],
+    [
+     9,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-3-creation-open",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-3-fighter-off",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0
+    ],
+    [
+     12,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-3-choose-class-6",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0
+    ],
+    [
+     12,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-slot-3-accept",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0
+    ],
+    [
+     12,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-return-title",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0
+    ],
+    [
+     12,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-opening-scene-09",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0
+    ],
+    [
+     12,
+     0,
+     0
+    ]
+   ],
+   "clock": 1260,
+   "event_id": "cr12-s1-opening-scene-10",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0
+    ],
+    [
+     12,
+     0,
+     0
+    ]
+   ],
+   "clock": 2948,
+   "event_id": "cr12-s1-start-game",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0
+    ],
+    [
+     12,
+     0,
+     0
+    ]
+   ],
+   "clock": 3260,
+   "event_id": "cr12-s1-checkpoint-save-open",
+   "region": 42
+  },
+  {
+   "classes": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     0
+    ],
+    [
+     12,
+     0,
+     0
+    ]
+   ],
+   "clock": 5400,
+   "event_id": "cr12-s1-checkpoint-save-confirm",
+   "region": 42
+  }
+ ],
+ "observation_sha256": "8da44e2786e8339615c66513c909d8d33a995be91280ba5b0ac7703cfe690075",
+ "replay_sha256": "e52323ee6d8446170e3ef011ade903fac4cf6c2d08492946214c403d70b0d434",
+ "schema": "dsun.cr12-stage-index.v1",
+ "stage": 1
+}

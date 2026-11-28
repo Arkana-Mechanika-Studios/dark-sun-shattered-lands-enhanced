@@ -1,0 +1,1263 @@
+{
+ "archives": {
+  "BACKSAVE.GFF": "af5bb8e040de76ec795ffe7ab0bd2966a900de8e2c94c1250c5c49587935c7bb",
+  "CHARSAVE.GFF": "e407cc159a8a3de9913d89f3bd9e433548650a1d89c64e4ecb24a57a84945ba4",
+  "CINE.GFF": "353162f7ca6ff390300243eb8efbc04f72302c7b0765a28b3b704627464a9c97",
+  "DARKSAVE.GFF": "b0f2d474a62a541c5adb05e272d25dba7a539cd86f4507b67879cd00faa6c195",
+  "GM1.BNK": "843f012e7980e0a58722aa5c7a6e88b652f2f8d404834638cd994ca0869df5a8",
+  "GM2.BNK": "b4af656059a6afba5db2da972c3506ca08d899ca04c65389e0bec7aaf6536339",
+  "GPLDATA.GFF": "405fdadcf703b9ac15d05735e0a74cb41419e9178c6aced9f02538314dd6eb04",
+  "RESOURCE.GFF": "85d0afe53d40f6f1fa0285041531aeee153f170088826a87d1d3b976b5716179",
+  "RGN02.GFF": "fca4258a3fb6f6db81df95cf49c35852620354517ccbd2553dd590cd8eb0bc48",
+  "RGN03.GFF": "36e26d23fdcbdbff32170d4d9a652eab69bfe817b921d36e77a0aa9451d8c9b8",
+  "RGN04.GFF": "ddae048430ef1f3c41bf7853d44c5d50ea372a38bd735b5755816308efe3d15a",
+  "RGN05.GFF": "a45c6e43697f77227677c47cc75b96df7848a82d88e066d53c239870587ba747",
+  "RGN06.GFF": "ad6b388bbe616382878b7fac65f95174037179643e0d0a22c4b5fb1feb68dd68",
+  "RGN07.GFF": "bc7fc44d0319122529b46711123084eb9cd6d9204d2a61bfd1360d42adfa64a4",
+  "RGN08.GFF": "7ac06d472e2a9993d83c50e89de3a5c0eff03bf0542cc526516982eaa98ef378",
+  "RGN09.GFF": "2c2ed12dfc0a93bbcdde342c2d4461d44ab355eb847763ad905d25515a1b1238",
+  "RGN0A.GFF": "75762d8a6a3f32d69cbf6fd091920e83660526e26176c7d47a4942734ff961d1",
+  "RGN0B.GFF": "289ce600738c373c58dde4bc64370e3194bd52f018fb7b1329584cca0dcbc3ed",
+  "RGN0D.GFF": "05aba03712bc040bf962e8db0a04928723351354368f9517785dff7ac4075824",
+  "RGN0E.GFF": "25d9b258c5f23df5f50f0dec78b2c39ee1caba2b481295fc08a44f15e9e4e01e",
+  "RGN0F.GFF": "af238e6cc68eab92e7587620184ab8707fac8c9c78e6ef6d8035261ff0d7d60e",
+  "RGN12.GFF": "45824bbd1b1b964b8b0cd710b5d55575aaedb4430e2955c33c9b9b915b92f699",
+  "RGN14.GFF": "049ab2463e7372d3a6c0233a2138ca61c0851223087b0940426eec95bf039136",
+  "RGN1A.GFF": "bf6a6d88fd375aad7e42325a2a3e47997ffdcc48948548f7fc377c27d0e27bd1",
+  "RGN1B.GFF": "b382ff48d688ef75b3450929887dc424a849f7e738ab5db7a8ed6ba568dbe5f0",
+  "RGN1C.GFF": "48a5a139b2539e9cd3750959c7ade0e3ac69c5d0599cd2e80b1153d189905239",
+  "RGN1D.GFF": "4677f55a9bba12f5231b1e1dc5940967b36d32734ca7116f5492d40e81c3c099",
+  "RGN1E.GFF": "050bb7f41aa90cedf4fab1430bf5a58cdec40e5801571f7bf18c75a7dd585c7f",
+  "RGN1F.GFF": "c97cc0d9cb4b483ca76e0094f48c34e2823275ec229313838428a770b7be793b",
+  "RGN21.GFF": "6c8c60ed30e728392af5388ecae266a0160a5c32aa52fc659a2dd3df6a1c0cab",
+  "RGN22.GFF": "1328889d7bcced6fa51ec13952c374f3dcf62478782f37985177de702886fcfe",
+  "RGN23.GFF": "c7ccccd2eb1656df6bbf9c1b346428d17c3117bfcebf52dc5815139ec8bf271a",
+  "RGN26.GFF": "150c2ec11af635f19012419bd6212fe96717e784f89917516b766533a8f3768b",
+  "RGN27.GFF": "ee4624689eca719a736110be105c2c1bd21ed8050566474cf842661071a3bbe3",
+  "RGN28.GFF": "bc854e894c501b112a90f7eb78c3ccb130843d046081f3b0781d2911f214cc7a",
+  "RGN29.GFF": "b129ce9b6b7d0aa580f149214973a0bdca3534afa077e9e232f000903933790d",
+  "RGN2A.GFF": "2844212028b83accf00e84ed1398ef7a730f1db5709edb9575c2434b96ed3990",
+  "RGN2B.GFF": "93a124201959f8c6bc6cf7e7f72d0e53bcc30d07c365df32335824d25f5ffd7c",
+  "RGN2C.GFF": "bedf6c5a7d60a7a6b0d4e525bd51b804063301afee96078b729749d435b6119a",
+  "RGN2D.GFF": "33fe54dade1c97922f76e564610c1cd9a294ae2f3f76471ae057bbf1f2a26462",
+  "RGNFF.GFF": "6b3bd23b196848473f7c8b4a34050bb7bf36442cec3ebac60acc52992a923a55",
+  "SEGOBJEX.GFF": "8e9fd18debaa6389621dc72586c63465b88f40234637fd461a3ac84f911397ce",
+  "SOUND.CFG": "e529ba2cf33a4d9805eb5231d59d13c4fbe60c9fb55bd1d8c9baa274de084870",
+  "STDPATCH.AD": "c1999d9b247c960d62ca562aea5854fafe4efcdc0bc55fdbd4427854ed4125bd"
+ },
+ "cases": [
+  {
+   "after": {
+    "rectangle": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "before": {
+    "rectangle": [
+     11,
+     12,
+     13,
+     14
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215843,
+   "id": "rectangle-set-0",
+   "inputs": {
+    "rectangle": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "return_kind": null,
+   "return_value": null
+  },
+  {
+   "after": {
+    "rectangle": [
+     -7,
+     9,
+     -8,
+     0
+    ]
+   },
+   "before": {
+    "rectangle": [
+     11,
+     12,
+     13,
+     14
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215843,
+   "id": "rectangle-set-1",
+   "inputs": {
+    "rectangle": [
+     -7,
+     9,
+     -8,
+     0
+    ]
+   },
+   "return_kind": null,
+   "return_value": null
+  },
+  {
+   "after": {
+    "rectangle": [
+     32767,
+     -32768,
+     0,
+     1
+    ]
+   },
+   "before": {
+    "rectangle": [
+     11,
+     12,
+     13,
+     14
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215843,
+   "id": "rectangle-set-2",
+   "inputs": {
+    "rectangle": [
+     32767,
+     -32768,
+     0,
+     1
+    ]
+   },
+   "return_kind": null,
+   "return_value": null
+  },
+  {
+   "after": {
+    "rectangle": [
+     4,
+     0,
+     8,
+     4
+    ]
+   },
+   "before": {
+    "rectangle": [
+     1,
+     2,
+     5,
+     6
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215628,
+   "id": "rectangle-translate-0",
+   "inputs": {
+    "dx": 3,
+    "dy": -2,
+    "rectangle": [
+     1,
+     2,
+     5,
+     6
+    ]
+   },
+   "return_kind": null,
+   "return_value": null
+  },
+  {
+   "after": {
+    "rectangle": [
+     -32768,
+     32767,
+     -32768,
+     32767
+    ]
+   },
+   "before": {
+    "rectangle": [
+     32767,
+     -32768,
+     32767,
+     -32768
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215628,
+   "id": "rectangle-translate-1",
+   "inputs": {
+    "dx": 1,
+    "dy": -1,
+    "rectangle": [
+     32767,
+     -32768,
+     32767,
+     -32768
+    ]
+   },
+   "return_kind": null,
+   "return_value": null
+  },
+  {
+   "after": {
+    "rectangle": [
+     -3,
+     4,
+     5,
+     6
+    ]
+   },
+   "before": {
+    "rectangle": [
+     -3,
+     4,
+     5,
+     6
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215628,
+   "id": "rectangle-translate-2",
+   "inputs": {
+    "dx": 0,
+    "dy": 0,
+    "rectangle": [
+     -3,
+     4,
+     5,
+     6
+    ]
+   },
+   "return_kind": null,
+   "return_value": null
+  },
+  {
+   "after": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     10,
+     10,
+     20,
+     20
+    ]
+   },
+   "before": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     10,
+     10,
+     20,
+     20
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215657,
+   "id": "rectangle-overlap-0",
+   "inputs": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     10,
+     10,
+     20,
+     20
+    ]
+   },
+   "return_kind": "ax",
+   "return_value": 1
+  },
+  {
+   "after": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     10,
+     0,
+     20,
+     10
+    ]
+   },
+   "before": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     10,
+     0,
+     20,
+     10
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215657,
+   "id": "rectangle-overlap-1",
+   "inputs": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     10,
+     0,
+     20,
+     10
+    ]
+   },
+   "return_kind": "ax",
+   "return_value": 1
+  },
+  {
+   "after": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     11,
+     0,
+     20,
+     10
+    ]
+   },
+   "before": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     11,
+     0,
+     20,
+     10
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215657,
+   "id": "rectangle-overlap-2",
+   "inputs": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     11,
+     0,
+     20,
+     10
+    ]
+   },
+   "return_kind": "ax",
+   "return_value": 0
+  },
+  {
+   "after": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     -4,
+     -4,
+     -1,
+     -1
+    ]
+   },
+   "before": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     -4,
+     -4,
+     -1,
+     -1
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215657,
+   "id": "rectangle-overlap-3",
+   "inputs": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     -4,
+     -4,
+     -1,
+     -1
+    ]
+   },
+   "return_kind": "ax",
+   "return_value": 0
+  },
+  {
+   "after": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     2
+    ]
+   },
+   "before": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     2
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215657,
+   "id": "rectangle-overlap-4",
+   "inputs": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     2
+    ]
+   },
+   "return_kind": "ax",
+   "return_value": 1
+  },
+  {
+   "after": {
+    "rectangle": [
+     5,
+     5,
+     10,
+     10
+    ]
+   },
+   "before": {
+    "rectangle": [
+     101,
+     102,
+     103,
+     104
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215716,
+   "id": "rectangle-intersect-0",
+   "inputs": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     5,
+     5,
+     15,
+     15
+    ],
+    "output_initial": [
+     101,
+     102,
+     103,
+     104
+    ]
+   },
+   "return_kind": "ax",
+   "return_value": 1
+  },
+  {
+   "after": {
+    "rectangle": [
+     10,
+     10,
+     10,
+     10
+    ]
+   },
+   "before": {
+    "rectangle": [
+     101,
+     102,
+     103,
+     104
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215716,
+   "id": "rectangle-intersect-1",
+   "inputs": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     10,
+     10,
+     20,
+     20
+    ],
+    "output_initial": [
+     101,
+     102,
+     103,
+     104
+    ]
+   },
+   "return_kind": "ax",
+   "return_value": 1
+  },
+  {
+   "after": {
+    "rectangle": [
+     101,
+     102,
+     103,
+     104
+    ]
+   },
+   "before": {
+    "rectangle": [
+     101,
+     102,
+     103,
+     104
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215716,
+   "id": "rectangle-intersect-2",
+   "inputs": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     20,
+     5,
+     30,
+     15
+    ],
+    "output_initial": [
+     101,
+     102,
+     103,
+     104
+    ]
+   },
+   "return_kind": "ax",
+   "return_value": 0
+  },
+  {
+   "after": {
+    "rectangle": [
+     5,
+     102,
+     10,
+     104
+    ]
+   },
+   "before": {
+    "rectangle": [
+     101,
+     102,
+     103,
+     104
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215716,
+   "id": "rectangle-intersect-3",
+   "inputs": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     5,
+     20,
+     15,
+     30
+    ],
+    "output_initial": [
+     101,
+     102,
+     103,
+     104
+    ]
+   },
+   "return_kind": "ax",
+   "return_value": 0
+  },
+  {
+   "after": {
+    "rectangle": [
+     0,
+     0,
+     5,
+     5
+    ]
+   },
+   "before": {
+    "rectangle": [
+     101,
+     102,
+     103,
+     104
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215716,
+   "id": "rectangle-intersect-4",
+   "inputs": {
+    "a": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "b": [
+     -5,
+     -5,
+     5,
+     5
+    ],
+    "output_initial": [
+     101,
+     102,
+     103,
+     104
+    ]
+   },
+   "return_kind": "ax",
+   "return_value": 1
+  },
+  {
+   "after": {
+    "bounds": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "count": 1
+   },
+   "before": {
+    "bounds": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "count": 1
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215878,
+   "id": "rectangle-list-0",
+   "inputs": {
+    "rectangles": [
+     [
+      3,
+      4,
+      8,
+      9
+     ]
+    ]
+   },
+   "return_kind": "ax",
+   "return_value": 1
+  },
+  {
+   "after": {
+    "bounds": [
+     -5,
+     -3,
+     20,
+     12
+    ],
+    "count": 3
+   },
+   "before": {
+    "bounds": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "count": 3
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 215878,
+   "id": "rectangle-list-1",
+   "inputs": {
+    "rectangles": [
+     [
+      3,
+      4,
+      8,
+      9
+     ],
+     [
+      -5,
+      7,
+      6,
+      12
+     ],
+     [
+      1,
+      -3,
+      20,
+      2
+     ]
+    ]
+   },
+   "return_kind": "ax",
+   "return_value": 1
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 222906,
+   "id": "normalize-0-0",
+   "inputs": {
+    "offset": 0,
+    "segment": 0
+   },
+   "return_kind": "far",
+   "return_value": {
+    "offset": 0,
+    "segment": 0
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 222906,
+   "id": "normalize-4660-4096",
+   "inputs": {
+    "offset": 4660,
+    "segment": 4096
+   },
+   "return_kind": "far",
+   "return_value": {
+    "offset": 4,
+    "segment": 4387
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 222906,
+   "id": "normalize-65535-65534",
+   "inputs": {
+    "offset": 65535,
+    "segment": 65534
+   },
+   "return_kind": "far",
+   "return_value": {
+    "offset": 15,
+    "segment": 4093
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 222936,
+   "id": "nonnull-0-0",
+   "inputs": {
+    "offset": 0,
+    "segment": 0
+   },
+   "return_kind": "ax",
+   "return_value": 0
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 222936,
+   "id": "nonnull-1-0",
+   "inputs": {
+    "offset": 1,
+    "segment": 0
+   },
+   "return_kind": "ax",
+   "return_value": 1
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 222936,
+   "id": "nonnull-0-1",
+   "inputs": {
+    "offset": 0,
+    "segment": 1
+   },
+   "return_kind": "ax",
+   "return_value": 1
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 222936,
+   "id": "nonnull-0-65535",
+   "inputs": {
+    "offset": 0,
+    "segment": 65535
+   },
+   "return_kind": "ax",
+   "return_value": 1
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 222936,
+   "id": "nonnull-65535-65535",
+   "inputs": {
+    "offset": 65535,
+    "segment": 65535
+   },
+   "return_kind": "ax",
+   "return_value": 1
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 30493,
+   "id": "decimal-0",
+   "inputs": {
+    "text": ""
+   },
+   "return_kind": "long",
+   "return_value": 0
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 30493,
+   "id": "decimal-1",
+   "inputs": {
+    "text": "  -123xyz"
+   },
+   "return_kind": "long",
+   "return_value": -123
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 30493,
+   "id": "decimal-2",
+   "inputs": {
+    "text": "+17"
+   },
+   "return_kind": "long",
+   "return_value": 17
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 30493,
+   "id": "decimal-3",
+   "inputs": {
+    "text": "-0"
+   },
+   "return_kind": "long",
+   "return_value": 0
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 30493,
+   "id": "decimal-4",
+   "inputs": {
+    "text": "4294967295"
+   },
+   "return_kind": "long",
+   "return_value": -1
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 30493,
+   "id": "decimal-5",
+   "inputs": {
+    "text": "4294967296"
+   },
+   "return_kind": "long",
+   "return_value": 0
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 30493,
+   "id": "decimal-6",
+   "inputs": {
+    "text": "2147483648"
+   },
+   "return_kind": "long",
+   "return_value": -2147483648
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 30493,
+   "id": "decimal-7",
+   "inputs": {
+    "text": "123 456"
+   },
+   "return_kind": "long",
+   "return_value": 123
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 30493,
+   "id": "decimal-8",
+   "inputs": {
+    "text": " \t\n42"
+   },
+   "return_kind": "long",
+   "return_value": 42
+  }
+ ],
+ "diagnostic_cells_restored": true,
+ "exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "functions": [
+  {
+   "argument_words": 4,
+   "file_offset": 215628,
+   "name": "rectangle_translate",
+   "sha256": "f2508e3654521a31179bd27783ef8d25de9337ec68d0067b9e7d40dcf595528f",
+   "size": 29
+  },
+  {
+   "argument_words": 4,
+   "file_offset": 215657,
+   "name": "rectangle_overlap",
+   "sha256": "aed84b3af3c7f608b0502bb33d1307af26d69bdd7ac5b455960675b3c014e0ce",
+   "size": 59
+  },
+  {
+   "argument_words": 6,
+   "file_offset": 215716,
+   "name": "rectangle_intersect",
+   "sha256": "895e8f88a1d8f809b25ae9dd0a36d91b470bcc85e128355feddcd8524fef00f3",
+   "size": 127
+  },
+  {
+   "argument_words": 6,
+   "file_offset": 215843,
+   "name": "rectangle_set",
+   "sha256": "a93528d6d1ab8f37493cdf6c476422431b7448a80a66f1910eb0bfe531cc107e",
+   "size": 35
+  },
+  {
+   "argument_words": 2,
+   "file_offset": 215878,
+   "name": "rectangle_list_bounds",
+   "sha256": "4e74fc271415e3d27390704099ab29fd9a2329a31049c099c6811331720c041a",
+   "size": 172
+  },
+  {
+   "argument_words": 2,
+   "file_offset": 222906,
+   "name": "far_normalize",
+   "sha256": "227ec5efe534c6679cb7b51ee74d9e770187d260dfeab6dc2086ed0c3887dfa1",
+   "size": 30
+  },
+  {
+   "argument_words": 2,
+   "file_offset": 222936,
+   "name": "far_not_null",
+   "sha256": "44e94238e57109581dfd102e83898171a488d75b6bf737551b0ee8847f4280c0",
+   "size": 26
+  },
+  {
+   "argument_words": 1,
+   "file_offset": 30493,
+   "name": "decimal_long",
+   "sha256": "838c4d364ea8bcf7bf8ce6efc61b24e8073610f2244185d97ac21a6e190b6bae",
+   "size": 112
+  }
+ ],
+ "limitations": [
+  "Synthetic owned scratch buffers; no installed content strings",
+  "AX of void functions is not contractual",
+  "Pointer normalization is pure arithmetic; normalized pointers are not dereferenced",
+  "Original-side evidence; no C# equivalence claim"
+ ],
+ "recorder_bindings": {
+  "combat.py": "25c450fb945d12d4d8099e89a2516948be6561dd9a4b3d76ebc1e0dcd76dde77",
+  "dosbox_events.py": "7cc9dbdc95643a024f189d87777ecde8d332d6302e4ad37ec017bd510a24ba4c",
+  "events.py": "e15d04e8c035a6207a64440afb009eec466a4c4ce05dfbcb7ee289ed02e896f5",
+  "legacy_geometry.py": "f4220adb91c7562024e7710dedb11b5a0d991b9e5415b717a996d98cc4e1875a",
+  "lockstep_v2.py": "abc322b20ae47847e4df3d80bd61ccf34bdbea886dfade2d4941e5ddb4552697",
+  "playthrough.py": "ed4835849b947e6aee12cd550f1b2f5097b698ce97b844339392c915b45efff2",
+  "powers.py": "2711c3ce48ed1006a5aa8b47eb25b8feb1465378767eba64f8bdc85c350f96e9",
+  "step6.py": "a1232c9aff470c64b9d421bcf70df24dc929d391f578a588a01d2aaa6f865f85",
+  "travel.py": "e664443a5ea14469ed77685167c6009dcd0ede76931e275bbff77f8c4338273b",
+  "world_step.py": "f588b2342c0a3a4740418becf935289d46c443a8e542c42a876820a3a33a5d12"
+ },
+ "request_sha256": "4aaed6156d42c5f586d8bb7dafac3d1a7e9913bd56c9d80acb5295a9f1569c61",
+ "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+ "schema": "dsun.legacy-support-cases.v1",
+ "status": "complete",
+ "world_projection_changes": []
+}

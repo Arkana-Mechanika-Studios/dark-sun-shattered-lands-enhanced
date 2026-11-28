@@ -1,0 +1,141 @@
+{
+ "schema": "dsun.text-window-pixels.v1",
+ "original_exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "gpldata_sha256": "405fdadcf703b9ac15d05735e0a74cb41419e9178c6aced9f02538314dd6eb04",
+ "resource_sha256": "85d0afe53d40f6f1fa0285041531aeee153f170088826a87d1d3b976b5716179",
+ "save_sha256": "a2bbd293d2b74f9282af9b377775a313780c76465637f8498ab904f32bcc2819",
+ "cases": [
+  {
+   "chunk_type": 1,
+   "chunk": 175,
+   "entry": 1,
+   "width": 320,
+   "height": 200,
+   "original_sha256": "232d906befb96753c16db2f4dbd203860326a6f4ddeb2bdd6f9b1496924eeaf8",
+   "production_first_menu_sha256": "154ff39e3848ad9319c9e6db2a2ac0afd7d7855a5ac9bd7cba4a3685658cb569",
+   "production_cli_last_sha256": "ccbed740a7303642af2f906479046de88a52ea7d959a9db185c64206d332a389",
+   "full_first_menu_rgb_differences": 58710,
+   "window_first_menu_rgb_differences": 32099,
+   "window_pixels": 37120,
+   "window_first_menu_index_differences": 2173,
+   "window_palette_rgb_differences": 2154,
+   "window_palette_rgb_after_shadow_fix": 732,
+   "full_cli_last_rgb_differences": 63728,
+   "first_menu_shadow_samples": {
+    "17": 1422
+   },
+   "scope": "CLI snapshot is after automatic answers; first-menu probe calls the production renderer before a choice. Full frames include original world versus C# black background."
+  },
+  {
+   "chunk_type": 1,
+   "chunk": 186,
+   "entry": 1,
+   "width": 320,
+   "height": 200,
+   "original_sha256": "42c831d956699b707927824c954572ff126aec7824c493feb53d35f6421ab373",
+   "production_first_menu_sha256": "9d239b601f683a3dbbe27529a707f75b19a16c8a6a8e0a677d7879c5086c571d",
+   "production_cli_last_sha256": "ccbed740a7303642af2f906479046de88a52ea7d959a9db185c64206d332a389",
+   "full_first_menu_rgb_differences": 58471,
+   "window_first_menu_rgb_differences": 31860,
+   "window_pixels": 37120,
+   "window_first_menu_index_differences": 3389,
+   "window_palette_rgb_differences": 3383,
+   "window_palette_rgb_after_shadow_fix": 1845,
+   "full_cli_last_rgb_differences": 63495,
+   "first_menu_shadow_samples": {
+    "17": 1538,
+    "24": 17,
+    "25": 72,
+    "26": 151,
+    "27": 6,
+    "45": 121
+   },
+   "scope": "CLI snapshot is after automatic answers; first-menu probe calls the production renderer before a choice. Full frames include original world versus C# black background."
+  }
+ ],
+ "disabled_controls": [
+  {
+   "resource_type": "ICON",
+   "resource_id": 2093,
+   "x": 305,
+   "y": 4,
+   "frame_differences": [
+    98,
+    96,
+    0,
+    79
+   ],
+   "matching_frame": 2
+  },
+  {
+   "resource_type": "ICON",
+   "resource_id": 12100,
+   "x": 305,
+   "y": 18,
+   "frame_differences": [
+    220,
+    219,
+    0,
+    94
+   ],
+   "matching_frame": 2
+  },
+  {
+   "resource_type": "ICON",
+   "resource_id": 2093,
+   "x": 305,
+   "y": 144,
+   "frame_differences": [
+    98,
+    96,
+    0,
+    79
+   ],
+   "matching_frame": 2
+  },
+  {
+   "resource_type": "ICON",
+   "resource_id": 12100,
+   "x": 305,
+   "y": 158,
+   "frame_differences": [
+    220,
+    219,
+    0,
+    94
+   ],
+   "matching_frame": 2
+  }
+ ],
+ "pending_at_return": {
+  "chunk": 58,
+  "entry": 855,
+  "pending_length": 67,
+  "pending_sha256": "76cbad9ae32478b4911cce9d63161915d419ced52600686d99870610bda2904a",
+  "text_visible": false,
+  "menu_visible": false,
+  "original_pending_length": 67,
+  "original_pending_sha256": "76cbad9ae32478b4911cce9d63161915d419ced52600686d99870610bda2904a",
+  "original_snapshot_sha256": "2ab78af2a8d70f56ba3d4a6d53e2054c5621e274e6d728849e76217ec74071ae",
+  "original_elapsed_virtual_ms": 2,
+  "original_input_sha256": "20df9dc53ee9f72018fccf0213f4b718509d58fcf98449e680f0b15becc961b8",
+  "original_actions_sha256": "07fac5fe94f8069b0ebbcc52f17ae62f18891225db2716ee3090f77455750d34",
+  "original_context_depth": 0,
+  "matches": true
+ },
+ "frame_map": {
+  "normal": 0,
+  "hover": 1,
+  "disabled": 2,
+  "pressed": 3
+ },
+ "strip_frames": 1,
+ "source_sha256": {
+  "rewrite/src/DarkSun.Presentation/TextWindowRenderer.cs": "533dddbfcd2b877cd6981ca562a52baadc5be76393f0f9df92be694f92c57024",
+  "rewrite/src/DarkSun.Presentation/IndexedCanvas.cs": "66ca9322bcc32bb89c998fd3abaa9fcb897fad3a6d0fa050de42e68a58ccb67c",
+  "rewrite/src/DarkSun.Presentation/TextWindow.cs": "a762e11b8838861d66c9ca13623175eb2121f4c9e1eebac99db3219228f95b6a",
+  "rewrite/oracle/save_writer/ScreenProbe.cs": "2ba27914e290504cd3f8d9dd1649aaa6d42740c517292e8147f0d65b1f2c8d92",
+  "port/runtime/vga.c": "59be07caf087c6ca19196ac5c55a41dbb7a55f8547a7d72b2e9340d740ab151e",
+  "src/matching/assembly/mechanical/seg_2a1d/sub_3A5F6.asm": "93054431a0dec8ab69d7bf5f5ceb0d6e66eb28de90becb3559ef74dc03be8a93"
+ }
+}

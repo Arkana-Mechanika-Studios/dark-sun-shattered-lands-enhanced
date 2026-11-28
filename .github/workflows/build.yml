@@ -1,0 +1,91 @@
+name: build
+
+# Builds and tests the rewrite on Windows and Linux. The tests that need the original game find none on a runner
+# (no DSUN_GAME, no dsun.local.json) and return without checking anything, as on any machine without the game; the
+# full check against the original runs on the maintainers' machines.
+# It also builds the player's packages (tools/package_release.py: win-x64 zip, linux-x64 tar.gz, each with a .sha256) as
+# artifacts of every run; a tag vX.Y.Z is the release's candidate, and the maintainer attaches those files to the release page.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows-x64
+            os: windows-latest
+            rid: win-x64
+          - name: linux-x64
+            os: ubuntu-latest
+            rid: linux-x64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      # SDL 3 is not packaged by every distribution yet (Ubuntu 24.04 has none), so the Linux job builds the unmodified source release
+      # (checked by its SHA-256) into /usr/local; the tests load it, and the package carries its libSDL3.so.0. SDL opens its back-ends
+      # (X11, Wayland, PipeWire, PulseAudio, ALSA) at run time, so the headers below only enable them and the library needs none installed.
+      - name: SDL3 (Linux; built from the source release)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build pkg-config libasound2-dev libpulse-dev libpipewire-0.3-dev libjack-dev libsndio-dev \
+            libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev \
+            libwayland-dev libdecor-0-dev libdrm-dev libgbm-dev libgl1-mesa-dev libegl1-mesa-dev libgles2-mesa-dev libdbus-1-dev \
+            libibus-1.0-dev libudev-dev
+          curl -fsSL -o "$RUNNER_TEMP/SDL3-3.4.20.tar.gz" https://github.com/libsdl-org/SDL/releases/download/release-3.4.20/SDL3-3.4.20.tar.gz
+          echo "f3bb06f55bed9557227a700af2ea62e49497ebdf58037732a731a5fb3ef8581f  $RUNNER_TEMP/SDL3-3.4.20.tar.gz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/SDL3-3.4.20.tar.gz" -C "$RUNNER_TEMP"
+          cmake -S "$RUNNER_TEMP/SDL3-3.4.20" -B "$RUNNER_TEMP/sdl3-build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local \
+            -DSDL_SHARED=ON -DSDL_STATIC=OFF -DSDL_TESTS=OFF -DSDL_EXAMPLES=OFF
+          cmake --build "$RUNNER_TEMP/sdl3-build"
+          sudo cmake --install "$RUNNER_TEMP/sdl3-build"
+          sudo ldconfig
+          echo "SDL_VIDEODRIVER=offscreen" >> "$GITHUB_ENV"
+          echo "SDL_AUDIODRIVER=dummy" >> "$GITHUB_ENV"
+
+      - name: SDL3 (Windows; the build copies SDL3.dll from toolchain/sdl3, checked by its SHA-256)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP/SDL3-devel-3.4.20-mingw.zip"
+          Invoke-WebRequest https://github.com/libsdl-org/SDL/releases/download/release-3.4.20/SDL3-devel-3.4.20-mingw.zip -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne '5D321D3D2D499CFABAD3023921E4B56BBEC03558060F4E195CE626D200126442') { throw 'SDL3 archive hash differs' }
+          Expand-Archive $zip -DestinationPath "$env:RUNNER_TEMP/sdl3"
+          $bin = 'toolchain/sdl3/3.4.20/x86_64-w64-mingw32/bin'
+          New-Item -ItemType Directory -Force $bin | Out-Null
+          $dll = Get-ChildItem -Recurse "$env:RUNNER_TEMP/sdl3" -Filter SDL3.dll | Where-Object { $_.FullName -match 'x86_64-w64-mingw32[\\/]bin' } | Select-Object -First 1
+          Copy-Item $dll.FullName $bin
+          "SDL_AUDIODRIVER=dummy" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - name: Build
+        run: dotnet build DarkSun.slnx -c Release
+
+      - name: Test
+        run: dotnet test DarkSun.slnx -c Release --no-build
+
+      # self-contained, the SDL 3 library beside the program (on Linux the libSDL3.so.0 built above, found in /usr/local/lib); the
+      # tool refuses to pack a file of the game or a text of it (none is on a runner: the game-text check needs the game and runs on the maintainer's machine)
+      - name: Package ${{ matrix.rid }}
+        run: python tools/package_release.py --rid ${{ matrix.rid }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DarkSunShatteredLandsEnhanced-${{ matrix.rid }}
+          path: build/release-work/DarkSunShatteredLandsEnhanced-*
+          if-no-files-found: error

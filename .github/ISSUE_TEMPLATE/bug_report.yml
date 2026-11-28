@@ -1,0 +1,67 @@
+name: Bug report
+description: A crash, a difference from the original game, or another bug
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting!
+
+        A saved game made just before the problem (`SAVEnn.SAV`), and the last lines of `playtest.log` (in the `logs`
+        folder beside your saves folder: `%LOCALAPPDATA%\DarkSunRewrite\logs` on Windows,
+        `~/.local/share/DarkSunRewrite/logs` on Linux), let us replay what you saw.
+        Never attach files of the original game, and do not paste text copied from them.
+        What to attach and where it is: [docs/REPORTING.md](https://github.com/Arkana-Mechanika-Studios/dark-sun-shattered-lands-enhanced/blob/main/docs/REPORTING.md).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - Crash
+        - Difference from the original game
+        - Other bug
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The commit you built from (`git rev-parse --short HEAD`), or the release.
+      placeholder: "abc1234"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Operating system and version.
+      placeholder: "Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: what_did
+    attributes:
+      label: What you did
+      description: The exact keys and clicks, from the saved game if you have one. If you cannot repeat it, say how it started.
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened
+      description: What you saw, or the error.
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: What the original game does (for a difference)
+      description: Which side shows what. Leave empty for a crash or another bug.
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Saved game, log and screenshots
+      description: |
+        Drag the saved game (`SAVEnn.SAV`), the end of `playtest.log` and, for a difference, a screenshot of each side at
+        the same moment (the original in DOSBox, and this program) into this box. GitHub takes attachments only from a
+        signed-in account.

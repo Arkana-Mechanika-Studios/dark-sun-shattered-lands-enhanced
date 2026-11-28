@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>dsun-headless</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DarkSun.Host.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DarkSun.Content\DarkSun.Content.csproj" />
+    <ProjectReference Include="..\DarkSun.Persistence\DarkSun.Persistence.csproj" />
+    <ProjectReference Include="..\DarkSun.Presentation\DarkSun.Presentation.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,23 @@
+{
+ "schema": "dsun.world-function-index.v1",
+ "projection": "dsun.world-state.v1",
+ "values_sha256": "9222cbf29677ffd43568f05d51fbb61c21670155097f2a118d7c5a764654c28a",
+ "functions": [
+  {
+   "contract": "0b17a.json",
+   "contract_sha256": "b9cc53a873607a04667bdb2b1c76c5bd4b91cb3ca57ef89e9a0d77369730b4e1",
+   "cases": "cases/0b17a.json",
+   "cases_sha256": "b24fbfb380ac9d13708bbf39757986fb44377f917a245cd9067a1907fed227bb",
+   "cases_count": 1,
+   "complete_cases": 1
+  },
+  {
+   "contract": "6b817.json",
+   "contract_sha256": "c67ad5369d5bf5242a8fbc87a805ab9d6f0f47c2a171b6750daf2e74748dff25",
+   "cases": "cases/6b817.json",
+   "cases_sha256": "0e71f34668b97b2ecf97e3d5cabc18fc5b155ea284efe48c9751f9979dd8fd8e",
+   "cases_count": 1,
+   "complete_cases": 1
+  }
+ ]
+}

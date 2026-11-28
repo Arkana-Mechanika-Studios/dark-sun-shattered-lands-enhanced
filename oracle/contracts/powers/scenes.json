@@ -1,0 +1,33 @@
+{
+ "schema": "dsun.power-scene-index.v1",
+ "types": {
+  "file": "types.json",
+  "sha256": "f7fd92f93bf62821a38fab519b9d90216a99ace724a5ab3485e0981c746a639f"
+ },
+ "cases": [
+  {
+   "file": "arena-power-partial.json",
+   "sha256": "6bf34a4a7260a9f07b048dd218cea5645c7f312b9e097230aec23af77c2480f2",
+   "status": "incomplete",
+   "checkpoints": 37
+  },
+  {
+   "file": "direct-heal-condition.json",
+   "sha256": "805692e0fc0b217b3d3091582dbff92507d94bc5c991fdbf63a4f5f1d644827d",
+   "status": "complete",
+   "checkpoints": 27
+  },
+  {
+   "file": "psionic3-native-return.json",
+   "sha256": "ad99ccc459aaa0b58d3757bf37a4b09c2f0221f5dd4a859095b200e3e604a8ce",
+   "status": "complete",
+   "checkpoints": 18
+  },
+  {
+   "file": "rest-script-wrapper-return.json",
+   "sha256": "89a0faf94eba4435e39fe8e249289c7dc8af7036e40131344939bbf11cb8c77a",
+   "status": "complete",
+   "checkpoints": 11
+  }
+ ]
+}

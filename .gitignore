@@ -1,0 +1,12 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+TestResults/
+__pycache__/
+build/
+local/
+artifacts/
+toolchain/
+dsun.local.json

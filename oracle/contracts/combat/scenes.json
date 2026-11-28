@@ -1,0 +1,271 @@
+{
+ "schema": "dsun.combat-scene-index.v1",
+ "types": {
+  "file": "types.json",
+  "sha256": "24979bc3e260a6eac2d2e3d69c6fb69411ba9e796c84f6a0acfdc33c676a1727"
+ },
+ "cases": [
+  {
+   "file": "arena-opening.json",
+   "sha256": "b0e9d146e09b0066cc980f8c0fc2451c20cfa26a1cfd9dfa78751a7b86647253",
+   "status": "incomplete",
+   "checkpoints": 39,
+   "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+   "coverage": {
+    "request14": true,
+    "story_start": true,
+    "prepare_combat": true,
+    "can_start_combat": true,
+    "round_start": true,
+    "turn_selection": true,
+    "combat_update": true,
+    "targeting_begin": false,
+    "targeting_preview": false,
+    "targeting_commit": false,
+    "targeting_execution": false,
+    "arrival_attack": false,
+    "controlled_arrival_resolution": false,
+    "attack_dispatch": false,
+    "attack_resolution": false,
+    "damage": true,
+    "death": false,
+    "story_cleanup": false,
+    "world_return": false,
+    "current_actors": [
+     0,
+     42,
+     45
+    ]
+   }
+  },
+  {
+   "file": "arena-turns.json",
+   "sha256": "e0ce037410bf02fb2a4eddce6198d1fb99778e12cb788c69046733c3a0b5691f",
+   "status": "incomplete",
+   "checkpoints": 33,
+   "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+   "coverage": {
+    "request14": true,
+    "story_start": true,
+    "prepare_combat": true,
+    "can_start_combat": true,
+    "round_start": true,
+    "turn_selection": true,
+    "combat_update": true,
+    "targeting_begin": false,
+    "targeting_preview": false,
+    "targeting_commit": false,
+    "targeting_execution": false,
+    "arrival_attack": false,
+    "controlled_arrival_resolution": false,
+    "attack_dispatch": false,
+    "attack_resolution": true,
+    "damage": true,
+    "death": false,
+    "story_cleanup": false,
+    "world_return": false,
+    "current_actors": [
+     0,
+     42,
+     46,
+     44,
+     45
+    ]
+   }
+  },
+  {
+   "file": "controlled-death-return.json",
+   "sha256": "877ed5e71eaaaf4a17f91e416e1563c31a6645e04fb456f701235e48183f8c8d",
+   "status": "complete",
+   "checkpoints": 20,
+   "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+   "coverage": {
+    "request14": true,
+    "story_start": true,
+    "prepare_combat": true,
+    "can_start_combat": true,
+    "round_start": true,
+    "turn_selection": true,
+    "combat_update": true,
+    "targeting_begin": false,
+    "targeting_preview": false,
+    "targeting_commit": false,
+    "targeting_execution": false,
+    "arrival_attack": false,
+    "controlled_arrival_resolution": false,
+    "attack_dispatch": false,
+    "attack_resolution": false,
+    "damage": true,
+    "death": true,
+    "story_cleanup": true,
+    "world_return": true,
+    "current_actors": [
+     0,
+     46
+    ]
+   }
+  },
+  {
+   "file": "controlled-lethal-queue.json",
+   "sha256": "896debf791de553a564cc1e7b046bf8702d062928d2ce542ff2c814b1553504d",
+   "status": "complete",
+   "checkpoints": 24,
+   "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+   "coverage": {
+    "request14": true,
+    "story_start": true,
+    "prepare_combat": true,
+    "can_start_combat": true,
+    "round_start": true,
+    "turn_selection": true,
+    "combat_update": true,
+    "targeting_begin": false,
+    "targeting_preview": false,
+    "targeting_commit": false,
+    "targeting_execution": false,
+    "arrival_attack": false,
+    "controlled_arrival_resolution": false,
+    "attack_dispatch": false,
+    "attack_resolution": true,
+    "damage": true,
+    "death": true,
+    "story_cleanup": false,
+    "world_return": false,
+    "current_actors": [
+     0,
+     45
+    ]
+   }
+  },
+  {
+   "file": "controlled-order19-arrival.json",
+   "sha256": "1007b83d82673d2859d7ba40c4a60bf4b13f4ee6ba3d9f8177511965afb00b16",
+   "status": "complete",
+   "checkpoints": 21,
+   "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+   "coverage": {
+    "request14": true,
+    "story_start": true,
+    "prepare_combat": true,
+    "can_start_combat": true,
+    "round_start": true,
+    "turn_selection": true,
+    "combat_update": true,
+    "targeting_begin": false,
+    "targeting_preview": false,
+    "targeting_commit": false,
+    "targeting_execution": false,
+    "arrival_attack": true,
+    "controlled_arrival_resolution": false,
+    "attack_dispatch": true,
+    "attack_resolution": false,
+    "damage": true,
+    "death": true,
+    "story_cleanup": true,
+    "world_return": true,
+    "current_actors": [
+     0,
+     45
+    ]
+   }
+  },
+  {
+   "file": "controlled-party-order19-arrival.json",
+   "sha256": "5ed8ee82f428e9c3388fe6a720fbcbc402adf306213dda5ce0dcce52915c5a09",
+   "status": "complete",
+   "checkpoints": 15,
+   "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+   "coverage": {
+    "request14": true,
+    "story_start": true,
+    "prepare_combat": true,
+    "can_start_combat": true,
+    "round_start": true,
+    "turn_selection": true,
+    "combat_update": true,
+    "targeting_begin": false,
+    "targeting_preview": false,
+    "targeting_commit": false,
+    "targeting_execution": false,
+    "arrival_attack": true,
+    "controlled_arrival_resolution": true,
+    "attack_dispatch": true,
+    "attack_resolution": true,
+    "damage": true,
+    "death": true,
+    "story_cleanup": false,
+    "world_return": false,
+    "current_actors": [
+     0,
+     42
+    ]
+   }
+  },
+  {
+   "file": "npc-host-click-attempt.json",
+   "sha256": "199c68a23517391042c78a1d64acd5aeed7fee6e40b6b6358794a96705851ec9",
+   "status": "incomplete",
+   "checkpoints": 25,
+   "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+   "coverage": {
+    "request14": true,
+    "story_start": true,
+    "prepare_combat": true,
+    "can_start_combat": true,
+    "round_start": true,
+    "turn_selection": true,
+    "combat_update": true,
+    "targeting_begin": false,
+    "targeting_preview": false,
+    "targeting_commit": false,
+    "targeting_execution": false,
+    "arrival_attack": false,
+    "controlled_arrival_resolution": false,
+    "attack_dispatch": false,
+    "attack_resolution": true,
+    "damage": true,
+    "death": false,
+    "story_cleanup": false,
+    "world_return": false,
+    "current_actors": [
+     0,
+     45,
+     46,
+     42
+    ]
+   }
+  },
+  {
+   "file": "party-psionic-targeting.json",
+   "sha256": "c6ad83e7a61de87fcdd6eabd2d03b0ac903ed7f2dfdac9f78bce7abb8fe9b0d0",
+   "status": "incomplete",
+   "checkpoints": 37,
+   "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+   "coverage": {
+    "request14": true,
+    "story_start": true,
+    "prepare_combat": true,
+    "can_start_combat": true,
+    "round_start": true,
+    "turn_selection": true,
+    "combat_update": true,
+    "targeting_begin": true,
+    "targeting_preview": true,
+    "targeting_commit": true,
+    "targeting_execution": true,
+    "arrival_attack": false,
+    "controlled_arrival_resolution": false,
+    "attack_dispatch": false,
+    "attack_resolution": false,
+    "damage": true,
+    "death": true,
+    "story_cleanup": false,
+    "world_return": false,
+    "current_actors": [
+     0,
+     42
+    ]
+   }
+  }
+ ]
+}

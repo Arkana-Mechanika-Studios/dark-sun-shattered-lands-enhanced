@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DarkSun.Core/DarkSun.Core.csproj" />
+    <Project Path="src/DarkSun.Content/DarkSun.Content.csproj" />
+    <Project Path="src/DarkSun.Persistence/DarkSun.Persistence.csproj" />
+    <Project Path="src/DarkSun.Presentation/DarkSun.Presentation.csproj" />
+    <Project Path="src/DarkSun.Host.Sdl/DarkSun.Host.Sdl.csproj" />
+    <Project Path="src/DarkSun.Host.Headless/DarkSun.Host.Headless.csproj" />
+    <Project Path="src/DarkSun.Host.Launcher/DarkSun.Host.Launcher.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DarkSun.Core.Tests/DarkSun.Core.Tests.csproj" />
+    <Project Path="tests/DarkSun.Content.Tests/DarkSun.Content.Tests.csproj" />
+    <Project Path="tests/DarkSun.Persistence.Tests/DarkSun.Persistence.Tests.csproj" />
+    <Project Path="tests/DarkSun.Presentation.Tests/DarkSun.Presentation.Tests.csproj" />
+    <Project Path="tests/DarkSun.Replay.Tests/DarkSun.Replay.Tests.csproj" />
+    <Project Path="tests/DarkSun.Host.Tests/DarkSun.Host.Tests.csproj" />
+    <Project Path="tests/DarkSun.Architecture.Tests/DarkSun.Architecture.Tests.csproj" />
+  </Folder>
+</Solution>

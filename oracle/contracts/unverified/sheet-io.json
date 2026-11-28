@@ -1,0 +1,9096 @@
+{
+ "archives": {
+  "BACKSAVE.GFF": "af5bb8e040de76ec795ffe7ab0bd2966a900de8e2c94c1250c5c49587935c7bb",
+  "CHARSAVE.GFF": "e407cc159a8a3de9913d89f3bd9e433548650a1d89c64e4ecb24a57a84945ba4",
+  "CINE.GFF": "353162f7ca6ff390300243eb8efbc04f72302c7b0765a28b3b704627464a9c97",
+  "DARKSAVE.GFF": "b0f2d474a62a541c5adb05e272d25dba7a539cd86f4507b67879cd00faa6c195",
+  "GM1.BNK": "843f012e7980e0a58722aa5c7a6e88b652f2f8d404834638cd994ca0869df5a8",
+  "GM2.BNK": "b4af656059a6afba5db2da972c3506ca08d899ca04c65389e0bec7aaf6536339",
+  "GPLDATA.GFF": "405fdadcf703b9ac15d05735e0a74cb41419e9178c6aced9f02538314dd6eb04",
+  "RESOURCE.GFF": "85d0afe53d40f6f1fa0285041531aeee153f170088826a87d1d3b976b5716179",
+  "RGN02.GFF": "fca4258a3fb6f6db81df95cf49c35852620354517ccbd2553dd590cd8eb0bc48",
+  "RGN03.GFF": "36e26d23fdcbdbff32170d4d9a652eab69bfe817b921d36e77a0aa9451d8c9b8",
+  "RGN04.GFF": "ddae048430ef1f3c41bf7853d44c5d50ea372a38bd735b5755816308efe3d15a",
+  "RGN05.GFF": "a45c6e43697f77227677c47cc75b96df7848a82d88e066d53c239870587ba747",
+  "RGN06.GFF": "ad6b388bbe616382878b7fac65f95174037179643e0d0a22c4b5fb1feb68dd68",
+  "RGN07.GFF": "bc7fc44d0319122529b46711123084eb9cd6d9204d2a61bfd1360d42adfa64a4",
+  "RGN08.GFF": "7ac06d472e2a9993d83c50e89de3a5c0eff03bf0542cc526516982eaa98ef378",
+  "RGN09.GFF": "2c2ed12dfc0a93bbcdde342c2d4461d44ab355eb847763ad905d25515a1b1238",
+  "RGN0A.GFF": "75762d8a6a3f32d69cbf6fd091920e83660526e26176c7d47a4942734ff961d1",
+  "RGN0B.GFF": "289ce600738c373c58dde4bc64370e3194bd52f018fb7b1329584cca0dcbc3ed",
+  "RGN0D.GFF": "05aba03712bc040bf962e8db0a04928723351354368f9517785dff7ac4075824",
+  "RGN0E.GFF": "25d9b258c5f23df5f50f0dec78b2c39ee1caba2b481295fc08a44f15e9e4e01e",
+  "RGN0F.GFF": "af238e6cc68eab92e7587620184ab8707fac8c9c78e6ef6d8035261ff0d7d60e",
+  "RGN12.GFF": "45824bbd1b1b964b8b0cd710b5d55575aaedb4430e2955c33c9b9b915b92f699",
+  "RGN14.GFF": "049ab2463e7372d3a6c0233a2138ca61c0851223087b0940426eec95bf039136",
+  "RGN1A.GFF": "bf6a6d88fd375aad7e42325a2a3e47997ffdcc48948548f7fc377c27d0e27bd1",
+  "RGN1B.GFF": "b382ff48d688ef75b3450929887dc424a849f7e738ab5db7a8ed6ba568dbe5f0",
+  "RGN1C.GFF": "48a5a139b2539e9cd3750959c7ade0e3ac69c5d0599cd2e80b1153d189905239",
+  "RGN1D.GFF": "4677f55a9bba12f5231b1e1dc5940967b36d32734ca7116f5492d40e81c3c099",
+  "RGN1E.GFF": "050bb7f41aa90cedf4fab1430bf5a58cdec40e5801571f7bf18c75a7dd585c7f",
+  "RGN1F.GFF": "c97cc0d9cb4b483ca76e0094f48c34e2823275ec229313838428a770b7be793b",
+  "RGN21.GFF": "6c8c60ed30e728392af5388ecae266a0160a5c32aa52fc659a2dd3df6a1c0cab",
+  "RGN22.GFF": "1328889d7bcced6fa51ec13952c374f3dcf62478782f37985177de702886fcfe",
+  "RGN23.GFF": "c7ccccd2eb1656df6bbf9c1b346428d17c3117bfcebf52dc5815139ec8bf271a",
+  "RGN26.GFF": "150c2ec11af635f19012419bd6212fe96717e784f89917516b766533a8f3768b",
+  "RGN27.GFF": "ee4624689eca719a736110be105c2c1bd21ed8050566474cf842661071a3bbe3",
+  "RGN28.GFF": "bc854e894c501b112a90f7eb78c3ccb130843d046081f3b0781d2911f214cc7a",
+  "RGN29.GFF": "b129ce9b6b7d0aa580f149214973a0bdca3534afa077e9e232f000903933790d",
+  "RGN2A.GFF": "2844212028b83accf00e84ed1398ef7a730f1db5709edb9575c2434b96ed3990",
+  "RGN2B.GFF": "93a124201959f8c6bc6cf7e7f72d0e53bcc30d07c365df32335824d25f5ffd7c",
+  "RGN2C.GFF": "bedf6c5a7d60a7a6b0d4e525bd51b804063301afee96078b729749d435b6119a",
+  "RGN2D.GFF": "33fe54dade1c97922f76e564610c1cd9a294ae2f3f76471ae057bbf1f2a26462",
+  "RGNFF.GFF": "6b3bd23b196848473f7c8b4a34050bb7bf36442cec3ebac60acc52992a923a55",
+  "SEGOBJEX.GFF": "8e9fd18debaa6389621dc72586c63465b88f40234637fd461a3ac84f911397ce",
+  "SOUND.CFG": "e529ba2cf33a4d9805eb5231d59d13c4fbe60c9fb55bd1d8c9baa274de084870",
+  "STDPATCH.AD": "c1999d9b247c960d62ca562aea5854fafe4efcdc0bc55fdbd4427854ed4125bd"
+ },
+ "cases": [
+  {
+   "after": {
+    "allocated": true,
+    "coloured": false,
+    "error_code": 0,
+    "header": [
+     64,
+     0,
+     0
+    ],
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201631,
+   "id": "word-list-create-0",
+   "inputs": {
+    "requested_capacity": 0
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "allocated": true,
+    "coloured": false,
+    "error_code": 0,
+    "header": [
+     64,
+     0,
+     0
+    ],
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201631,
+   "id": "word-list-create-64",
+   "inputs": {
+    "requested_capacity": 64
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "allocated": true,
+    "coloured": false,
+    "error_code": 0,
+    "header": [
+     64,
+     0,
+     0
+    ],
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201631,
+   "id": "word-list-create-65535",
+   "inputs": {
+    "requested_capacity": 65535
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410613,
+   "id": "class_names-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410647,
+   "id": "class_levels-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412727,
+   "id": "class_names_thunk-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412753,
+   "id": "class_levels_thunk-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "9050711d71acc01823c96bd3ed4dc6f3d434e2c0ca861a569fc343db392fd31b",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 0,
+     "y": 10
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 5,
+       "sha256": "53708cc2d758c0e65b5b562dfb8ecbc8e6ffe588176abc89df73967eb15a8d05",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 30,
+     "y": 10
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412503,
+   "id": "gender_race-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 11,
+       "sha256": "3429d770ea04475ca2d75c85b92cf0b66a8159aaf3c0ae969b0e918b555fb255",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 0,
+     "y": 10
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412664,
+   "id": "alignment-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 5,
+       "sha256": "f7ac193bfcaa505e3544117205b887e3caab3ec0c8fec4ff085fc1784598772e",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 10
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412779,
+   "id": "hit_points-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 5,
+       "sha256": "f3702be16ad20e503e9bbd7d478ed9fbc8a949c21755e526770a36ebefbb919d",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 10
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412909,
+   "id": "psionic_points-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "c64f998e4484bf65c5f9a52d70074de4178bb0839990bd1dd8e4d9168338334b",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 0,
+     "y": 10
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 413040,
+   "id": "armour-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 0,
+     "y": 10
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "3d55d661616ceab69972b77250809201287c89a9dc2988513ac1dfbe72a7661a",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 0,
+     "y": 17
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "6305e3e5fc4869894b98b34ace1372892d56fcace068db18042f6d7806e9c6b0",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 0,
+     "y": 24
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "f7a92e4eec795519b355f23fb2468638ec50f40f6dea876b5f2e856f0b128ce2",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 0,
+     "y": 31
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "4769ad88434e58cce63290487f20c27b437021d4811d6ed773aa5e0a11b2fe81",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 0,
+     "y": 38
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "0113e1de4b35745b66f4ac46622906d3d5911fe8f44cf85c477a3af8b08251b7",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 0,
+     "y": 45
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 413983,
+   "id": "ability-labels-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 135
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 142
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 149
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 156
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 163
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 170
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 414056,
+   "id": "ability-rows-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410613,
+   "id": "class_names-coloured-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410647,
+   "id": "class_levels-coloured-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412727,
+   "id": "class_names_thunk-coloured-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412753,
+   "id": "class_levels_thunk-coloured-0",
+   "inputs": {
+    "character": {
+     "alignment": 1,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      0,
+      0,
+      0
+     ],
+     "class_levels": [
+      0,
+      0,
+      0
+     ],
+     "gender": 1,
+     "race": 1
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 10
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 40
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410613,
+   "id": "class_names-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "type": "i16",
+       "value": 3
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "d"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "93f9a29801450187cb71ff419dfbb3a08cefb78ee692aa06585f362c67fcbbd0"
+     },
+     "x": 1,
+     "y": 40
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410647,
+   "id": "class_levels-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 40
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412727,
+   "id": "class_names_thunk-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "type": "i16",
+       "value": 3
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "d"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "93f9a29801450187cb71ff419dfbb3a08cefb78ee692aa06585f362c67fcbbd0"
+     },
+     "x": 1,
+     "y": 40
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412753,
+   "id": "class_levels_thunk-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "cf112cb65cc0fbbbd85eeaa20d3ac834bd954e7539ad8008b6487dbe47edb61f",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 40
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 5,
+       "sha256": "53708cc2d758c0e65b5b562dfb8ecbc8e6ffe588176abc89df73967eb15a8d05",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 43,
+     "y": 40
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412503,
+   "id": "gender_race-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 11,
+       "sha256": "e6bc5ce550d572d1c850356044c66d872c995a92d2e126abe9bfc280fe3f23d3",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 40
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412664,
+   "id": "alignment-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 5,
+       "sha256": "f7ac193bfcaa505e3544117205b887e3caab3ec0c8fec4ff085fc1784598772e",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 40
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412779,
+   "id": "hit_points-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 5,
+       "sha256": "f3702be16ad20e503e9bbd7d478ed9fbc8a949c21755e526770a36ebefbb919d",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 40
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412909,
+   "id": "psionic_points-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "c64f998e4484bf65c5f9a52d70074de4178bb0839990bd1dd8e4d9168338334b",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 40
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 413040,
+   "id": "armour-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 40
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "3d55d661616ceab69972b77250809201287c89a9dc2988513ac1dfbe72a7661a",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 47
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "6305e3e5fc4869894b98b34ace1372892d56fcace068db18042f6d7806e9c6b0",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 54
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "f7a92e4eec795519b355f23fb2468638ec50f40f6dea876b5f2e856f0b128ce2",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 61
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "4769ad88434e58cce63290487f20c27b437021d4811d6ed773aa5e0a11b2fe81",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 68
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "0113e1de4b35745b66f4ac46622906d3d5911fe8f44cf85c477a3af8b08251b7",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 75
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 413983,
+   "id": "ability-labels-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 135
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 142
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 149
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 156
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 163
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 170
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 414056,
+   "id": "ability-rows-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 40
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410613,
+   "id": "class_names-coloured-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "type": "i16",
+       "value": 3
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "d"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "93f9a29801450187cb71ff419dfbb3a08cefb78ee692aa06585f362c67fcbbd0"
+     },
+     "x": 1,
+     "y": 40
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410647,
+   "id": "class_levels-coloured-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 1,
+     "y": 40
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412727,
+   "id": "class_names_thunk-coloured-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "type": "i16",
+       "value": 3
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "d"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "93f9a29801450187cb71ff419dfbb3a08cefb78ee692aa06585f362c67fcbbd0"
+     },
+     "x": 1,
+     "y": 40
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412753,
+   "id": "class_levels_thunk-coloured-1",
+   "inputs": {
+    "character": {
+     "alignment": 3,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      9,
+      0,
+      0
+     ],
+     "class_levels": [
+      3,
+      0,
+      0
+     ],
+     "gender": 2,
+     "race": 1
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 1,
+    "y": 40
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "9411ca9d2060c5a4dbc2248a1078217d3483e8f46bb543a6baadc0a3280500e2",
+       "type": "text"
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 15,
+      "sha256": "be21fbdf7222a676d9b138c6946faeb72531535a4298f9729328ebe76a40d3f3"
+     },
+     "x": 150,
+     "y": 70
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410613,
+   "id": "class_names-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "type": "i16",
+       "value": 4
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 2
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "d",
+      "C",
+      "C",
+      "d"
+     ],
+     "format": {
+      "length": 15,
+      "sha256": "df0d33838907e88594ca01dde7d24ad84879e1faf695c8398dfb3618bd13f714"
+     },
+     "x": 150,
+     "y": 70
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410647,
+   "id": "class_levels-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "9411ca9d2060c5a4dbc2248a1078217d3483e8f46bb543a6baadc0a3280500e2",
+       "type": "text"
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 15,
+      "sha256": "be21fbdf7222a676d9b138c6946faeb72531535a4298f9729328ebe76a40d3f3"
+     },
+     "x": 150,
+     "y": 70
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412727,
+   "id": "class_names_thunk-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "type": "i16",
+       "value": 4
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 2
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "d",
+      "C",
+      "C",
+      "d"
+     ],
+     "format": {
+      "length": 15,
+      "sha256": "df0d33838907e88594ca01dde7d24ad84879e1faf695c8398dfb3618bd13f714"
+     },
+     "x": 150,
+     "y": 70
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412753,
+   "id": "class_levels_thunk-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "9050711d71acc01823c96bd3ed4dc6f3d434e2c0ca861a569fc343db392fd31b",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 150,
+     "y": 70
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 5,
+       "sha256": "b2e03a7b8e15950277fc965d48fb140182eeafadd96ee741bb1f4e20fd5ba2b0",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 180,
+     "y": 70
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412503,
+   "id": "gender_race-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 12,
+       "sha256": "00b8f3aee194cd2c544a2e3028aa8dea6a133ef3a3fba33bdf35ab0bf742f76d",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 150,
+     "y": 70
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412664,
+   "id": "alignment-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 5,
+       "sha256": "f7ac193bfcaa505e3544117205b887e3caab3ec0c8fec4ff085fc1784598772e",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 135,
+     "y": 70
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412779,
+   "id": "hit_points-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 5,
+       "sha256": "f3702be16ad20e503e9bbd7d478ed9fbc8a949c21755e526770a36ebefbb919d",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 135,
+     "y": 70
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412909,
+   "id": "psionic_points-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "c64f998e4484bf65c5f9a52d70074de4178bb0839990bd1dd8e4d9168338334b",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 150,
+     "y": 70
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 413040,
+   "id": "armour-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 150,
+     "y": 70
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "3d55d661616ceab69972b77250809201287c89a9dc2988513ac1dfbe72a7661a",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 150,
+     "y": 77
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "6305e3e5fc4869894b98b34ace1372892d56fcace068db18042f6d7806e9c6b0",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 150,
+     "y": 84
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "f7a92e4eec795519b355f23fb2468638ec50f40f6dea876b5f2e856f0b128ce2",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 150,
+     "y": 91
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "4769ad88434e58cce63290487f20c27b437021d4811d6ed773aa5e0a11b2fe81",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 150,
+     "y": 98
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "0113e1de4b35745b66f4ac46622906d3d5911fe8f44cf85c477a3af8b08251b7",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 150,
+     "y": 105
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 413983,
+   "id": "ability-labels-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 135
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 142
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 149
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 156
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 163
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 170
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 414056,
+   "id": "ability-rows-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 39
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "9411ca9d2060c5a4dbc2248a1078217d3483e8f46bb543a6baadc0a3280500e2",
+       "type": "text"
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 15,
+      "sha256": "be21fbdf7222a676d9b138c6946faeb72531535a4298f9729328ebe76a40d3f3"
+     },
+     "x": 150,
+     "y": 70
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410613,
+   "id": "class_names-coloured-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 39
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "type": "i16",
+       "value": 4
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 2
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "d",
+      "C",
+      "C",
+      "d"
+     ],
+     "format": {
+      "length": 15,
+      "sha256": "df0d33838907e88594ca01dde7d24ad84879e1faf695c8398dfb3618bd13f714"
+     },
+     "x": 150,
+     "y": 70
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410647,
+   "id": "class_levels-coloured-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 39
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "9411ca9d2060c5a4dbc2248a1078217d3483e8f46bb543a6baadc0a3280500e2",
+       "type": "text"
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 15,
+      "sha256": "be21fbdf7222a676d9b138c6946faeb72531535a4298f9729328ebe76a40d3f3"
+     },
+     "x": 150,
+     "y": 70
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412727,
+   "id": "class_names_thunk-coloured-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 39
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "type": "i16",
+       "value": 4
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 2
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "d",
+      "C",
+      "C",
+      "d"
+     ],
+     "format": {
+      "length": 15,
+      "sha256": "df0d33838907e88594ca01dde7d24ad84879e1faf695c8398dfb3618bd13f714"
+     },
+     "x": 150,
+     "y": 70
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412753,
+   "id": "class_levels_thunk-coloured-2",
+   "inputs": {
+    "character": {
+     "alignment": 6,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      9,
+      0
+     ],
+     "class_levels": [
+      4,
+      2,
+      0
+     ],
+     "gender": 1,
+     "race": 2
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 150,
+    "y": 70
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "9411ca9d2060c5a4dbc2248a1078217d3483e8f46bb543a6baadc0a3280500e2",
+       "type": "text"
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "length": 9,
+       "sha256": "7579ad2edc1808f378ff552552f1b609f35aaabb47cbd18e5e9c7aa4462dd936",
+       "type": "text"
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s",
+      "C",
+      "C",
+      "s",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 22,
+      "sha256": "e878c2bc9146d799dbc5004ac8ce33b23e54dfc9e0945f7115d01ad22f00e0b1"
+     },
+     "x": 319,
+     "y": 100
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410613,
+   "id": "class_names-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "type": "i16",
+       "value": 3
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 4
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 5
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "d",
+      "C",
+      "C",
+      "d",
+      "C",
+      "C",
+      "d"
+     ],
+     "format": {
+      "length": 22,
+      "sha256": "9efdeb66bb6523d0c29e5f7553eb9705f8a964eba2436d757807b9ea479ba435"
+     },
+     "x": 319,
+     "y": 100
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410647,
+   "id": "class_levels-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "9411ca9d2060c5a4dbc2248a1078217d3483e8f46bb543a6baadc0a3280500e2",
+       "type": "text"
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "length": 9,
+       "sha256": "7579ad2edc1808f378ff552552f1b609f35aaabb47cbd18e5e9c7aa4462dd936",
+       "type": "text"
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s",
+      "C",
+      "C",
+      "s",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 22,
+      "sha256": "e878c2bc9146d799dbc5004ac8ce33b23e54dfc9e0945f7115d01ad22f00e0b1"
+     },
+     "x": 319,
+     "y": 100
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412727,
+   "id": "class_names_thunk-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "type": "i16",
+       "value": 3
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 4
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 5
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "d",
+      "C",
+      "C",
+      "d",
+      "C",
+      "C",
+      "d"
+     ],
+     "format": {
+      "length": 22,
+      "sha256": "9efdeb66bb6523d0c29e5f7553eb9705f8a964eba2436d757807b9ea479ba435"
+     },
+     "x": 319,
+     "y": 100
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412753,
+   "id": "class_levels_thunk-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "cf112cb65cc0fbbbd85eeaa20d3ac834bd954e7539ad8008b6487dbe47edb61f",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 319,
+     "y": 100
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 10,
+       "sha256": "53673c7eaa2494af64af9194801bda3c5d15bfe188dd75d85ed30e5f48f8c905",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 361,
+     "y": 100
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412503,
+   "id": "gender_race-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 12,
+       "sha256": "559ab89d764b3ec3aa7dacc11884f48366a8a280d1d10b0c4dc1a33fb956029e",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 319,
+     "y": 100
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412664,
+   "id": "alignment-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 5,
+       "sha256": "f7ac193bfcaa505e3544117205b887e3caab3ec0c8fec4ff085fc1784598772e",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 304,
+     "y": 100
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412779,
+   "id": "hit_points-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 5,
+       "sha256": "f3702be16ad20e503e9bbd7d478ed9fbc8a949c21755e526770a36ebefbb919d",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 304,
+     "y": 100
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412909,
+   "id": "psionic_points-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "c64f998e4484bf65c5f9a52d70074de4178bb0839990bd1dd8e4d9168338334b",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 319,
+     "y": 100
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 413040,
+   "id": "armour-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 319,
+     "y": 100
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "3d55d661616ceab69972b77250809201287c89a9dc2988513ac1dfbe72a7661a",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 319,
+     "y": 107
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "6305e3e5fc4869894b98b34ace1372892d56fcace068db18042f6d7806e9c6b0",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 319,
+     "y": 114
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "f7a92e4eec795519b355f23fb2468638ec50f40f6dea876b5f2e856f0b128ce2",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 319,
+     "y": 121
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "4769ad88434e58cce63290487f20c27b437021d4811d6ed773aa5e0a11b2fe81",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 319,
+     "y": 128
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 4,
+       "sha256": "0113e1de4b35745b66f4ac46622906d3d5911fe8f44cf85c477a3af8b08251b7",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 319,
+     "y": 135
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 413983,
+   "id": "ability-labels-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": false,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 135
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 142
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 149
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 156
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 163
+    },
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 2,
+       "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "x": 33,
+     "y": 170
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 414056,
+   "id": "ability-rows-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 39
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "9411ca9d2060c5a4dbc2248a1078217d3483e8f46bb543a6baadc0a3280500e2",
+       "type": "text"
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 39
+      },
+      {
+       "length": 9,
+       "sha256": "7579ad2edc1808f378ff552552f1b609f35aaabb47cbd18e5e9c7aa4462dd936",
+       "type": "text"
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s",
+      "C",
+      "C",
+      "s",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 22,
+      "sha256": "e878c2bc9146d799dbc5004ac8ce33b23e54dfc9e0945f7115d01ad22f00e0b1"
+     },
+     "x": 319,
+     "y": 100
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410613,
+   "id": "class_names-coloured-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 39
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "type": "i16",
+       "value": 3
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 39
+      },
+      {
+       "type": "i16",
+       "value": 4
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 5
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "d",
+      "C",
+      "C",
+      "d",
+      "C",
+      "C",
+      "d"
+     ],
+     "format": {
+      "length": 22,
+      "sha256": "9efdeb66bb6523d0c29e5f7553eb9705f8a964eba2436d757807b9ea479ba435"
+     },
+     "x": 319,
+     "y": 100
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 410647,
+   "id": "class_levels-coloured-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 39
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "length": 6,
+       "sha256": "9411ca9d2060c5a4dbc2248a1078217d3483e8f46bb543a6baadc0a3280500e2",
+       "type": "text"
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 39
+      },
+      {
+       "length": 9,
+       "sha256": "7579ad2edc1808f378ff552552f1b609f35aaabb47cbd18e5e9c7aa4462dd936",
+       "type": "text"
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "length": 4,
+       "sha256": "b945cfa2c46bbbe41e6d4ae3310ee59cad8a6b2a4842c0bb130f031017c839b5",
+       "type": "text"
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "s",
+      "C",
+      "C",
+      "s",
+      "C",
+      "C",
+      "s"
+     ],
+     "format": {
+      "length": 22,
+      "sha256": "e878c2bc9146d799dbc5004ac8ce33b23e54dfc9e0945f7115d01ad22f00e0b1"
+     },
+     "x": 319,
+     "y": 100
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412727,
+   "id": "class_names_thunk-coloured-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "before": {
+    "coloured": true,
+    "error_code": 0,
+    "shade_color": 17,
+    "text_color": 52
+   },
+   "caller_and_scaffolding_restored": true,
+   "canvas_calls": [
+    {
+     "arguments": [
+      {
+       "type": "i16",
+       "value": 0
+      },
+      {
+       "type": "i16",
+       "value": 255
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 39
+      },
+      {
+       "type": "i16",
+       "value": 20
+      },
+      {
+       "type": "i16",
+       "value": 17
+      },
+      {
+       "type": "i16",
+       "value": 3
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 39
+      },
+      {
+       "type": "i16",
+       "value": 4
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 254
+      },
+      {
+       "type": "i16",
+       "value": 52
+      },
+      {
+       "type": "i16",
+       "value": 5
+      }
+     ],
+     "conversions": [
+      "C",
+      "C",
+      "C",
+      "d",
+      "C",
+      "C",
+      "d",
+      "C",
+      "C",
+      "d"
+     ],
+     "format": {
+      "length": 22,
+      "sha256": "9efdeb66bb6523d0c29e5f7553eb9705f8a964eba2436d757807b9ea479ba435"
+     },
+     "x": 319,
+     "y": 100
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 412753,
+   "id": "class_levels_thunk-coloured-3",
+   "inputs": {
+    "character": {
+     "alignment": 9,
+     "base_hit_points": 27,
+     "base_psionic_points": 34,
+     "class_ids": [
+      1,
+      5,
+      9
+     ],
+     "class_levels": [
+      3,
+      4,
+      5
+     ],
+     "gender": 2,
+     "race": 8
+    },
+    "coloured_marker": "live inventory window",
+    "combat": {
+     "abilities": [
+      3,
+      9,
+      10,
+      18,
+      25,
+      0
+     ],
+     "armour_class": -2,
+     "hit_points": 17,
+     "psionic_points": 23
+    },
+    "window_origin": [
+     0,
+     0
+    ],
+    "x": 319,
+    "y": 100
+   },
+   "returned": {
+    "abi": "void"
+   }
+  }
+ ],
+ "exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "functions": [
+  {
+   "argument_words": 3,
+   "file_offset": 201631,
+   "name": "word_list_create",
+   "return_type": "i16",
+   "sha256": "a92f67c37082f93fc4f375c1aac234a07fa8464eec3e0eac2be9f6c9488893d8",
+   "size": 78
+  },
+  {
+   "argument_words": 6,
+   "file_offset": 410613,
+   "name": "class_names",
+   "return_type": "void",
+   "sha256": "0478f5b4dd5acdebae72a57577a7c4dd7731896e928c2adcbe8396c0a04b828d",
+   "size": 34
+  },
+  {
+   "argument_words": 6,
+   "file_offset": 410647,
+   "name": "class_levels",
+   "return_type": "void",
+   "sha256": "57071e0089aed651f74c599a8756606b9d7bae8508efdad34fc4d1cec96d0cff",
+   "size": 350
+  },
+  {
+   "argument_words": 6,
+   "file_offset": 412727,
+   "name": "class_names_thunk",
+   "return_type": "void",
+   "sha256": "5621d798047b6ddc00ac51c639e0eb5fc54834a48e53c2514303975a12ff8a36",
+   "size": 26
+  },
+  {
+   "argument_words": 6,
+   "file_offset": 412753,
+   "name": "class_levels_thunk",
+   "return_type": "void",
+   "sha256": "9d724b2c668ef1615be50bf5137ca8390a6db11a81582185f6f198083ae440fc",
+   "size": 26
+  },
+  {
+   "argument_words": 6,
+   "file_offset": 412503,
+   "name": "gender_race",
+   "return_type": "void",
+   "sha256": "b50656cbdb0387984a8d7351a372a44a5e7d26e227b895913234b910e9c9a253",
+   "size": 161
+  },
+  {
+   "argument_words": 6,
+   "file_offset": 412664,
+   "name": "alignment",
+   "return_type": "void",
+   "sha256": "cb970ae12efe6a64159455ca673785260f0036799a78c936f04f52eb13a1fad8",
+   "size": 63
+  },
+  {
+   "argument_words": 8,
+   "file_offset": 412779,
+   "name": "hit_points",
+   "return_type": "void",
+   "sha256": "c681577538c14d8a069c63a36692e341a8cc43a4bcc6d794637a46feecb5956d",
+   "size": 130
+  },
+  {
+   "argument_words": 8,
+   "file_offset": 412909,
+   "name": "psionic_points",
+   "return_type": "void",
+   "sha256": "b041a161ee124d1b80245fe2773645f1881e230960617e5dba389bc74fd0c6be",
+   "size": 131
+  },
+  {
+   "argument_words": 5,
+   "file_offset": 413040,
+   "name": "armour_class",
+   "return_type": "void",
+   "sha256": "33d599bdbdb8ccfd2eb53d4bd3170917a5f387550583f23a34d2f01fa987d2d7",
+   "size": 73
+  },
+  {
+   "argument_words": 4,
+   "file_offset": 413983,
+   "name": "ability_labels",
+   "return_type": "void",
+   "sha256": "17b9dfbdd02a90debafdb0bf414592517ec75dfe837aa3fbed3de50f11f98642",
+   "size": 73
+  },
+  {
+   "argument_words": 4,
+   "file_offset": 414056,
+   "name": "ability_rows",
+   "return_type": "void",
+   "sha256": "0c4381dd1011cc87240ac7370182d958c400b01901e5507f0f26c2cccce4636a",
+   "size": 127
+  }
+ ],
+ "limitations": [
+  "Three bounded native word-list allocations live until this disposable process exits; no fake allocator or failure is injected.",
+  "Diagnostic records occupy the reserved outer call frame above its active SP; native allocations are checked not to overlap them.",
+  "The colour-window marker is temporarily the live window pointer for the four routines that only test its nullness, then restored.",
+  "Sheet drawing uses a real native inventory window and owned numeric character/combat records, not changes to the party.",
+  "Canvas FormatText calls are the I/O boundary: text/format resources are SHA256/length bindings, never copied game strings.",
+  "These cases establish the drawing decisions, coordinates and typed arguments. They do not assert complete VGA pixel or audio parity."
+ ],
+ "owned_diagnostic_cells_restored": true,
+ "recorder_bindings": {
+  "combat.py": "25c450fb945d12d4d8099e89a2516948be6561dd9a4b3d76ebc1e0dcd76dde77",
+  "dosbox_events.py": "7cc9dbdc95643a024f189d87777ecde8d332d6302e4ad37ec017bd510a24ba4c",
+  "events.py": "e15d04e8c035a6207a64440afb009eec466a4c4ce05dfbcb7ee289ed02e896f5",
+  "lockstep_v2.py": "3ee0a349fdbce87f0c2a15ff26e0e9965908a45d2ac66482ecc96157f4cdffe4",
+  "playthrough.py": "9518a9ce1dc1d5b0de62fd51e600ee3a057ba1daa8b3ca62a0c557d63357620d",
+  "powers.py": "2711c3ce48ed1006a5aa8b47eb25b8feb1465378767eba64f8bdc85c350f96e9",
+  "sheet_io_cases.py": "0889b21c0bcf13ee9b8487756868e8ca99641adc1f09a90aebd453bce368573e",
+  "step6.py": "a1232c9aff470c64b9d421bcf70df24dc929d391f578a588a01d2aaa6f865f85",
+  "step7_divergences.py": "4a8f7af39d5623450fd41486cf77627030d3aa945d607ad3aa1668d05fa89bf2",
+  "travel.py": "e664443a5ea14469ed77685167c6009dcd0ede76931e275bbff77f8c4338273b",
+  "world_step.py": "f588b2342c0a3a4740418becf935289d46c443a8e542c42a876820a3a33a5d12"
+ },
+ "request_sha256": "4aaed6156d42c5f586d8bb7dafac3d1a7e9913bd56c9d80acb5295a9f1569c61",
+ "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+ "schema": "dsun.sheet-io-cases.v1",
+ "status": "complete",
+ "world_phases": [
+  {
+   "after_sha256": "4b862b7ae468aa1925d78adb1370af282bcc3a0ba806cb520b1fbbc9b67d3266",
+   "before_sha256": "4b862b7ae468aa1925d78adb1370af282bcc3a0ba806cb520b1fbbc9b67d3266",
+   "changed_fields": [],
+   "label": "after-list-allocation"
+  },
+  {
+   "after_sha256": "58a762da8f9502930d7ff0ae66a356b2cad7836d93a467cc4a936a56e6cf62cb",
+   "before_sha256": "4b862b7ae468aa1925d78adb1370af282bcc3a0ba806cb520b1fbbc9b67d3266",
+   "changed_fields": [
+    "object_catalog",
+    "pool_1"
+   ],
+   "label": "after-inventory-open"
+  },
+  {
+   "after_sha256": "58a762da8f9502930d7ff0ae66a356b2cad7836d93a467cc4a936a56e6cf62cb",
+   "before_sha256": "58a762da8f9502930d7ff0ae66a356b2cad7836d93a467cc4a936a56e6cf62cb",
+   "changed_fields": [],
+   "label": "after-sheet-drawing"
+  },
+  {
+   "after_sha256": "58a762da8f9502930d7ff0ae66a356b2cad7836d93a467cc4a936a56e6cf62cb",
+   "before_sha256": "58a762da8f9502930d7ff0ae66a356b2cad7836d93a467cc4a936a56e6cf62cb",
+   "changed_fields": [],
+   "label": "after-inventory-close"
+  }
+ ],
+ "world_projection_changes": [
+  "object_catalog",
+  "pool_1"
+ ]
+}

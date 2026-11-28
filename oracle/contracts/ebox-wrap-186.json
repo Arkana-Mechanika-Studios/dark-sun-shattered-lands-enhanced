@@ -1,0 +1,97 @@
+{
+ "schema": "dsun.ebox-wrap.v1",
+ "script_archive_sha256": "405fdadcf703b9ac15d05735e0a74cb41419e9178c6aced9f02538314dd6eb04",
+ "font_archive_sha256": "85d0afe53d40f6f1fa0285041531aeee153f170088826a87d1d3b976b5716179",
+ "font": {
+  "type": "FONT",
+  "id": 100
+ },
+ "script": {
+  "type": 1,
+  "chunk": 186,
+  "entry": 1
+ },
+ "text": {
+  "kind": "script_text",
+  "length": 101,
+  "sha256": "6a3944759b5c1d48228deba6563e6debb5ce0d1e30cbcb74e7762fb47c43ba9d",
+  "slices": [
+   {
+    "at": 0,
+    "type": 1,
+    "chunk": 186,
+    "ip": 1351,
+    "start": 0,
+    "count": 61
+   },
+   {
+    "at": 61,
+    "type": 1,
+    "chunk": 186,
+    "ip": 1411,
+    "start": 0,
+    "count": 40
+   }
+  ]
+ },
+ "text_length": 101,
+ "text_sha256": "6a3944759b5c1d48228deba6563e6debb5ce0d1e30cbcb74e7762fb47c43ba9d",
+ "width": 228,
+ "original_lines": [
+  {
+   "start": 0,
+   "end": 41,
+   "width": 211,
+   "sha256": "fd08cbc2eb88422e1313c3452995e06e3485e1eabf7b762ecf532f918bfe22b2"
+  },
+  {
+   "start": 41,
+   "end": 85,
+   "width": 205,
+   "sha256": "3734218526d806c0284220bdf7adb239e8097fa05cb33399eeec624b5c10704a"
+  },
+  {
+   "start": 85,
+   "end": 101,
+   "width": 87,
+   "sha256": "7d76929893b6aed3a07f2f44a2d8a95217184b0ffb9be9537875b74f0bf9b122"
+  }
+ ],
+ "csharp_lines": [
+  {
+   "start": 0,
+   "end": 45,
+   "width": 232,
+   "sha256": "64554c3b10aa5434b32980dab3745f61173bcde1d52350a26bfde9804cf514af"
+  },
+  {
+   "start": 45,
+   "end": 93,
+   "width": 227,
+   "sha256": "8d9e224ac8d77a72ed9f7f8df8266abfc8f9ae17f0d7c5c1b651cb7d2e187ed4"
+  },
+  {
+   "start": 93,
+   "end": 101,
+   "width": 44,
+   "sha256": "8c75aff40fd40e1208ccc690fb0c1c20f664f0c91191f702bd6e856036aedac4"
+  }
+ ],
+ "heights": [
+  9,
+  9,
+  9
+ ],
+ "original_function": {
+  "file_offset": 202210,
+  "size": 683
+ },
+ "rule": "Unsigned width check includes spaces; overflow rewinds to current-word start when a previous complete word exists.",
+ "provenance": {
+  "snapshot_sha256": "164b6201e4f4b1b6e381f2e56975a1c18cf0de64c91fc4d46351e4dbcea0f4e5",
+  "manifest_sha256": "eec1c202ca6d5637233979978fedaa33e9cde686bd60c0be49105f655b4de54f",
+  "runtime_sha256": "522368fde841539b9922f0872c20f62cc4b4151a17d0a2b539d4b92bec938ce5",
+  "screen_probe_sha256": "9ab2c308a1f11fbf4e8b8633fb9738eb6dda012ce7986edc6871c4c396647a89",
+  "csharp_layout_sha256": "405a742a8a3fe240412beb335e31e99b4995cf200810adf04d207c29d4b9ff89"
+ }
+}

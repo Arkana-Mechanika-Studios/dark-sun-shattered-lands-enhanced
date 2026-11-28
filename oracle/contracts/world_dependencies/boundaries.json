@@ -1,0 +1,1528 @@
+{
+ "archives": {
+  "BACKSAVE.GFF": "af5bb8e040de76ec795ffe7ab0bd2966a900de8e2c94c1250c5c49587935c7bb",
+  "CHARSAVE.GFF": "e407cc159a8a3de9913d89f3bd9e433548650a1d89c64e4ecb24a57a84945ba4",
+  "CINE.GFF": "353162f7ca6ff390300243eb8efbc04f72302c7b0765a28b3b704627464a9c97",
+  "DARKSAVE.GFF": "b0f2d474a62a541c5adb05e272d25dba7a539cd86f4507b67879cd00faa6c195",
+  "GM1.BNK": "843f012e7980e0a58722aa5c7a6e88b652f2f8d404834638cd994ca0869df5a8",
+  "GM2.BNK": "b4af656059a6afba5db2da972c3506ca08d899ca04c65389e0bec7aaf6536339",
+  "GPLDATA.GFF": "405fdadcf703b9ac15d05735e0a74cb41419e9178c6aced9f02538314dd6eb04",
+  "RESOURCE.GFF": "85d0afe53d40f6f1fa0285041531aeee153f170088826a87d1d3b976b5716179",
+  "RGN02.GFF": "fca4258a3fb6f6db81df95cf49c35852620354517ccbd2553dd590cd8eb0bc48",
+  "RGN03.GFF": "36e26d23fdcbdbff32170d4d9a652eab69bfe817b921d36e77a0aa9451d8c9b8",
+  "RGN04.GFF": "ddae048430ef1f3c41bf7853d44c5d50ea372a38bd735b5755816308efe3d15a",
+  "RGN05.GFF": "a45c6e43697f77227677c47cc75b96df7848a82d88e066d53c239870587ba747",
+  "RGN06.GFF": "ad6b388bbe616382878b7fac65f95174037179643e0d0a22c4b5fb1feb68dd68",
+  "RGN07.GFF": "bc7fc44d0319122529b46711123084eb9cd6d9204d2a61bfd1360d42adfa64a4",
+  "RGN08.GFF": "7ac06d472e2a9993d83c50e89de3a5c0eff03bf0542cc526516982eaa98ef378",
+  "RGN09.GFF": "2c2ed12dfc0a93bbcdde342c2d4461d44ab355eb847763ad905d25515a1b1238",
+  "RGN0A.GFF": "75762d8a6a3f32d69cbf6fd091920e83660526e26176c7d47a4942734ff961d1",
+  "RGN0B.GFF": "289ce600738c373c58dde4bc64370e3194bd52f018fb7b1329584cca0dcbc3ed",
+  "RGN0D.GFF": "05aba03712bc040bf962e8db0a04928723351354368f9517785dff7ac4075824",
+  "RGN0E.GFF": "25d9b258c5f23df5f50f0dec78b2c39ee1caba2b481295fc08a44f15e9e4e01e",
+  "RGN0F.GFF": "af238e6cc68eab92e7587620184ab8707fac8c9c78e6ef6d8035261ff0d7d60e",
+  "RGN12.GFF": "45824bbd1b1b964b8b0cd710b5d55575aaedb4430e2955c33c9b9b915b92f699",
+  "RGN14.GFF": "049ab2463e7372d3a6c0233a2138ca61c0851223087b0940426eec95bf039136",
+  "RGN1A.GFF": "bf6a6d88fd375aad7e42325a2a3e47997ffdcc48948548f7fc377c27d0e27bd1",
+  "RGN1B.GFF": "b382ff48d688ef75b3450929887dc424a849f7e738ab5db7a8ed6ba568dbe5f0",
+  "RGN1C.GFF": "48a5a139b2539e9cd3750959c7ade0e3ac69c5d0599cd2e80b1153d189905239",
+  "RGN1D.GFF": "4677f55a9bba12f5231b1e1dc5940967b36d32734ca7116f5492d40e81c3c099",
+  "RGN1E.GFF": "050bb7f41aa90cedf4fab1430bf5a58cdec40e5801571f7bf18c75a7dd585c7f",
+  "RGN1F.GFF": "c97cc0d9cb4b483ca76e0094f48c34e2823275ec229313838428a770b7be793b",
+  "RGN21.GFF": "6c8c60ed30e728392af5388ecae266a0160a5c32aa52fc659a2dd3df6a1c0cab",
+  "RGN22.GFF": "1328889d7bcced6fa51ec13952c374f3dcf62478782f37985177de702886fcfe",
+  "RGN23.GFF": "c7ccccd2eb1656df6bbf9c1b346428d17c3117bfcebf52dc5815139ec8bf271a",
+  "RGN26.GFF": "150c2ec11af635f19012419bd6212fe96717e784f89917516b766533a8f3768b",
+  "RGN27.GFF": "ee4624689eca719a736110be105c2c1bd21ed8050566474cf842661071a3bbe3",
+  "RGN28.GFF": "bc854e894c501b112a90f7eb78c3ccb130843d046081f3b0781d2911f214cc7a",
+  "RGN29.GFF": "b129ce9b6b7d0aa580f149214973a0bdca3534afa077e9e232f000903933790d",
+  "RGN2A.GFF": "2844212028b83accf00e84ed1398ef7a730f1db5709edb9575c2434b96ed3990",
+  "RGN2B.GFF": "93a124201959f8c6bc6cf7e7f72d0e53bcc30d07c365df32335824d25f5ffd7c",
+  "RGN2C.GFF": "bedf6c5a7d60a7a6b0d4e525bd51b804063301afee96078b729749d435b6119a",
+  "RGN2D.GFF": "33fe54dade1c97922f76e564610c1cd9a294ae2f3f76471ae057bbf1f2a26462",
+  "RGNFF.GFF": "6b3bd23b196848473f7c8b4a34050bb7bf36442cec3ebac60acc52992a923a55",
+  "SEGOBJEX.GFF": "8e9fd18debaa6389621dc72586c63465b88f40234637fd461a3ac84f911397ce",
+  "SOUND.CFG": "e529ba2cf33a4d9805eb5231d59d13c4fbe60c9fb55bd1d8c9baa274de084870",
+  "STDPATCH.AD": "c1999d9b247c960d62ca562aea5854fafe4efcdc0bc55fdbd4427854ed4125bd"
+ },
+ "caller_and_scaffolding_restored": true,
+ "cases": [
+  {
+   "after": {
+    "markers": [
+     -3,
+     200,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "before": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 200,
+   "file_offset": 104979,
+   "id": "marker-set-0",
+   "inputs": {
+    "actor": 0,
+    "x": -3,
+    "y": 200
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     127,
+     97
+    ]
+   },
+   "before": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 97,
+   "file_offset": 104979,
+   "id": "marker-set-3",
+   "inputs": {
+    "actor": 3,
+    "x": 127,
+    "y": 97
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "before": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 104979,
+   "id": "marker-set-4",
+   "inputs": {
+    "actor": 4,
+    "x": 12,
+    "y": 13
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "before": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 104979,
+   "id": "marker-set-65535",
+   "inputs": {
+    "actor": 65535,
+    "x": 14,
+    "y": 15
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "markers": [
+     129,
+     99,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "before": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 105016,
+   "id": "marker-clear-0",
+   "inputs": {
+    "actor": 0
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     129,
+     99
+    ]
+   },
+   "before": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 3,
+   "file_offset": 105016,
+   "id": "marker-clear-3",
+   "inputs": {
+    "actor": 3
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "before": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 4,
+   "file_offset": 105016,
+   "id": "marker-clear-4",
+   "inputs": {
+    "actor": 4
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "before": {
+    "markers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 65535,
+   "file_offset": 105016,
+   "id": "marker-clear-65535",
+   "inputs": {
+    "actor": 65535
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "scene_mode": 0
+   },
+   "before": {
+    "scene_mode": 0
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 120196,
+   "id": "scene-read-0",
+   "inputs": {
+    "scene_mode": 0
+   },
+   "return_contract": true,
+   "return_value": 0
+  },
+  {
+   "after": {
+    "scene_mode": -1
+   },
+   "before": {
+    "scene_mode": -1
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 65535,
+   "file_offset": 120196,
+   "id": "scene-read-65535",
+   "inputs": {
+    "scene_mode": 65535
+   },
+   "return_contract": true,
+   "return_value": 65535
+  },
+  {
+   "after": {
+    "scene_mode": 32767
+   },
+   "before": {
+    "scene_mode": 32767
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 32767,
+   "file_offset": 120196,
+   "id": "scene-read-32767",
+   "inputs": {
+    "scene_mode": 32767
+   },
+   "return_contract": true,
+   "return_value": 32767
+  },
+  {
+   "after": {
+    "a": 1,
+    "b": 1,
+    "counter": 19
+   },
+   "before": {
+    "a": 0,
+    "b": 0,
+    "counter": 19
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 121130,
+   "id": "pair-set-0",
+   "inputs": {
+    "a": 0,
+    "b": 0,
+    "counter": 19
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "a": 1,
+    "b": 1,
+    "counter": 19
+   },
+   "before": {
+    "a": -7,
+    "b": 9,
+    "counter": 19
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 121130,
+   "id": "pair-set--7",
+   "inputs": {
+    "a": -7,
+    "b": 9,
+    "counter": 19
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "a": 0,
+    "b": 0,
+    "counter": 1
+   },
+   "before": {
+    "a": 1,
+    "b": 1,
+    "counter": 0
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 121147,
+   "id": "pair-clear-0",
+   "inputs": {
+    "a": 1,
+    "b": 1,
+    "counter": 0
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "a": 0,
+    "b": 0,
+    "counter": -32768
+   },
+   "before": {
+    "a": 1,
+    "b": 1,
+    "counter": 32767
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 121147,
+   "id": "pair-clear-32767",
+   "inputs": {
+    "a": 1,
+    "b": 1,
+    "counter": 32767
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "a": 0,
+    "b": 0,
+    "counter": 0
+   },
+   "before": {
+    "a": 1,
+    "b": 1,
+    "counter": -1
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 121147,
+   "id": "pair-clear-65535",
+   "inputs": {
+    "a": 1,
+    "b": 1,
+    "counter": 65535
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "value": 1
+   },
+   "before": {
+    "value": 0
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 16293,
+   "file_offset": 138646,
+   "id": "name29-add-0-1",
+   "inputs": {
+    "delta": 1,
+    "value": 0
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "value": -2147483648
+   },
+   "before": {
+    "value": 2147483647
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 16293,
+   "file_offset": 138646,
+   "id": "name29-add-2147483647-1",
+   "inputs": {
+    "delta": 1,
+    "value": 2147483647
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "value": -1
+   },
+   "before": {
+    "value": 0
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 16293,
+   "file_offset": 138646,
+   "id": "name29-add-0--1",
+   "inputs": {
+    "delta": -1,
+    "value": 0
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "destination_byte": 0,
+    "destination_word": 0,
+    "guard": [
+     90,
+     90
+    ]
+   },
+   "before": {
+    "destination_byte": 90,
+    "destination_word": 23130,
+    "guard": [
+     90,
+     90
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 136556,
+   "id": "identity-copy-0",
+   "inputs": {
+    "source_byte": 0,
+    "source_word": 0
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "destination_byte": 255,
+    "destination_word": -1,
+    "guard": [
+     90,
+     90
+    ]
+   },
+   "before": {
+    "destination_byte": 90,
+    "destination_word": 23130,
+    "guard": [
+     90,
+     90
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 65535,
+   "file_offset": 136556,
+   "id": "identity-copy-255",
+   "inputs": {
+    "source_byte": 255,
+    "source_word": -1
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "destination_byte": 127,
+    "destination_word": 32767,
+    "guard": [
+     90,
+     90
+    ]
+   },
+   "before": {
+    "destination_byte": 90,
+    "destination_word": 23130,
+    "guard": [
+     90,
+     90
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 32767,
+   "file_offset": 136556,
+   "id": "identity-copy-127",
+   "inputs": {
+    "source_byte": 127,
+    "source_word": 32767
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "bounds": [
+     0,
+     0,
+     320,
+     320
+    ]
+   },
+   "before": {
+    "bounds": [
+     -1,
+     -2,
+     -3,
+     -4
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 147657,
+   "id": "rectangle-reset",
+   "inputs": {
+    "initial": [
+     -1,
+     -2,
+     -3,
+     -4
+    ]
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "keys": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "paired": [
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029
+    ]
+   },
+   "before": {
+    "keys": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "paired": [
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029,
+     9029
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 19322,
+   "file_offset": 149313,
+   "id": "cache-keys-invalidate",
+   "inputs": {
+    "keys": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "paired_word": 9029
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 1,
+   "file_offset": 158663,
+   "id": "constant-true",
+   "inputs": {},
+   "return_contract": true,
+   "return_value": 1
+  },
+  {
+   "after": {
+    "coordinate": 30,
+    "spill": 1234
+   },
+   "before": {
+    "coordinate": 30,
+    "spill": 1234
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 160441,
+   "id": "clip-y-0--1-30",
+   "inputs": {
+    "bias": 10,
+    "coordinate": 30,
+    "direction": -1,
+    "enabled": 0,
+    "spill": 1234
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "coordinate": 30,
+    "spill": 1234
+   },
+   "before": {
+    "coordinate": 30,
+    "spill": 1234
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 160441,
+   "id": "clip-y-1-0-30",
+   "inputs": {
+    "bias": 10,
+    "coordinate": 30,
+    "direction": 0,
+    "enabled": 1,
+    "spill": 1234
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "coordinate": 0,
+    "spill": 24
+   },
+   "before": {
+    "coordinate": 30,
+    "spill": 1234
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 24,
+   "file_offset": 160441,
+   "id": "clip-y-1--1-30",
+   "inputs": {
+    "bias": 10,
+    "coordinate": 30,
+    "direction": -1,
+    "enabled": 1,
+    "spill": 1234
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "coordinate": 0,
+    "spill": 1234
+   },
+   "before": {
+    "coordinate": 54,
+    "spill": 1234
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 160441,
+   "id": "clip-y-1--1-54",
+   "inputs": {
+    "bias": 10,
+    "coordinate": 54,
+    "direction": -1,
+    "enabled": 1,
+    "spill": 1234
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "coordinate": 10,
+    "spill": 1234
+   },
+   "before": {
+    "coordinate": 64,
+    "spill": 1234
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 10,
+   "file_offset": 160441,
+   "id": "clip-y-1--1-64",
+   "inputs": {
+    "bias": 10,
+    "coordinate": 64,
+    "direction": -1,
+    "enabled": 1,
+    "spill": 1234
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "coordinate": 0,
+    "spill": 55
+   },
+   "before": {
+    "coordinate": -1,
+    "spill": 1234
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 55,
+   "file_offset": 160441,
+   "id": "clip-y-1--1--1",
+   "inputs": {
+    "bias": 10,
+    "coordinate": -1,
+    "direction": -1,
+    "enabled": 1,
+    "spill": 1234
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "coordinate": 30,
+    "spill": 1234
+   },
+   "before": {
+    "coordinate": 30,
+    "spill": 1234
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 160515,
+   "id": "clip-x-0--1-30",
+   "inputs": {
+    "bias": 10,
+    "coordinate": 30,
+    "direction": -1,
+    "enabled": 0,
+    "spill": 1234
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "coordinate": 30,
+    "spill": 1234
+   },
+   "before": {
+    "coordinate": 30,
+    "spill": 1234
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 160515,
+   "id": "clip-x-1-0-30",
+   "inputs": {
+    "bias": 10,
+    "coordinate": 30,
+    "direction": 0,
+    "enabled": 1,
+    "spill": 1234
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "coordinate": 0,
+    "spill": 24
+   },
+   "before": {
+    "coordinate": 30,
+    "spill": 1234
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 24,
+   "file_offset": 160515,
+   "id": "clip-x-1--1-30",
+   "inputs": {
+    "bias": 10,
+    "coordinate": 30,
+    "direction": -1,
+    "enabled": 1,
+    "spill": 1234
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "coordinate": 0,
+    "spill": 1234
+   },
+   "before": {
+    "coordinate": 54,
+    "spill": 1234
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 160515,
+   "id": "clip-x-1--1-54",
+   "inputs": {
+    "bias": 10,
+    "coordinate": 54,
+    "direction": -1,
+    "enabled": 1,
+    "spill": 1234
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "coordinate": 10,
+    "spill": 1234
+   },
+   "before": {
+    "coordinate": 64,
+    "spill": 1234
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 10,
+   "file_offset": 160515,
+   "id": "clip-x-1--1-64",
+   "inputs": {
+    "bias": 10,
+    "coordinate": 64,
+    "direction": -1,
+    "enabled": 1,
+    "spill": 1234
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "coordinate": 0,
+    "spill": 55
+   },
+   "before": {
+    "coordinate": -1,
+    "spill": 1234
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 55,
+   "file_offset": 160515,
+   "id": "clip-x-1--1--1",
+   "inputs": {
+    "bias": 10,
+    "coordinate": -1,
+    "direction": -1,
+    "enabled": 1,
+    "spill": 1234
+   },
+   "return_contract": false,
+   "return_value": null
+  },
+  {
+   "after": {
+    "value": 8
+   },
+   "before": {
+    "value": -12
+   },
+   "caller_and_scaffolding_restored": true,
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "diagnostic_ax": 0,
+   "file_offset": 160589,
+   "id": "scroll-quantum-set",
+   "inputs": {
+    "initial": -12
+   },
+   "return_contract": false,
+   "return_value": null
+  }
+ ],
+ "diagnostic_cells_restored": true,
+ "exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "fields": {
+  "cache_keys": {
+   "image_segment": 17238,
+   "offset": 22350,
+   "size": 124
+  },
+  "clip_enabled": {
+   "image_segment": 17238,
+   "offset": 12100,
+   "size": 2
+  },
+  "clip_x_bias": {
+   "image_segment": 17238,
+   "offset": 39770,
+   "size": 2
+  },
+  "clip_y_bias": {
+   "image_segment": 17238,
+   "offset": 39772,
+   "size": 2
+  },
+  "counter": {
+   "image_segment": 17238,
+   "offset": 3000,
+   "size": 2
+  },
+  "markers": {
+   "image_segment": 17238,
+   "offset": 1350,
+   "size": 16
+  },
+  "name_29": {
+   "image_segment": 14209,
+   "offset": 855,
+   "size": 4
+  },
+  "paired_a": {
+   "image_segment": 17238,
+   "offset": 14546,
+   "size": 2
+  },
+  "paired_b": {
+   "image_segment": 17238,
+   "offset": 15572,
+   "size": 2
+  },
+  "rectangle": {
+   "image_segment": 17238,
+   "offset": 19319,
+   "size": 8
+  },
+  "scene_mode": {
+   "image_segment": 17238,
+   "offset": 3017,
+   "size": 2
+  },
+  "scroll_quantum": {
+   "image_segment": 17238,
+   "offset": 12102,
+   "size": 2
+  }
+ },
+ "functions": [
+  {
+   "argument_words": 3,
+   "file_offset": 104979,
+   "name": "party_marker_set",
+   "sha256": "dd8d75c2b7c16f8329d1859b4c15e20671fd002d8d5c02ad59744f7b93d7929c",
+   "size": 37
+  },
+  {
+   "argument_words": 1,
+   "file_offset": 105016,
+   "name": "party_marker_clear",
+   "sha256": "d824501b7abb9b5a648cc1426c0ad1b9028892532873308a7d68757a8ede8c76",
+   "size": 35
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 120196,
+   "name": "scene_mode_read",
+   "sha256": "e020e12f062ef1ae9b8b25cb40094d9bfbe522a8807776832ecd7f6705c550a5",
+   "size": 8
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 121130,
+   "name": "paired_flags_set",
+   "sha256": "03a49d1a1e29956a6f0f56006f4141d9db7aa8a868a2fd743341da9ad2037c29",
+   "size": 17
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 121147,
+   "name": "paired_flags_clear_increment",
+   "sha256": "707f9249f0f2cf0fb0ffe62151aaf4bb84acb9be7e57cf078b00b175390b5975",
+   "size": 21
+  },
+  {
+   "argument_words": 4,
+   "file_offset": 136556,
+   "name": "record_identity_copy",
+   "sha256": "2df255c11f82cab780a3182f8ba16566b745575b5f4093cf13c214f8ee692348",
+   "size": 32
+  },
+  {
+   "argument_words": 2,
+   "file_offset": 138646,
+   "name": "name_29_add",
+   "sha256": "88396d5221cb8107de1a1234e3fd62a528717bafaaba8972fe42c5bc75f463ed",
+   "size": 20
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 147657,
+   "name": "rectangle_bounds_reset",
+   "sha256": "5447707573978c4e016e6cdefa4423e07d17edb3077b8cf199ae83f8bb3575fd",
+   "size": 22
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 149313,
+   "name": "render_cache_keys_invalidate",
+   "sha256": "4339f2a16c61d5147c237a148ebc2d9921d23250d910c6dc0e7de1558e7ce4e7",
+   "size": 30
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 158663,
+   "name": "constant_true",
+   "sha256": "99fdc3a3bd6972aedd80304dfdf9232d5fabbf90739b7106c8a4babfa630c270",
+   "size": 16
+  },
+  {
+   "argument_words": 3,
+   "file_offset": 160441,
+   "name": "clip_y",
+   "sha256": "1c5e2083029febb677e516df86373c6e35b7bdf20c14ffa5962d69a725a5cd5f",
+   "size": 74
+  },
+  {
+   "argument_words": 3,
+   "file_offset": 160515,
+   "name": "clip_x",
+   "sha256": "074039751039d0e5c7b1f4479b75708057709c2877e952d558e96a3a8472c3e9",
+   "size": 74
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 160589,
+   "name": "scroll_quantum_set",
+   "sha256": "6e89a7e25fd7221bd5021f464861164cb8c520edbac2b89514175521c48fb434",
+   "size": 11
+  }
+ ],
+ "limitations": [
+  "Explicit synthetic numeric diagnostic initializations; not a natural gameplay sequence",
+  "Void AX values are diagnostic only; no native carry assertion",
+  "Original-side evidence; no C# equivalence claim"
+ ],
+ "recorder_bindings": {
+  "combat.py": "25c450fb945d12d4d8099e89a2516948be6561dd9a4b3d76ebc1e0dcd76dde77",
+  "dosbox_events.py": "7cc9dbdc95643a024f189d87777ecde8d332d6302e4ad37ec017bd510a24ba4c",
+  "events.py": "e15d04e8c035a6207a64440afb009eec466a4c4ce05dfbcb7ee289ed02e896f5",
+  "lockstep_v2.py": "abc322b20ae47847e4df3d80bd61ccf34bdbea886dfade2d4941e5ddb4552697",
+  "playthrough.py": "ed4835849b947e6aee12cd550f1b2f5097b698ce97b844339392c915b45efff2",
+  "powers.py": "2711c3ce48ed1006a5aa8b47eb25b8feb1465378767eba64f8bdc85c350f96e9",
+  "step6.py": "a1232c9aff470c64b9d421bcf70df24dc929d391f578a588a01d2aaa6f865f85",
+  "travel.py": "e664443a5ea14469ed77685167c6009dcd0ede76931e275bbff77f8c4338273b",
+  "world_dependencies.py": "0f5b3fff0addf53b5e727be6ddb0fa5cb26b7d1aa3545a242ac777482a92fe4e",
+  "world_step.py": "f588b2342c0a3a4740418becf935289d46c443a8e542c42a876820a3a33a5d12"
+ },
+ "request_sha256": "4aaed6156d42c5f586d8bb7dafac3d1a7e9913bd56c9d80acb5295a9f1569c61",
+ "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+ "schema": "dsun.world-dependency-cases.v1",
+ "status": "complete",
+ "world_projection_changes": []
+}

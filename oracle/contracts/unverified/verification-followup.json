@@ -1,0 +1,1950 @@
+{
+ "archives": {
+  "BACKSAVE.GFF": "af5bb8e040de76ec795ffe7ab0bd2966a900de8e2c94c1250c5c49587935c7bb",
+  "CHARSAVE.GFF": "e407cc159a8a3de9913d89f3bd9e433548650a1d89c64e4ecb24a57a84945ba4",
+  "CINE.GFF": "353162f7ca6ff390300243eb8efbc04f72302c7b0765a28b3b704627464a9c97",
+  "DARKSAVE.GFF": "b0f2d474a62a541c5adb05e272d25dba7a539cd86f4507b67879cd00faa6c195",
+  "GM1.BNK": "843f012e7980e0a58722aa5c7a6e88b652f2f8d404834638cd994ca0869df5a8",
+  "GM2.BNK": "b4af656059a6afba5db2da972c3506ca08d899ca04c65389e0bec7aaf6536339",
+  "GPLDATA.GFF": "405fdadcf703b9ac15d05735e0a74cb41419e9178c6aced9f02538314dd6eb04",
+  "RESOURCE.GFF": "85d0afe53d40f6f1fa0285041531aeee153f170088826a87d1d3b976b5716179",
+  "RGN02.GFF": "fca4258a3fb6f6db81df95cf49c35852620354517ccbd2553dd590cd8eb0bc48",
+  "RGN03.GFF": "36e26d23fdcbdbff32170d4d9a652eab69bfe817b921d36e77a0aa9451d8c9b8",
+  "RGN04.GFF": "ddae048430ef1f3c41bf7853d44c5d50ea372a38bd735b5755816308efe3d15a",
+  "RGN05.GFF": "a45c6e43697f77227677c47cc75b96df7848a82d88e066d53c239870587ba747",
+  "RGN06.GFF": "ad6b388bbe616382878b7fac65f95174037179643e0d0a22c4b5fb1feb68dd68",
+  "RGN07.GFF": "bc7fc44d0319122529b46711123084eb9cd6d9204d2a61bfd1360d42adfa64a4",
+  "RGN08.GFF": "7ac06d472e2a9993d83c50e89de3a5c0eff03bf0542cc526516982eaa98ef378",
+  "RGN09.GFF": "2c2ed12dfc0a93bbcdde342c2d4461d44ab355eb847763ad905d25515a1b1238",
+  "RGN0A.GFF": "75762d8a6a3f32d69cbf6fd091920e83660526e26176c7d47a4942734ff961d1",
+  "RGN0B.GFF": "289ce600738c373c58dde4bc64370e3194bd52f018fb7b1329584cca0dcbc3ed",
+  "RGN0D.GFF": "05aba03712bc040bf962e8db0a04928723351354368f9517785dff7ac4075824",
+  "RGN0E.GFF": "25d9b258c5f23df5f50f0dec78b2c39ee1caba2b481295fc08a44f15e9e4e01e",
+  "RGN0F.GFF": "af238e6cc68eab92e7587620184ab8707fac8c9c78e6ef6d8035261ff0d7d60e",
+  "RGN12.GFF": "45824bbd1b1b964b8b0cd710b5d55575aaedb4430e2955c33c9b9b915b92f699",
+  "RGN14.GFF": "049ab2463e7372d3a6c0233a2138ca61c0851223087b0940426eec95bf039136",
+  "RGN1A.GFF": "bf6a6d88fd375aad7e42325a2a3e47997ffdcc48948548f7fc377c27d0e27bd1",
+  "RGN1B.GFF": "b382ff48d688ef75b3450929887dc424a849f7e738ab5db7a8ed6ba568dbe5f0",
+  "RGN1C.GFF": "48a5a139b2539e9cd3750959c7ade0e3ac69c5d0599cd2e80b1153d189905239",
+  "RGN1D.GFF": "4677f55a9bba12f5231b1e1dc5940967b36d32734ca7116f5492d40e81c3c099",
+  "RGN1E.GFF": "050bb7f41aa90cedf4fab1430bf5a58cdec40e5801571f7bf18c75a7dd585c7f",
+  "RGN1F.GFF": "c97cc0d9cb4b483ca76e0094f48c34e2823275ec229313838428a770b7be793b",
+  "RGN21.GFF": "6c8c60ed30e728392af5388ecae266a0160a5c32aa52fc659a2dd3df6a1c0cab",
+  "RGN22.GFF": "1328889d7bcced6fa51ec13952c374f3dcf62478782f37985177de702886fcfe",
+  "RGN23.GFF": "c7ccccd2eb1656df6bbf9c1b346428d17c3117bfcebf52dc5815139ec8bf271a",
+  "RGN26.GFF": "150c2ec11af635f19012419bd6212fe96717e784f89917516b766533a8f3768b",
+  "RGN27.GFF": "ee4624689eca719a736110be105c2c1bd21ed8050566474cf842661071a3bbe3",
+  "RGN28.GFF": "bc854e894c501b112a90f7eb78c3ccb130843d046081f3b0781d2911f214cc7a",
+  "RGN29.GFF": "b129ce9b6b7d0aa580f149214973a0bdca3534afa077e9e232f000903933790d",
+  "RGN2A.GFF": "2844212028b83accf00e84ed1398ef7a730f1db5709edb9575c2434b96ed3990",
+  "RGN2B.GFF": "93a124201959f8c6bc6cf7e7f72d0e53bcc30d07c365df32335824d25f5ffd7c",
+  "RGN2C.GFF": "bedf6c5a7d60a7a6b0d4e525bd51b804063301afee96078b729749d435b6119a",
+  "RGN2D.GFF": "33fe54dade1c97922f76e564610c1cd9a294ae2f3f76471ae057bbf1f2a26462",
+  "RGNFF.GFF": "6b3bd23b196848473f7c8b4a34050bb7bf36442cec3ebac60acc52992a923a55",
+  "SEGOBJEX.GFF": "8e9fd18debaa6389621dc72586c63465b88f40234637fd461a3ac84f911397ce",
+  "SOUND.CFG": "e529ba2cf33a4d9805eb5231d59d13c4fbe60c9fb55bd1d8c9baa274de084870",
+  "STDPATCH.AD": "c1999d9b247c960d62ca562aea5854fafe4efcdc0bc55fdbd4427854ed4125bd"
+ },
+ "cases": [
+  {
+   "after": {
+    "combat_ability_bytes": [
+     3,
+     9,
+     10,
+     18,
+     25,
+     0
+    ],
+    "global_character": [
+     64464,
+     19322
+    ],
+    "global_combat": [
+     64560,
+     19322
+    ],
+    "global_window": [
+     4,
+     34143
+    ],
+    "position": [
+     10,
+     20
+    ]
+   },
+   "before": {
+    "combat_ability_bytes": [
+     3,
+     9,
+     10,
+     18,
+     25,
+     0
+    ],
+    "global_character": [
+     64464,
+     19322
+    ],
+    "global_combat": [
+     64560,
+     19322
+    ],
+    "global_window": [
+     4,
+     34143
+    ],
+    "position": [
+     10,
+     20
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "calls": [
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "dc968997b2904bcdb46f90378701f86fb09b17274579e9d75601cdaaecd0a5fb"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 18
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "087e22170ad1abed6bbb7ea90390ed159d1445f1f3e4c402a6865433de5c28fa"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 25
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 32
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 39
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "b7a56873cd771f2c446d369b649430b65a756ba278ff97ec81bb6f55b2e73569"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 46
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "f00d9ca07f97df0310dc4cf04a2eb3a328a0e370b65a73ec10b58d91c2e870d4"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 53
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 414056,
+   "id": "ability-global-0",
+   "inputs": {
+    "abilities": [
+     3,
+     9,
+     10,
+     18,
+     25,
+     0
+    ],
+    "argument_words": 0,
+    "character": "owned",
+    "combat": "owned",
+    "window": "live inventory"
+   },
+   "returned": {
+    "abi": "void",
+    "value": null
+   }
+  },
+  {
+   "after": {
+    "combat_ability_bytes": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "global_character": [
+     64464,
+     19322
+    ],
+    "global_combat": [
+     64560,
+     19322
+    ],
+    "global_window": [
+     4,
+     34143
+    ],
+    "position": [
+     10,
+     20
+    ]
+   },
+   "before": {
+    "combat_ability_bytes": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "global_character": [
+     64464,
+     19322
+    ],
+    "global_combat": [
+     64560,
+     19322
+    ],
+    "global_window": [
+     4,
+     34143
+    ],
+    "position": [
+     10,
+     20
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "calls": [
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "f00d9ca07f97df0310dc4cf04a2eb3a328a0e370b65a73ec10b58d91c2e870d4"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 18
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "e12a7e051731cf1dbeefa2142a8e1abb1eb5898e2cbe4aa522120829a5588dc7"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 25
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "eef2eae2699d81c58d176a9a58d4bf183df2acb6844b9eebf1cc60ae460ec50d"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 32
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "dc968997b2904bcdb46f90378701f86fb09b17274579e9d75601cdaaecd0a5fb"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 39
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "2f23fe61002ddf2eb8b73a421501d0c170735418f617bac812f9fb0ee64a6531"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 46
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "495403e8ee8fcca49dd1ade53706edec30b737f3f7d1b5ab864ffd433ea15c52"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 53
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 414056,
+   "id": "ability-global-1",
+   "inputs": {
+    "abilities": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "argument_words": 0,
+    "character": "owned",
+    "combat": "owned",
+    "window": "live inventory"
+   },
+   "returned": {
+    "abi": "void",
+    "value": null
+   }
+  },
+  {
+   "after": {
+    "combat_ability_bytes": [
+     25,
+     24,
+     23,
+     22,
+     21,
+     20
+    ],
+    "global_character": [
+     64464,
+     19322
+    ],
+    "global_combat": [
+     64560,
+     19322
+    ],
+    "global_window": [
+     4,
+     34143
+    ],
+    "position": [
+     10,
+     20
+    ]
+   },
+   "before": {
+    "combat_ability_bytes": [
+     25,
+     24,
+     23,
+     22,
+     21,
+     20
+    ],
+    "global_character": [
+     64464,
+     19322
+    ],
+    "global_combat": [
+     64560,
+     19322
+    ],
+    "global_window": [
+     4,
+     34143
+    ],
+    "position": [
+     10,
+     20
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "calls": [
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "b7a56873cd771f2c446d369b649430b65a756ba278ff97ec81bb6f55b2e73569"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 18
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "c2356069e9d1e79ca924378153cfbbfb4d4416b1f99d41a2940bfdb66c5319db"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 25
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "535fa30d7e25dd8a49f1536779734ec8286108d115da5045d77f3b4185d8f790"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 32
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "785f3ec7eb32f30b90cd0fcf3657d388b5ff4297f2f9716ff66e9b69c05ddd09"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 39
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 46
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 53
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 414056,
+   "id": "ability-global-2",
+   "inputs": {
+    "abilities": [
+     25,
+     24,
+     23,
+     22,
+     21,
+     20
+    ],
+    "argument_words": 0,
+    "character": "owned",
+    "combat": "owned",
+    "window": "live inventory"
+   },
+   "returned": {
+    "abi": "void",
+    "value": null
+   }
+  },
+  {
+   "after": {
+    "combat_ability_bytes": [
+     127,
+     128,
+     255,
+     18,
+     9,
+     10
+    ],
+    "global_character": [
+     64464,
+     19322
+    ],
+    "global_combat": [
+     64560,
+     19322
+    ],
+    "global_window": [
+     4,
+     34143
+    ],
+    "position": [
+     10,
+     20
+    ]
+   },
+   "before": {
+    "combat_ability_bytes": [
+     127,
+     128,
+     255,
+     18,
+     9,
+     10
+    ],
+    "global_character": [
+     64464,
+     19322
+    ],
+    "global_combat": [
+     64560,
+     19322
+    ],
+    "global_window": [
+     4,
+     34143
+    ],
+    "position": [
+     10,
+     20
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "calls": [
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 3,
+      "sha256": "922c7954216ccfe7a61def609305ce1dc7c67e225f873f256d30d7a8ee4f404c"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 18
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 4,
+      "sha256": "55e680185552dd7355632919f7ecd952df637414d8c8e2589150fe3d4a54174a"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 25
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 32
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 39
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "087e22170ad1abed6bbb7ea90390ed159d1445f1f3e4c402a6865433de5c28fa"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 46
+    },
+    {
+     "argument_words": [
+      0,
+      255,
+      254,
+      52,
+      20,
+      17
+     ],
+     "format": {
+      "length": 8,
+      "sha256": "71feec7ba536f9160fd0e815efc44f45306b76b8681a2b74d5ebe1b36d40c7af"
+     },
+     "text": {
+      "length": 2,
+      "sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+     },
+     "window": "bound DS:11A4",
+     "x": 10,
+     "y": 53
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 414056,
+   "id": "ability-global-3",
+   "inputs": {
+    "abilities": [
+     127,
+     128,
+     255,
+     18,
+     9,
+     10
+    ],
+    "argument_words": 0,
+    "character": "owned",
+    "combat": "owned",
+    "window": "live inventory"
+   },
+   "returned": {
+    "abi": "void",
+    "value": null
+   }
+  },
+  {
+   "after": {
+    "dimensions": [
+     13,
+     17
+    ],
+    "output": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "stored_corners": [
+     -5,
+     7,
+     19,
+     31
+    ]
+   },
+   "before": {
+    "dimensions": [
+     13,
+     17
+    ],
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "stored_corners": [
+     -5,
+     7,
+     19,
+     31
+    ]
+   },
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 197873,
+   "id": "afpm-stored-corners-disagree",
+   "inputs": {
+    "derived_corners": [
+     -5,
+     7,
+     7,
+     23
+    ],
+    "height": 17,
+    "stored_corners": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "width": 13
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "active_font_pointer": [
+     4,
+     32995
+    ],
+    "error_code": 9
+   },
+   "before": {
+    "active_font_pointer": [
+     4,
+     32995
+    ],
+    "error_code": 0
+   },
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 186506,
+   "id": "real-font-maximum-0",
+   "inputs": {
+    "active_font": {
+     "active_record": {
+      "length": 8299,
+      "sha256": "90f5eb13091ea178291788b87c0ed8385800953bc64e47328ea9284ff81f7f04"
+     },
+     "archive": "RESOURCE.GFF",
+     "context": {
+      "offset": 41063,
+      "segment_relative_to_load": 17238
+     },
+     "font": {
+      "offset": 4,
+      "segment_relative_to_load": 30911
+     },
+     "glyph_widths_sha256": "ddfd275b622279c9f6ea0158d8064ec527ac77d26a853e4033083c9b3dc9d964",
+     "header_words": [
+      256,
+      9,
+      0,
+      4
+     ],
+     "matching_resources": [
+      {
+       "id": 100,
+       "length": 8299,
+       "sha256": "dbc5528a43f03b8ec5c5da61b53749acbde267c8cc0cc751332f0d78daff46a4"
+      }
+     ],
+     "resource_match_scope": "count/height and complete glyph table/data; mutable background/remap/color map excluded"
+    },
+    "supplied_count": 0
+   },
+   "returned": {
+    "abi": "i16",
+    "value": -1
+   }
+  },
+  {
+   "after": {
+    "active_font_pointer": [
+     4,
+     32995
+    ],
+    "error_code": 9
+   },
+   "before": {
+    "active_font_pointer": [
+     4,
+     32995
+    ],
+    "error_code": 9
+   },
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 186506,
+   "id": "real-font-maximum-1",
+   "inputs": {
+    "active_font": {
+     "active_record": {
+      "length": 8299,
+      "sha256": "90f5eb13091ea178291788b87c0ed8385800953bc64e47328ea9284ff81f7f04"
+     },
+     "archive": "RESOURCE.GFF",
+     "context": {
+      "offset": 41063,
+      "segment_relative_to_load": 17238
+     },
+     "font": {
+      "offset": 4,
+      "segment_relative_to_load": 30911
+     },
+     "glyph_widths_sha256": "ddfd275b622279c9f6ea0158d8064ec527ac77d26a853e4033083c9b3dc9d964",
+     "header_words": [
+      256,
+      9,
+      0,
+      4
+     ],
+     "matching_resources": [
+      {
+       "id": 100,
+       "length": 8299,
+       "sha256": "dbc5528a43f03b8ec5c5da61b53749acbde267c8cc0cc751332f0d78daff46a4"
+      }
+     ],
+     "resource_match_scope": "count/height and complete glyph table/data; mutable background/remap/color map excluded"
+    },
+    "supplied_count": 1
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "active_font_pointer": [
+     4,
+     32995
+    ],
+    "error_code": 9
+   },
+   "before": {
+    "active_font_pointer": [
+     4,
+     32995
+    ],
+    "error_code": 9
+   },
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 186506,
+   "id": "real-font-maximum-3",
+   "inputs": {
+    "active_font": {
+     "active_record": {
+      "length": 8299,
+      "sha256": "90f5eb13091ea178291788b87c0ed8385800953bc64e47328ea9284ff81f7f04"
+     },
+     "archive": "RESOURCE.GFF",
+     "context": {
+      "offset": 41063,
+      "segment_relative_to_load": 17238
+     },
+     "font": {
+      "offset": 4,
+      "segment_relative_to_load": 30911
+     },
+     "glyph_widths_sha256": "ddfd275b622279c9f6ea0158d8064ec527ac77d26a853e4033083c9b3dc9d964",
+     "header_words": [
+      256,
+      9,
+      0,
+      4
+     ],
+     "matching_resources": [
+      {
+       "id": 100,
+       "length": 8299,
+       "sha256": "dbc5528a43f03b8ec5c5da61b53749acbde267c8cc0cc751332f0d78daff46a4"
+      }
+     ],
+     "resource_match_scope": "count/height and complete glyph table/data; mutable background/remap/color map excluded"
+    },
+    "supplied_count": 3
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "active_font_pointer": [
+     4,
+     32995
+    ],
+    "error_code": 9
+   },
+   "before": {
+    "active_font_pointer": [
+     4,
+     32995
+    ],
+    "error_code": 9
+   },
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 186506,
+   "id": "real-font-maximum-256",
+   "inputs": {
+    "active_font": {
+     "active_record": {
+      "length": 8299,
+      "sha256": "90f5eb13091ea178291788b87c0ed8385800953bc64e47328ea9284ff81f7f04"
+     },
+     "archive": "RESOURCE.GFF",
+     "context": {
+      "offset": 41063,
+      "segment_relative_to_load": 17238
+     },
+     "font": {
+      "offset": 4,
+      "segment_relative_to_load": 30911
+     },
+     "glyph_widths_sha256": "ddfd275b622279c9f6ea0158d8064ec527ac77d26a853e4033083c9b3dc9d964",
+     "header_words": [
+      256,
+      9,
+      0,
+      4
+     ],
+     "matching_resources": [
+      {
+       "id": 100,
+       "length": 8299,
+       "sha256": "dbc5528a43f03b8ec5c5da61b53749acbde267c8cc0cc751332f0d78daff46a4"
+      }
+     ],
+     "resource_match_scope": "count/height and complete glyph table/data; mutable background/remap/color map excluded"
+    },
+    "supplied_count": 256
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 7
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 186665,
+   "id": "real-font-text-2d929-80",
+   "inputs": {
+    "active_font": {
+     "active_record": {
+      "length": 8299,
+      "sha256": "90f5eb13091ea178291788b87c0ed8385800953bc64e47328ea9284ff81f7f04"
+     },
+     "archive": "RESOURCE.GFF",
+     "context": {
+      "offset": 41063,
+      "segment_relative_to_load": 17238
+     },
+     "font": {
+      "offset": 4,
+      "segment_relative_to_load": 30911
+     },
+     "glyph_widths_sha256": "ddfd275b622279c9f6ea0158d8064ec527ac77d26a853e4033083c9b3dc9d964",
+     "header_words": [
+      256,
+      9,
+      0,
+      4
+     ],
+     "matching_resources": [
+      {
+       "id": 100,
+       "length": 8299,
+       "sha256": "dbc5528a43f03b8ec5c5da61b53749acbde267c8cc0cc751332f0d78daff46a4"
+      }
+     ],
+     "resource_match_scope": "count/height and complete glyph table/data; mutable background/remap/color map excluded"
+    },
+    "bytes": [
+     128
+    ],
+    "signed_lookups": [
+     {
+      "glyph_offset": 511,
+      "index": -128,
+      "table_offset": 8,
+      "width": 11541
+     }
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 11541
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 186717,
+   "id": "real-font-text-2d95d-80",
+   "inputs": {
+    "active_font": {
+     "active_record": {
+      "length": 8299,
+      "sha256": "90f5eb13091ea178291788b87c0ed8385800953bc64e47328ea9284ff81f7f04"
+     },
+     "archive": "RESOURCE.GFF",
+     "context": {
+      "offset": 41063,
+      "segment_relative_to_load": 17238
+     },
+     "font": {
+      "offset": 4,
+      "segment_relative_to_load": 30911
+     },
+     "glyph_widths_sha256": "ddfd275b622279c9f6ea0158d8064ec527ac77d26a853e4033083c9b3dc9d964",
+     "header_words": [
+      256,
+      9,
+      0,
+      4
+     ],
+     "matching_resources": [
+      {
+       "id": 100,
+       "length": 8299,
+       "sha256": "dbc5528a43f03b8ec5c5da61b53749acbde267c8cc0cc751332f0d78daff46a4"
+      }
+     ],
+     "resource_match_scope": "count/height and complete glyph table/data; mutable background/remap/color map excluded"
+    },
+    "bytes": [
+     128
+    ],
+    "signed_lookups": [
+     {
+      "glyph_offset": 511,
+      "index": -128,
+      "table_offset": 8,
+      "width": 11541
+     }
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 11541
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 186665,
+   "id": "real-font-text-2d929-ff",
+   "inputs": {
+    "active_font": {
+     "active_record": {
+      "length": 8299,
+      "sha256": "90f5eb13091ea178291788b87c0ed8385800953bc64e47328ea9284ff81f7f04"
+     },
+     "archive": "RESOURCE.GFF",
+     "context": {
+      "offset": 41063,
+      "segment_relative_to_load": 17238
+     },
+     "font": {
+      "offset": 4,
+      "segment_relative_to_load": 30911
+     },
+     "glyph_widths_sha256": "ddfd275b622279c9f6ea0158d8064ec527ac77d26a853e4033083c9b3dc9d964",
+     "header_words": [
+      256,
+      9,
+      0,
+      4
+     ],
+     "matching_resources": [
+      {
+       "id": 100,
+       "length": 8299,
+       "sha256": "dbc5528a43f03b8ec5c5da61b53749acbde267c8cc0cc751332f0d78daff46a4"
+      }
+     ],
+     "resource_match_scope": "count/height and complete glyph table/data; mutable background/remap/color map excluded"
+    },
+    "bytes": [
+     255
+    ],
+    "signed_lookups": [
+     {
+      "glyph_offset": 65332,
+      "index": -1,
+      "table_offset": 262,
+      "width": 10650
+     }
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 10650
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 186717,
+   "id": "real-font-text-2d95d-ff",
+   "inputs": {
+    "active_font": {
+     "active_record": {
+      "length": 8299,
+      "sha256": "90f5eb13091ea178291788b87c0ed8385800953bc64e47328ea9284ff81f7f04"
+     },
+     "archive": "RESOURCE.GFF",
+     "context": {
+      "offset": 41063,
+      "segment_relative_to_load": 17238
+     },
+     "font": {
+      "offset": 4,
+      "segment_relative_to_load": 30911
+     },
+     "glyph_widths_sha256": "ddfd275b622279c9f6ea0158d8064ec527ac77d26a853e4033083c9b3dc9d964",
+     "header_words": [
+      256,
+      9,
+      0,
+      4
+     ],
+     "matching_resources": [
+      {
+       "id": 100,
+       "length": 8299,
+       "sha256": "dbc5528a43f03b8ec5c5da61b53749acbde267c8cc0cc751332f0d78daff46a4"
+      }
+     ],
+     "resource_match_scope": "count/height and complete glyph table/data; mutable background/remap/color map excluded"
+    },
+    "bytes": [
+     255
+    ],
+    "signed_lookups": [
+     {
+      "glyph_offset": 65332,
+      "index": -1,
+      "table_offset": 262,
+      "width": 10650
+     }
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 10650
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 186665,
+   "id": "real-font-text-2d929-418042ff",
+   "inputs": {
+    "active_font": {
+     "active_record": {
+      "length": 8299,
+      "sha256": "90f5eb13091ea178291788b87c0ed8385800953bc64e47328ea9284ff81f7f04"
+     },
+     "archive": "RESOURCE.GFF",
+     "context": {
+      "offset": 41063,
+      "segment_relative_to_load": 17238
+     },
+     "font": {
+      "offset": 4,
+      "segment_relative_to_load": 30911
+     },
+     "glyph_widths_sha256": "ddfd275b622279c9f6ea0158d8064ec527ac77d26a853e4033083c9b3dc9d964",
+     "header_words": [
+      256,
+      9,
+      0,
+      4
+     ],
+     "matching_resources": [
+      {
+       "id": 100,
+       "length": 8299,
+       "sha256": "dbc5528a43f03b8ec5c5da61b53749acbde267c8cc0cc751332f0d78daff46a4"
+      }
+     ],
+     "resource_match_scope": "count/height and complete glyph table/data; mutable background/remap/color map excluded"
+    },
+    "bytes": [
+     65,
+     128,
+     66,
+     255
+    ],
+    "signed_lookups": [
+     {
+      "glyph_offset": 2544,
+      "index": 65,
+      "table_offset": 394,
+      "width": 6
+     },
+     {
+      "glyph_offset": 511,
+      "index": -128,
+      "table_offset": 8,
+      "width": 11541
+     },
+     {
+      "glyph_offset": 2600,
+      "index": 66,
+      "table_offset": 396,
+      "width": 6
+     },
+     {
+      "glyph_offset": 65332,
+      "index": -1,
+      "table_offset": 262,
+      "width": 10650
+     }
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 22203
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 186717,
+   "id": "real-font-text-2d95d-418042ff",
+   "inputs": {
+    "active_font": {
+     "active_record": {
+      "length": 8299,
+      "sha256": "90f5eb13091ea178291788b87c0ed8385800953bc64e47328ea9284ff81f7f04"
+     },
+     "archive": "RESOURCE.GFF",
+     "context": {
+      "offset": 41063,
+      "segment_relative_to_load": 17238
+     },
+     "font": {
+      "offset": 4,
+      "segment_relative_to_load": 30911
+     },
+     "glyph_widths_sha256": "ddfd275b622279c9f6ea0158d8064ec527ac77d26a853e4033083c9b3dc9d964",
+     "header_words": [
+      256,
+      9,
+      0,
+      4
+     ],
+     "matching_resources": [
+      {
+       "id": 100,
+       "length": 8299,
+       "sha256": "dbc5528a43f03b8ec5c5da61b53749acbde267c8cc0cc751332f0d78daff46a4"
+      }
+     ],
+     "resource_match_scope": "count/height and complete glyph table/data; mutable background/remap/color map excluded"
+    },
+    "bytes": [
+     65,
+     128,
+     66,
+     255
+    ],
+    "signed_lookups": [
+     {
+      "glyph_offset": 2544,
+      "index": 65,
+      "table_offset": 394,
+      "width": 6
+     },
+     {
+      "glyph_offset": 511,
+      "index": -128,
+      "table_offset": 8,
+      "width": 11541
+     },
+     {
+      "glyph_offset": 2600,
+      "index": 66,
+      "table_offset": 396,
+      "width": 6
+     },
+     {
+      "glyph_offset": 65332,
+      "index": -1,
+      "table_offset": 262,
+      "width": 10650
+     }
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 22203
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 83358,
+   "id": "real-font-glyph-127",
+   "inputs": {
+    "active_font": {
+     "active_record": {
+      "length": 8299,
+      "sha256": "90f5eb13091ea178291788b87c0ed8385800953bc64e47328ea9284ff81f7f04"
+     },
+     "archive": "RESOURCE.GFF",
+     "context": {
+      "offset": 41063,
+      "segment_relative_to_load": 17238
+     },
+     "font": {
+      "offset": 4,
+      "segment_relative_to_load": 30911
+     },
+     "glyph_widths_sha256": "ddfd275b622279c9f6ea0158d8064ec527ac77d26a853e4033083c9b3dc9d964",
+     "header_words": [
+      256,
+      9,
+      0,
+      4
+     ],
+     "matching_resources": [
+      {
+       "id": 100,
+       "length": 8299,
+       "sha256": "dbc5528a43f03b8ec5c5da61b53749acbde267c8cc0cc751332f0d78daff46a4"
+      }
+     ],
+     "resource_match_scope": "count/height and complete glyph table/data; mutable background/remap/color map excluded"
+    },
+    "character": 127,
+    "lookup": {
+     "glyph_offset": 5854,
+     "index": 127,
+     "table_offset": 518,
+     "width": 6
+    }
+   },
+   "returned": {
+    "abi": "u16",
+    "value": 6
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 83358,
+   "id": "real-font-glyph-128",
+   "inputs": {
+    "active_font": {
+     "active_record": {
+      "length": 8299,
+      "sha256": "90f5eb13091ea178291788b87c0ed8385800953bc64e47328ea9284ff81f7f04"
+     },
+     "archive": "RESOURCE.GFF",
+     "context": {
+      "offset": 41063,
+      "segment_relative_to_load": 17238
+     },
+     "font": {
+      "offset": 4,
+      "segment_relative_to_load": 30911
+     },
+     "glyph_widths_sha256": "ddfd275b622279c9f6ea0158d8064ec527ac77d26a853e4033083c9b3dc9d964",
+     "header_words": [
+      256,
+      9,
+      0,
+      4
+     ],
+     "matching_resources": [
+      {
+       "id": 100,
+       "length": 8299,
+       "sha256": "dbc5528a43f03b8ec5c5da61b53749acbde267c8cc0cc751332f0d78daff46a4"
+      }
+     ],
+     "resource_match_scope": "count/height and complete glyph table/data; mutable background/remap/color map excluded"
+    },
+    "character": 128,
+    "lookup": {
+     "glyph_offset": 5910,
+     "index": 128,
+     "table_offset": 520,
+     "width": 6
+    }
+   },
+   "returned": {
+    "abi": "u16",
+    "value": 6
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "caller_and_scaffolding_restored": true,
+   "calls": [],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 83358,
+   "id": "real-font-glyph-255",
+   "inputs": {
+    "active_font": {
+     "active_record": {
+      "length": 8299,
+      "sha256": "90f5eb13091ea178291788b87c0ed8385800953bc64e47328ea9284ff81f7f04"
+     },
+     "archive": "RESOURCE.GFF",
+     "context": {
+      "offset": 41063,
+      "segment_relative_to_load": 17238
+     },
+     "font": {
+      "offset": 4,
+      "segment_relative_to_load": 30911
+     },
+     "glyph_widths_sha256": "ddfd275b622279c9f6ea0158d8064ec527ac77d26a853e4033083c9b3dc9d964",
+     "header_words": [
+      256,
+      9,
+      0,
+      4
+     ],
+     "matching_resources": [
+      {
+       "id": 100,
+       "length": 8299,
+       "sha256": "dbc5528a43f03b8ec5c5da61b53749acbde267c8cc0cc751332f0d78daff46a4"
+      }
+     ],
+     "resource_match_scope": "count/height and complete glyph table/data; mutable background/remap/color map excluded"
+    },
+    "character": 255,
+    "lookup": {
+     "glyph_offset": 8297,
+     "index": 255,
+     "table_offset": 774,
+     "width": 0
+    }
+   },
+   "returned": {
+    "abi": "u16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "enabled": 0,
+    "error": 18,
+    "flag": 0,
+    "installed": 1
+   },
+   "before": {
+    "enabled": 1,
+    "error": 18,
+    "flag": 1,
+    "installed": 1
+   },
+   "caller_and_scaffolding_restored": true,
+   "calls": [
+    {
+     "callee": "real-keyboard"
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 600409,
+   "id": "keyboard-flag-one-real-call",
+   "inputs": {
+    "driver": "native load state",
+    "flag": 1
+   },
+   "returned": {
+    "abi": "void",
+    "value": null
+   }
+  },
+  {
+   "after": {
+    "cycle_records": {
+     "length": 128,
+     "sha256": "ba0a10b59662f2f816a931a9788fdd1b555bfbd0d094b23f3bc6a97d95124fae"
+    },
+    "flag": 1
+   },
+   "before": {
+    "cycle_records": {
+     "length": 128,
+     "sha256": "9e4292fa2d09ea07c56099b7c5d636b2a8b2b73f67e3176f2dfd53b6436292c2"
+    },
+    "flag": 1
+   },
+   "caller_and_scaffolding_restored": true,
+   "calls": [
+    {
+     "callee": "real-palette"
+    }
+   ],
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 600432,
+   "id": "palette-flag-one-real-call",
+   "inputs": {
+    "cycles": "native load state",
+    "flag": 1
+   },
+   "returned": {
+    "abi": "void",
+    "value": null
+   }
+  }
+ ],
+ "exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "function_entries": [
+  83358,
+  165884,
+  186506,
+  186665,
+  186717,
+  197873,
+  199949,
+  218829,
+  414056,
+  600409,
+  600432
+ ],
+ "functions": [
+  {
+   "file_offset": 414056,
+   "name": "ability_rows",
+   "sha256": "0c4381dd1011cc87240ac7370182d958c400b01901e5507f0f26c2cccce4636a",
+   "size": 127
+  },
+  {
+   "file_offset": 197873,
+   "name": "control_rectangle",
+   "sha256": "480c62f327b79071afd938b86a285ba0e6ef60cd299b9df97bd2cc2442ee972b",
+   "size": 107
+  },
+  {
+   "file_offset": 186506,
+   "name": "font_maximum",
+   "sha256": "71c699b04996b8a83b3781db9d9e1966d359696f32be1e6d2213f5a49f6da658",
+   "size": 79
+  },
+  {
+   "file_offset": 83358,
+   "name": "glyph_width",
+   "sha256": "a1874af941754743b6e2cf8d0bab1d7c4dfa8f9ee85af42630a932563f4a3153",
+   "size": 35
+  },
+  {
+   "file_offset": 186665,
+   "name": "text_width",
+   "sha256": "db0acce4f0631b83486e080ca463b5546ee81f2101ce33a5c801705e8add793e",
+   "size": 52
+  },
+  {
+   "file_offset": 186717,
+   "name": "text_width_twin",
+   "sha256": "db0acce4f0631b83486e080ca463b5546ee81f2101ce33a5c801705e8add793e",
+   "size": 52
+  },
+  {
+   "file_offset": 600409,
+   "name": "keyboard_disable",
+   "sha256": "dd2b9f661bfeedc1373e7a9e243eb34e1afbe29112c6f448205f34488cb58825",
+   "size": 23
+  },
+  {
+   "file_offset": 600432,
+   "name": "palette_pump",
+   "sha256": "a434e46074d348f08f2b76249f663f5e9809db88b7689b65ba1ad73f96c45ad3",
+   "size": 23
+  },
+  {
+   "file_offset": 218829,
+   "name": "keyboard_real_disable",
+   "sha256": "698c6509c3c808a4a9283cdbc4c255eb696e1cb22febb1686abf776e080909d1",
+   "size": 34
+  },
+  {
+   "file_offset": 165884,
+   "name": "palette_real_pump",
+   "sha256": "9d1a7ccf790425f7e09a9d4172dd9cc215211c16f75f2f8cb83c7c6af518087b",
+   "size": 152
+  },
+  {
+   "file_offset": 414183,
+   "name": "ability_value_format",
+   "sha256": "ae6c305e8890e7e9fcf865f0b8b3ac3f947916f71dc190d17605466a48974987",
+   "size": 152
+  },
+  {
+   "file_offset": 199949,
+   "name": "canvas_format",
+   "sha256": "ca235a3607a4c5bf4e0a19334e748a885c2e2754ad0606d9df255ead3bac3fd9",
+   "size": 553
+  }
+ ],
+ "limitations": [
+  "Ability inputs bind true globals; older four sheet ability profiles did not.",
+  "Font identities and hashes bind the native resource; glyph/text widths are numeric observations, not copied resource bytes.",
+  "Active wrappers invoke real callees with loaded device/cycle state. This establishes control/state, not complete audible or pixel parity.",
+  "Active device cases run last in a disposable process; no RAM rollback across real device actions."
+ ],
+ "recorder_bindings": {
+  "combat.py": "25c450fb945d12d4d8099e89a2516948be6561dd9a4b3d76ebc1e0dcd76dde77",
+  "dosbox_events.py": "7cc9dbdc95643a024f189d87777ecde8d332d6302e4ad37ec017bd510a24ba4c",
+  "events.py": "e15d04e8c035a6207a64440afb009eec466a4c4ce05dfbcb7ee289ed02e896f5",
+  "lockstep_v2.py": "3ee0a349fdbce87f0c2a15ff26e0e9965908a45d2ac66482ecc96157f4cdffe4",
+  "playthrough.py": "9518a9ce1dc1d5b0de62fd51e600ee3a057ba1daa8b3ca62a0c557d63357620d",
+  "powers.py": "2711c3ce48ed1006a5aa8b47eb25b8feb1465378767eba64f8bdc85c350f96e9",
+  "step6.py": "a1232c9aff470c64b9d421bcf70df24dc929d391f578a588a01d2aaa6f865f85",
+  "step7_divergences.py": "4a8f7af39d5623450fd41486cf77627030d3aa945d607ad3aa1668d05fa89bf2",
+  "travel.py": "e664443a5ea14469ed77685167c6009dcd0ede76931e275bbff77f8c4338273b",
+  "verification_followup.py": "85810136a483bb026c43d22ea688f320a1ca624fde3665e2d151abe4d4065c93",
+  "world_step.py": "f588b2342c0a3a4740418becf935289d46c443a8e542c42a876820a3a33a5d12"
+ },
+ "request_sha256": "e20ab7a78ec53a824398eedcafd08123ad0f3199f8c5fa9028d6b46aa7167bd1",
+ "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+ "schema": "dsun.verification-followup.v1",
+ "status": "complete"
+}

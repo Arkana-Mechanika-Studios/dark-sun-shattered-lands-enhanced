@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="DarkSun.Replay.Tests" />
+    <InternalsVisibleTo Include="DarkSun.Core.Tests" />
+    <InternalsVisibleTo Include="dsun-headless" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,525 @@
+{
+ "schema": "dsun.world-observation-types.v1",
+ "exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "functions": [
+  {
+   "name": "idle_pump",
+   "file_offset": 117345,
+   "size": 402,
+   "sha256": "39823619ec330ecf43538454838b4eb4f251db98e45b1a474a091b505e39b8bc",
+   "function": "seg_1587/sub_27661",
+   "argument_words": 0,
+   "address_kind": "res"
+  },
+  {
+   "name": "active_actor_update",
+   "file_offset": 116659,
+   "size": 686,
+   "sha256": "48c813126fab8d5af0c03cf132cfa101055a2bce27e3405cafa96a1b08378d94",
+   "function": "seg_1587/sub_273B3",
+   "argument_words": 0,
+   "address_kind": "res"
+  },
+  {
+   "name": "noncombat_update",
+   "file_offset": 115652,
+   "size": 969,
+   "sha256": "86ff7ae0ed407339f2c64608e6dd3c8029dc18c723ea2233a0c4f795ba3da0f9",
+   "function": "seg_1587/sub_26FC4",
+   "argument_words": 1,
+   "address_kind": "res"
+  },
+  {
+   "name": "rolling_update",
+   "file_offset": 132797,
+   "size": 1582,
+   "sha256": "3b9a52565dfe707aeff17079ed4dd0b1cc0ea7044225eb531895066fac7f20c4",
+   "function": "seg_1a0a/sub_2B2BD",
+   "argument_words": 1,
+   "address_kind": "res"
+  },
+  {
+   "name": "footprint_occupied",
+   "file_offset": 132731,
+   "size": 66,
+   "sha256": "a8ad8d7dc03c7c3abaeb8391024a95406599cf5411cce2720672e53138e63fb2",
+   "function": "seg_1a0a/sub_2B27B",
+   "argument_words": 2,
+   "address_kind": "res"
+  },
+  {
+   "name": "idle_script_dispatch",
+   "file_offset": 134455,
+   "size": 125,
+   "sha256": "18f526c605aa85d5198b027b3639432a52a1fdd48ecd9c0373d6d7485daca995",
+   "function": "seg_1a0a/sub_2B937",
+   "argument_words": 1,
+   "address_kind": "res"
+  },
+  {
+   "name": "visibility_script_dispatch",
+   "file_offset": 134580,
+   "size": 281,
+   "sha256": "526d85cab41b5d49cec8c4537e6a575f859e9970ff4c8f4323d6a28de7160f6e",
+   "function": "seg_1a0a/sub_2B9B4",
+   "argument_words": 1,
+   "address_kind": "res"
+  },
+  {
+   "name": "animate_and_redraw",
+   "file_offset": 125156,
+   "size": 138,
+   "sha256": "473fcf77f248b2cf61d65dad21a1dc50f3e50e4c1c3a70e5cbc4f0ffc15a51c2",
+   "function": "seg_191f/sub_294E4",
+   "argument_words": 1,
+   "address_kind": "res"
+  },
+  {
+   "name": "animation_collect",
+   "file_offset": 154124,
+   "size": 208,
+   "sha256": "3454cb7d6f1d3f38d61bbc404701dfc9a7f18d421addf4adef49233524b10c71",
+   "function": "seg_1df3/sub_3060C",
+   "argument_words": 5,
+   "address_kind": "res"
+  },
+  {
+   "name": "animation_finish",
+   "file_offset": 154332,
+   "size": 118,
+   "sha256": "65f4c594eb544774fdb0236b9f9855ca8b71617a1f861047715a70947a784ec4",
+   "function": "seg_1df3/sub_306DC",
+   "argument_words": 1,
+   "address_kind": "res"
+  },
+  {
+   "name": "scmd_step",
+   "file_offset": 151327,
+   "size": 822,
+   "sha256": "0a1b5be3ae531881c8a2d9cf78aa79b8e6a78ad8a76e519784180207b2b73944",
+   "function": "seg_1df3/sub_2FB1F",
+   "argument_words": 3,
+   "address_kind": "res"
+  },
+  {
+   "name": "restore_interface_background",
+   "file_offset": 126413,
+   "size": 493,
+   "sha256": "1ed5bbde4d66caf24d2def58dbcf57161b0313b1e7257a94b9ec63a8a31480b1",
+   "function": "seg_191f/sub_299CD",
+   "argument_words": 3,
+   "address_kind": "res"
+  },
+  {
+   "name": "redraw_dirty_world",
+   "file_offset": 149786,
+   "size": 850,
+   "sha256": "25a9cb2623db3c54467b5e62227f0a0d9f07e13092d904b2bf74b3b1cfe2455d",
+   "function": "seg_1df3/sub_2F51A",
+   "argument_words": 5,
+   "address_kind": "res"
+  },
+  {
+   "name": "redraw_interface",
+   "file_offset": 126216,
+   "size": 66,
+   "sha256": "3fdc157e9a58e6ffb09cbdc7e96cc92ed5fad328a462635a7e0197c2aabcc68a",
+   "function": "seg_191f/sub_29908",
+   "argument_words": 2,
+   "address_kind": "res"
+  },
+  {
+   "name": "actor_rebuild",
+   "file_offset": 148615,
+   "size": 444,
+   "sha256": "79a710d37a3d1eb4f79b68d24827381988078e7d039e97e77ffaba98f3444928",
+   "function": "seg_1df3/sub_2F087",
+   "argument_words": 5,
+   "address_kind": "res"
+  },
+  {
+   "name": "gui_poll_message",
+   "file_offset": 176245,
+   "size": 601,
+   "sha256": "56d8ceec77007b0a76d6b048e50401072af35bc0be0ae2a7debb1d136c9d23c8",
+   "function": "seg_2531/sub_35C75",
+   "argument_words": 4,
+   "address_kind": "res"
+  },
+  {
+   "name": "gui_dispatch_message",
+   "file_offset": 175639,
+   "size": 51,
+   "sha256": "6ec51de140c5e72666457bf5083394951d68bfb948ab5cc92df0210c1c46d1d6",
+   "function": "seg_2531/sub_35A17",
+   "argument_words": 12,
+   "address_kind": "res"
+  },
+  {
+   "name": "world_cursor_action",
+   "file_offset": 111432,
+   "size": 1164,
+   "sha256": "70d81f5438a165dc8363de0ff2ccd7a7d92bc0c12c0cbda5da0d774cc7ddc9b4",
+   "function": "seg_1587/sub_25F48",
+   "argument_words": 12,
+   "address_kind": "res"
+  },
+  {
+   "name": "world_hit_test",
+   "file_offset": 154450,
+   "size": 454,
+   "sha256": "61ab027fadfbd2bedd5b5ca3618cdbe50d374be2cd544878059a308719c5c4e2",
+   "function": "seg_1df3/sub_30752",
+   "argument_words": 4,
+   "address_kind": "res"
+  },
+  {
+   "name": "issue_order",
+   "file_offset": 129130,
+   "size": 274,
+   "sha256": "793126b790cc79fd6ea3f7274cf149d280853897392c49d58be6e7e9492b4ab2",
+   "function": "seg_1a0a/sub_2A46A",
+   "argument_words": 4,
+   "address_kind": "res"
+  },
+  {
+   "name": "draw_visible_world",
+   "file_offset": 143314,
+   "size": 868,
+   "sha256": "83c59eaff6d21bf05a1ad199e760e0a2fe9d32bf17c8faf1e86767cf676676f7",
+   "function": "seg_1dbd/sub_2DBD2",
+   "argument_words": 4,
+   "address_kind": "res"
+  },
+  {
+   "name": "draw_background_region",
+   "file_offset": 160098,
+   "size": 343,
+   "sha256": "02e741064fddec7405147916aaaff80b22dc2f101f90adf602989377f8c49e28",
+   "function": "seg_2191/sub_31D62",
+   "argument_words": 7,
+   "address_kind": "res"
+  },
+  {
+   "name": "draw_actor_sprite",
+   "file_offset": 155148,
+   "size": 243,
+   "sha256": "86259dc84e39470a2c3a932eb7d5a53b02bf10bed1aa718341132df56521d415",
+   "function": "seg_1df3/sub_30A0C",
+   "argument_words": 7,
+   "address_kind": "res"
+  }
+ ],
+ "records": {
+  "actor": [
+   {
+    "offset": 0,
+    "name": "flags",
+    "type": "u8"
+   },
+   {
+    "offset": 1,
+    "name": "visible_index",
+    "type": "i16"
+   },
+   {
+    "offset": 3,
+    "name": "sprite_x",
+    "type": "i16"
+   },
+   {
+    "offset": 5,
+    "name": "sprite_y",
+    "type": "i16"
+   },
+   {
+    "offset": 7,
+    "name": "anchor_x",
+    "type": "i8"
+   },
+   {
+    "offset": 8,
+    "name": "anchor_y",
+    "type": "i8"
+   },
+   {
+    "offset": 9,
+    "name": "cached_x",
+    "type": "u16"
+   },
+   {
+    "offset": 11,
+    "name": "cached_y",
+    "type": "u16"
+   },
+   {
+    "offset": 13,
+    "name": "z",
+    "type": "i8"
+   },
+   {
+    "offset": 14,
+    "name": "direction",
+    "type": "u8"
+   },
+   {
+    "offset": 15,
+    "name": "bitmap_cache_index",
+    "type": "i16"
+   },
+   {
+    "offset": 17,
+    "name": "bitmap_frame",
+    "type": "u8"
+   },
+   {
+    "offset": 18,
+    "name": "width",
+    "type": "i8"
+   },
+   {
+    "offset": 19,
+    "name": "height",
+    "type": "i8"
+   },
+   {
+    "offset": 20,
+    "name": "animation_state",
+    "type": "u8"
+   },
+   {
+    "offset": 21,
+    "name": "animation",
+    "type": "i16"
+   },
+   {
+    "offset": 23,
+    "name": "animation_frame",
+    "type": "u8"
+   },
+   {
+    "offset": 24,
+    "name": "bitmap_id",
+    "type": "u16"
+   },
+   {
+    "offset": 26,
+    "name": "template",
+    "type": "i16"
+   },
+   {
+    "offset": 28,
+    "name": "animation_tick",
+    "type": "u32"
+   }
+  ],
+  "order": [
+   {
+    "offset": 0,
+    "name": "target_or_x",
+    "type": "i16"
+   },
+   {
+    "offset": 2,
+    "name": "y",
+    "type": "i16"
+   },
+   {
+    "offset": 4,
+    "name": "kind",
+    "type": "i16"
+   },
+   {
+    "offset": 6,
+    "name": "visibility",
+    "type": "i16"
+   },
+   {
+    "offset": 8,
+    "name": "idle_entry",
+    "type": "u16"
+   },
+   {
+    "offset": 10,
+    "name": "visible_entry",
+    "type": "u16"
+   },
+   {
+    "offset": 12,
+    "name": "idle_chunk",
+    "type": "i16"
+   },
+   {
+    "offset": 14,
+    "name": "visible_chunk",
+    "type": "i16"
+   },
+   {
+    "offset": 16,
+    "name": "flags",
+    "type": "u8"
+   },
+   {
+    "offset": 17,
+    "name": "previous",
+    "type": "u8"
+   },
+   {
+    "offset": 18,
+    "name": "next",
+    "type": "i8"
+   }
+  ],
+  "visible": [
+   {
+    "offset": 0,
+    "name": "x",
+    "type": "u16"
+   },
+   {
+    "offset": 2,
+    "name": "y",
+    "type": "u16"
+   },
+   {
+    "offset": 4,
+    "name": "z",
+    "type": "i8"
+   },
+   {
+    "offset": 5,
+    "name": "flags",
+    "type": "u8"
+   },
+   {
+    "offset": 6,
+    "name": "actor",
+    "type": "i16"
+   }
+  ],
+  "scmd": [
+   {
+    "offset": 0,
+    "name": "bitmap_frame",
+    "type": "u8"
+   },
+   {
+    "offset": 1,
+    "name": "delay",
+    "type": "u8"
+   },
+   {
+    "offset": 2,
+    "name": "flags",
+    "type": "u8"
+   },
+   {
+    "offset": 3,
+    "name": "dx",
+    "type": "i8"
+   },
+   {
+    "offset": 4,
+    "name": "dy",
+    "type": "i8"
+   },
+   {
+    "offset": 5,
+    "name": "anchor_x",
+    "type": "i8"
+   },
+   {
+    "offset": 6,
+    "name": "anchor_y",
+    "type": "i8"
+   },
+   {
+    "offset": 7,
+    "name": "sound",
+    "type": "u8"
+   }
+  ],
+  "catalog": [
+   {
+    "offset": 0,
+    "name": "kind",
+    "type": "u8"
+   },
+   {
+    "offset": 1,
+    "name": "pool_index",
+    "type": "i16"
+   }
+  ]
+ },
+ "scalar_types": {
+  "region": "i16",
+  "world_enabled": "i16",
+  "mode": "i16",
+  "selected": "i16",
+  "current_actor": "i16",
+  "other": "i16",
+  "cursor_mode": "i16",
+  "input_actor": "i16",
+  "party_guest_joined": "i16",
+  "party_guest_handle": "i16",
+  "formation_direction": "i16",
+  "active_order_head": "i16",
+  "actors_enabled": "i16",
+  "animation_enabled": "i16",
+  "animation_pending": "i16",
+  "clock": "u32",
+  "random_state": "u32",
+  "game_time": "i32",
+  "rolling_time": "i32",
+  "rolling_cursor": "u16",
+  "visible_count": "u16"
+ },
+ "vector_types": {
+  "camera": {
+   "type": "i16",
+   "count": 2
+  },
+  "formation_offsets": {
+   "type": "i8",
+   "count": 3
+  },
+  "free_lists": {
+   "type": "i16",
+   "count": 4
+  },
+  "catalog_counts": {
+   "type": "i16",
+   "count": 2
+  }
+ },
+ "frame_encoding": "frame zero is full state; later scalar/vector/visible fields replace, actor/order/path/catalog rows merge by index",
+ "paths": {
+  "stride": 28,
+  "steps": {
+   "offset": 0,
+   "type": "i8",
+   "count": 16
+  },
+  "cursor": {
+   "offset": 16,
+   "type": "u8"
+  },
+  "direction": {
+   "offset": 17,
+   "type": "i8"
+  },
+  "tail": {
+   "offset": 18,
+   "type": "u8",
+   "count": 10,
+   "semantic": "opaque path-service state"
+  }
+ },
+ "replay_limits": [
+  "No DOS addresses or resource pointers should be compared as C# object identities",
+  "argument_words and caller addresses are ABI diagnostics; record fields carry the typed world projection",
+  "return_ax is an ABI observation; only non-void functions give it a semantic return meaning",
+  "These temporal observations do not claim complete isolated function equivalence"
+ ]
+}

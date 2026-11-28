@@ -1,0 +1,145 @@
+{
+ "schema": "dsun.object-world-fixture-index.v1",
+ "original_exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "script_archive_sha256": "405fdadcf703b9ac15d05735e0a74cb41419e9178c6aced9f02538314dd6eb04",
+ "values_sha256": "5af7cf4c8856b8cfc65d4f230b3c507f7793d32b444d176c800b7a630efe7cb4",
+ "reachability_sha256": "73bda824930b8984caef7945675a5ed1015563fb58f728cae1ac0b629d497781",
+ "functions": [
+  {
+   "function": "seg_043d/sub_151F4",
+   "file_offset": 42484,
+   "opcodes": [],
+   "fixture": "cases/0a5f4.json",
+   "sha256": "0b0aa80e36829d2472fc961398533dc6860b7f113eed3f96dcaf0135b17bec62",
+   "cases": 1,
+   "complete_cases": 1,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 1
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_043d/sub_15B1E",
+   "file_offset": 44830,
+   "opcodes": [],
+   "fixture": "cases/0af1e.json",
+   "sha256": "200b219b61878caaf04a7f6dce8362d28be2304b08611d31b8fd7e671781c24d",
+   "cases": 1,
+   "complete_cases": 1,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 1
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_043d/sub_15D7A",
+   "file_offset": 45434,
+   "opcodes": [],
+   "fixture": "cases/0b17a.json",
+   "sha256": "4a576a9da38529947ddd3391e8dd8982ebfb2a647e78d3a874478f476b77e147",
+   "cases": 0,
+   "complete_cases": 0,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [
+    "Truncated object graph trace"
+   ],
+   "provenance_counts": {},
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_0898/sub_18A24",
+   "file_offset": 56868,
+   "opcodes": [],
+   "fixture": "cases/0de24.json",
+   "sha256": "5662d1bc414b649118dca3d0359299725871b2b7a053d41ff1f3835a10804386",
+   "cases": 1,
+   "complete_cases": 1,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 1
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1a0a/sub_2A153",
+   "file_offset": 128339,
+   "opcodes": [],
+   "fixture": "cases/1f553.json",
+   "sha256": "44002002ab6b895cf6a570b34979dbcc33a53dcd8f398a70428d6dc4f6881d05",
+   "cases": 1,
+   "complete_cases": 1,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 1
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1a0a/sub_2A356",
+   "file_offset": 128854,
+   "opcodes": [],
+   "fixture": "cases/1f756.json",
+   "sha256": "c4802e8ebe2965dbde0c91a6df9c607142fd8e1bf26ced60d35b86f2bf0ebd84",
+   "cases": 2,
+   "complete_cases": 2,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 2
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1a0a/sub_2C6BE",
+   "file_offset": 137918,
+   "opcodes": [],
+   "fixture": "cases/21abe.json",
+   "sha256": "c11eebe2b1bb615d20bafc8e165643f394ec302f804c73047618d4fef3a2543d",
+   "cases": 1,
+   "complete_cases": 1,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 1
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "ovl_173/sub_74BA7",
+   "file_offset": 440343,
+   "opcodes": [],
+   "fixture": "cases/6b817.json",
+   "sha256": "4d04fa9749b8a6eb4cf07c261e58bece19c5ee47e4772628a2a65f53d7e4350d",
+   "cases": 2,
+   "complete_cases": 2,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "installed_script": 2
+   },
+   "status": "coverage gap"
+  }
+ ]
+}

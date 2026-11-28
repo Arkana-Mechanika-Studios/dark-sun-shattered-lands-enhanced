@@ -1,0 +1,37 @@
+{
+ "schema": "dsun.world-scene-index.v1",
+ "cases": [
+  {
+   "file": "party-gate-click.json",
+   "sha256": "924818f213407f1b7f2d06baed56a2e54e0e926f45b61d097c5841c7362b6428",
+   "schema": "dsun.world-pixels.v1",
+   "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+   "frames": 0,
+   "controlled": false
+  },
+  {
+   "file": "party-npc-click.json",
+   "sha256": "af73cd48b07622d80a2118cab8dd1cc471d193fe719d66883fb6c0f958dd858e",
+   "schema": "dsun.world-pixels.v1",
+   "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+   "frames": 0,
+   "controlled": false
+  },
+  {
+   "file": "party-open-ground.json",
+   "sha256": "1ce7d15ec63e1653b8c5c5138d0f59e9e469dc2b7a2b264f99b4570f8b3a45b4",
+   "schema": "dsun.world-pixels.v1",
+   "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+   "frames": 0,
+   "controlled": false
+  },
+  {
+   "file": "region02-after-load.json",
+   "sha256": "7c1ccd3116109d087f42394a2a24441a8e9bf821484821bb5a2c028fb6f3cf91",
+   "schema": "dsun.world-pixels.v1",
+   "save_sha256": "a2bbd293d2b74f9282af9b377775a313780c76465637f8498ab904f32bcc2819",
+   "frames": 0,
+   "controlled": false
+  }
+ ]
+}

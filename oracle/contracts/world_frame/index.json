@@ -1,0 +1,170 @@
+{
+ "schema": "dsun.object-world-fixture-index.v1",
+ "original_exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "script_archive_sha256": "405fdadcf703b9ac15d05735e0a74cb41419e9178c6aced9f02538314dd6eb04",
+ "values_sha256": "5ce8c284fcd023f2b15260d695554c0e05a33d7c9ac6345c23cbd62fe4cefa0c",
+ "reachability_sha256": "73bda824930b8984caef7945675a5ed1015563fb58f728cae1ac0b629d497781",
+ "functions": [
+  {
+   "function": "seg_1587/sub_26FC4",
+   "file_offset": 115652,
+   "opcodes": [],
+   "fixture": "cases/1c3c4.json",
+   "sha256": "6994a5c0c946779badeea09478df7a809f292b4d32ee2202f5e920924cc85c99",
+   "cases": 0,
+   "complete_cases": 0,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {},
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1587/sub_273B3",
+   "file_offset": 116659,
+   "opcodes": [],
+   "fixture": "cases/1c7b3.json",
+   "sha256": "8325b74ed87328a2311fbc57cfb8208ab105e8e0f811416bb37098db7258ec59",
+   "cases": 3,
+   "complete_cases": 3,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [
+    "Entry lacks the full observed VM boundary: engine_slice_3fc7b; recapture with the current runtime"
+   ],
+   "provenance_counts": {
+    "input_exploration": 3
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1587/sub_27661",
+   "file_offset": 117345,
+   "opcodes": [],
+   "fixture": "cases/1ca61.json",
+   "sha256": "e6262a8413bf830248277ede770e6ea95397ea12eb43ec7982e6649c75401c3d",
+   "cases": 0,
+   "complete_cases": 0,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [
+    "Function projection exceeds cap",
+    "Function projection exceeds cap",
+    "Truncated actor construction read/effect trace",
+    "Entry lacks the full observed VM boundary: engine_slice_11904; recapture with the current runtime",
+    "Truncated actor construction read/effect trace",
+    "Function projection exceeds cap"
+   ],
+   "provenance_counts": {},
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_191f/sub_294E4",
+   "file_offset": 125156,
+   "opcodes": [],
+   "fixture": "cases/1e8e4.json",
+   "sha256": "b2d2ca47d4bb4a065a624d830e421afc5ca586e48c98bb0ee1f75ca8decd0dbb",
+   "cases": 0,
+   "complete_cases": 0,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [
+    "Function projection exceeds cap",
+    "Function projection exceeds cap",
+    "Function projection exceeds cap",
+    "Function projection exceeds cap",
+    "Function projection exceeds cap",
+    "Function projection exceeds cap"
+   ],
+   "provenance_counts": {},
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1a0a/sub_2B2BD",
+   "file_offset": 132797,
+   "opcodes": [],
+   "fixture": "cases/206bd.json",
+   "sha256": "16a62c3b2e06938731c934db555fb1bda2b5b3940516f679f8f9e3b171b6a838",
+   "cases": 0,
+   "complete_cases": 0,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {},
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1df3/sub_2FB1F",
+   "file_offset": 151327,
+   "opcodes": [],
+   "fixture": "cases/24f1f.json",
+   "sha256": "6c9fa3fe26d0e5c4afb81d03a719c8073a8f26cbd4610321c307587028f90fd8",
+   "cases": 3,
+   "complete_cases": 3,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "input_exploration": 3
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1df3/sub_3060C",
+   "file_offset": 154124,
+   "opcodes": [],
+   "fixture": "cases/25a0c.json",
+   "sha256": "3f69c236a9bbf7b71d0125a28a725d2d6aa6aa35fb3e300fb929f1e54bce8273",
+   "cases": 3,
+   "complete_cases": 3,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {
+    "input_exploration": 3
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1df3/sub_306DC",
+   "file_offset": 154332,
+   "opcodes": [],
+   "fixture": "cases/25adc.json",
+   "sha256": "e91d6ac9546fb33d08fb45232f7bf220d55ebcfae58d8cf38917a3d8dc2b04e7",
+   "cases": 3,
+   "complete_cases": 3,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [
+    "Entry lacks the full observed VM boundary: audio_0001; recapture with the current runtime"
+   ],
+   "provenance_counts": {
+    "input_exploration": 3
+   },
+   "status": "coverage gap"
+  },
+  {
+   "function": "seg_1df3/sub_30752",
+   "file_offset": 154450,
+   "opcodes": [],
+   "fixture": "cases/25b52.json",
+   "sha256": "e611becc12e306652da8cf153b028444312a18214f97bc899e67c374147cc229",
+   "cases": 0,
+   "complete_cases": 0,
+   "target": 20,
+   "controlled_argument_cases": 0,
+   "rejected_non_instruction_entries": [],
+   "rejected_unobserved_entries": [],
+   "provenance_counts": {},
+   "status": "coverage gap"
+  }
+ ]
+}

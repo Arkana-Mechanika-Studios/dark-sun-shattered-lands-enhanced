@@ -1,0 +1,22 @@
+{
+ "schema": "dsun.original-case-erratum.v1",
+ "packet": "sheet-io.json",
+ "packet_sha256": "3f6dd8297f9cbf944820d3e16ab66d99f1c7f500f059a3e4fff1ed02bce5c9f2",
+ "withdrawn_input_profiles": [
+  "ability-rows-0",
+  "ability-rows-1",
+  "ability-rows-2",
+  "ability-rows-3"
+ ],
+ "file_offset": 414056,
+ "argument_words": 0,
+ "global_bindings": {
+  "character": 4508,
+  "combat": 4512,
+  "window": 4516,
+  "x": 3938,
+  "y": 3940
+ },
+ "scope": "These four calls returned, but their claimed explicit combat inputs were ignored. They do not verify the claimed ability profile; all other packet entries are unaffected.",
+ "replacement": "verification-followup.json"
+}

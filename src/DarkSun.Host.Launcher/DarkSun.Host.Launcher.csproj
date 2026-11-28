@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- "DarkSun Launcher.exe": a small Windows program beside DarkSun.exe in the release that opens the launcher (the settings
+       screen); its Play starts the game. It only starts DarkSun.exe with the launcher switch, so it is built for the .NET Framework
+       every Windows 10 and 11 has (a few kilobytes, instead of a second copy of the .NET runtime). Linux gets the shell script
+       linux/DarkSun-Launcher instead. Both are put beside the program by its publish (DarkSun.Host.Sdl.csproj). -->
+  <PropertyGroup>
+    <TargetFramework>net462</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>DarkSun Launcher</AssemblyName>
+    <RootNamespace>DarkSun.Host.Launcher</RootNamespace>
+    <Product>Dark Sun Shattered Lands Enhanced</Product>
+    <AssemblyTitle>Dark Sun Shattered Lands Enhanced launcher</AssemblyTitle>
+    <Company>Arkana Mechanika Studios</Company>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+</Project>

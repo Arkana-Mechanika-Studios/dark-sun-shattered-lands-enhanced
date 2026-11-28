@@ -1,0 +1,711 @@
+{
+ "schema": "dsun.power-types.v1",
+ "exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "functions": [
+  {
+   "name": "idle_pump",
+   "file_offset": 117345,
+   "size": 402,
+   "sha256": "39823619ec330ecf43538454838b4eb4f251db98e45b1a474a091b505e39b8bc",
+   "argument_words": 0,
+   "function": "seg_1587/sub_27661",
+   "address_kind": "res"
+  },
+  {
+   "name": "active_actor_update",
+   "file_offset": 116659,
+   "size": 686,
+   "sha256": "48c813126fab8d5af0c03cf132cfa101055a2bce27e3405cafa96a1b08378d94",
+   "argument_words": 0,
+   "function": "seg_1587/sub_273B3",
+   "address_kind": "res"
+  },
+  {
+   "name": "combat_actor_update",
+   "file_offset": 114614,
+   "size": 1038,
+   "sha256": "9304ff27632872d83d27666afd55e0486d3f8fd46885ae75b527bd61835c218a",
+   "argument_words": 1,
+   "function": "seg_1587/sub_26BB6",
+   "address_kind": "res"
+  },
+  {
+   "name": "attack_dispatch",
+   "file_offset": 122866,
+   "size": 308,
+   "sha256": "3d653093c6cea586b7ae289c617f874dd07cb2657277081a6408d14e74455450",
+   "argument_words": 3,
+   "function": "seg_1587/sub_28BF2",
+   "address_kind": "res"
+  },
+  {
+   "name": "order_arrival_check",
+   "file_offset": 140425,
+   "size": 218,
+   "sha256": "a8b0d53b70902fe36b691a14825a052977c072d45a60e870813f5fbd499a0764",
+   "argument_words": 1,
+   "function": "seg_1a0a/sub_2D089",
+   "address_kind": "res"
+  },
+  {
+   "name": "world_request",
+   "file_offset": 524080,
+   "size": 375,
+   "sha256": "75ca99f76aca4e1c2108061581564cd6a2949e1eccd9af1d8dd6ab4b1c7d0602",
+   "argument_words": 6,
+   "function": "ovl_189/sub_87B70",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "story_fight_start",
+   "file_offset": 528153,
+   "size": 451,
+   "sha256": "118bfc3958910aa426d8de1f315ac1671d0deebf02eeb341c57dff616265e713",
+   "argument_words": 0,
+   "function": "ovl_189/sub_88B59",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "story_fight_cleanup",
+   "file_offset": 528604,
+   "size": 233,
+   "sha256": "2974847307a91cf6a540e778d5b750226cd43c7a63b62be3b97c281804b91fdb",
+   "argument_words": 0,
+   "function": "ovl_189/sub_88D1C",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "world_prepare_combat",
+   "file_offset": 435899,
+   "size": 69,
+   "sha256": "29d5245306934612799c6a5fe79caeb69d0569ed3673d57458a5d54be0e14143",
+   "argument_words": 2,
+   "function": "ovl_173/sub_73A4B",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "world_can_start_combat",
+   "file_offset": 365791,
+   "size": 229,
+   "sha256": "a6f80bccb3c7252de185660f06832eba664539d3befe06c5e176adb9a67a7453",
+   "argument_words": 0,
+   "function": "ovl_156/sub_63AFF",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "combat_driver",
+   "file_offset": 356711,
+   "size": 531,
+   "sha256": "f688870049c185d6b5bc9f97d91c16c02a761e271d85d736b950edea166d7b77",
+   "argument_words": 2,
+   "function": "ovl_156/sub_61787",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "combat_round_start",
+   "file_offset": 357396,
+   "size": 598,
+   "sha256": "2c48f148cda6cb065d8a867a8109336647aedc9acaf19b4bb55ac3e12925a3fa",
+   "argument_words": 0,
+   "function": "ovl_156/sub_61A34",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "combat_select_actor",
+   "file_offset": 358006,
+   "size": 398,
+   "sha256": "000759ced17546339a50ba7307abea2a99c24d7f74e4b3f06d9897df73a2e0e8",
+   "argument_words": 1,
+   "function": "ovl_156/sub_61C96",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "combat_encounter_start",
+   "file_offset": 357250,
+   "size": 146,
+   "sha256": "7b4bf8638a9ad43b810d29eac4c839cc3d81045889382ae85c2e8d3c3eeb00be",
+   "argument_words": 1,
+   "function": "ovl_156/sub_619A2",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "combat_target_draw",
+   "file_offset": 540747,
+   "size": 1046,
+   "sha256": "ccf715b35f49f9f0901fc62c26ac64800627b766be1e9bdbe79fac927791b995",
+   "argument_words": 3,
+   "function": "ovl_194/sub_8B8CB",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "combat_target_begin",
+   "file_offset": 541809,
+   "size": 116,
+   "sha256": "6e00ec0f7bf01acc0dc744341ed4698d3f747f5ab27a83b8b121efd28051b2a8",
+   "argument_words": 5,
+   "function": "ovl_194/sub_8BCF1",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "combat_target_commit",
+   "file_offset": 540576,
+   "size": 155,
+   "sha256": "5450f5b61308574a49df53e6202fe00c8f0aac49963f1543c867f5da98b52931",
+   "argument_words": 2,
+   "function": "ovl_194/sub_8B820",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "combat_target_execute",
+   "file_offset": 542151,
+   "size": 120,
+   "sha256": "8be55fac59b85c0343cdc589b6f4d739aa73d1d9a3f6f08b1209ec7a80eecadb",
+   "argument_words": 0,
+   "function": "ovl_194/sub_8BE47",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "psionic_can_start",
+   "file_offset": 379408,
+   "size": 188,
+   "sha256": "86f58ebb53c74915b98491699f44b0ff32180df4b01a5d0604a1b3c0894bf3f1",
+   "argument_words": 2,
+   "function": "ovl_159/sub_66AE0",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "spell_caster_level",
+   "file_offset": 531222,
+   "size": 247,
+   "sha256": "7b808124422f4bf5a155ea7eb41e1cf1a8268ee001b5be9e6f13712d01d5d32f",
+   "argument_words": 2,
+   "function": "ovl_191/sub_89636",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "object_write_field",
+   "file_offset": 55178,
+   "size": 225,
+   "sha256": "72bd5f664805d663af4dd159ddcebb30a917793e30a1eb484247c78346fe61eb",
+   "argument_words": 4,
+   "function": "seg_0826/sub_1838A",
+   "address_kind": "res"
+  },
+  {
+   "name": "combat_action_mark",
+   "file_offset": 365142,
+   "size": 92,
+   "sha256": "abe4cf341c1f76e58b8d38c9be95a6d0da1bd3ca322841cdda5ea7f39d484dd8",
+   "argument_words": 2,
+   "function": "ovl_156/sub_63876",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "attack_resolve",
+   "file_offset": 360473,
+   "size": 1409,
+   "sha256": "048390cf423e2dce52dd48baa127527aef510ace72a72ca8bbf46c997fdbdb6e",
+   "argument_words": 5,
+   "function": "ovl_156/sub_62639",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "apply_damage",
+   "file_offset": 361882,
+   "size": 469,
+   "sha256": "e3cccd471ad0d562b34fbbb1348420707ac66485b272f46c7ba42eff0f8dafdf",
+   "argument_words": 2,
+   "function": "ovl_156/sub_62BBA",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "death_enqueue",
+   "file_offset": 362351,
+   "size": 50,
+   "sha256": "8b9859d072cf645724b4cb09f8dee9ec25b3d08787b53bb10ff6764af53aad16",
+   "argument_words": 1,
+   "function": "ovl_156/sub_62D8F",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "death_drain",
+   "file_offset": 362401,
+   "size": 125,
+   "sha256": "50f75a4b3858cd0473d4286051d6afd691f253abc8a29914f221dc0ed76073f8",
+   "argument_words": 0,
+   "function": "ovl_156/sub_62DC1",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "world_cursor_action",
+   "file_offset": 111432,
+   "size": 1164,
+   "sha256": "70d81f5438a165dc8363de0ff2ccd7a7d92bc0c12c0cbda5da0d774cc7ddc9b4",
+   "argument_words": 12,
+   "function": "seg_1587/sub_25F48",
+   "address_kind": "res"
+  },
+  {
+   "name": "gui_poll_message",
+   "file_offset": 176245,
+   "size": 601,
+   "sha256": "56d8ceec77007b0a76d6b048e50401072af35bc0be0ae2a7debb1d136c9d23c8",
+   "argument_words": 4,
+   "function": "seg_2531/sub_35C75",
+   "address_kind": "res"
+  },
+  {
+   "name": "gui_dispatch_message",
+   "file_offset": 175639,
+   "size": 51,
+   "sha256": "6ec51de140c5e72666457bf5083394951d68bfb948ab5cc92df0210c1c46d1d6",
+   "argument_words": 12,
+   "function": "seg_2531/sub_35A17",
+   "address_kind": "res"
+  },
+  {
+   "name": "issue_order",
+   "file_offset": 129130,
+   "size": 274,
+   "sha256": "793126b790cc79fd6ea3f7274cf149d280853897392c49d58be6e7e9492b4ab2",
+   "argument_words": 4,
+   "function": "seg_1a0a/sub_2A46A",
+   "address_kind": "res"
+  },
+  {
+   "name": "actor_place_xy",
+   "file_offset": 158275,
+   "size": 242,
+   "sha256": "eb94386732941d695fb109732f6a8fc95bd5751757762c843f4da8a7eacdd49d",
+   "argument_words": 3,
+   "function": "seg_1df3/sub_31643",
+   "address_kind": "res"
+  },
+  {
+   "name": "idle_script_dispatch",
+   "file_offset": 134455,
+   "size": 125,
+   "sha256": "18f526c605aa85d5198b027b3639432a52a1fdd48ecd9c0373d6d7485daca995",
+   "argument_words": 1,
+   "function": "seg_1a0a/sub_2B937",
+   "address_kind": "res"
+  },
+  {
+   "name": "visibility_script_dispatch",
+   "file_offset": 134580,
+   "size": 281,
+   "sha256": "526d85cab41b5d49cec8c4537e6a575f859e9970ff4c8f4323d6a28de7160f6e",
+   "argument_words": 1,
+   "function": "seg_1a0a/sub_2B9B4",
+   "address_kind": "res"
+  },
+  {
+   "name": "power_apply",
+   "file_offset": 494504,
+   "size": 113,
+   "sha256": "9e4fde1a1eef626da6c9d30396d75f38749379e167ab2bcec0d67167a100142c",
+   "argument_words": 13,
+   "function": "ovl_183/sub_80F98",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "power_engine",
+   "file_offset": 494617,
+   "size": 993,
+   "sha256": "dfe1fac28036294dee7bdbddb0a5b2745d2a701b27b343a41b9f223423b2ac35",
+   "argument_words": 13,
+   "function": "ovl_183/sub_81009",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "power_queue_drain",
+   "file_offset": 495610,
+   "size": 216,
+   "sha256": "7d4820c0be7293bc5071b848b417baeffd907cba54bfa2c3cc6acb12c048a5a4",
+   "argument_words": 0,
+   "function": "ovl_183/sub_813EA",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "cast_dispatch",
+   "file_offset": 488101,
+   "size": 145,
+   "sha256": "c94fbbd2524c4e970dc09636f00bcf6e9b7add2b965e5068b57a1bfc52002764",
+   "argument_words": 12,
+   "function": "ovl_179/sub_7F9F5",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "cast_direct",
+   "file_offset": 479456,
+   "size": 59,
+   "sha256": "f3733e05e303b8cdffc244d3593d10eb3b479ec59fc1a1bfddcbb214a31c4037",
+   "argument_words": 11,
+   "function": "ovl_179/sub_7D830",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "cast_direct_body",
+   "file_offset": 479515,
+   "size": 1420,
+   "sha256": "424cc47926d47df61a0f9cb2410169890480ae7c592d1ccfebf78403e8518319",
+   "argument_words": 11,
+   "function": "ovl_179/sub_7D86B",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "effect_level_sum",
+   "file_offset": 485260,
+   "size": 119,
+   "sha256": "fff31ac85a555efddd55449f72d71908d77909a897f7262cd59d4f183aad4958",
+   "argument_words": 2,
+   "function": "ovl_179/sub_7EEDC",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "effect_consume_kind",
+   "file_offset": 485379,
+   "size": 255,
+   "sha256": "b83e73b08ee93067645dbb568f137393c6e66a2ab1c1adb051d6ff53899dedb1",
+   "argument_words": 2,
+   "function": "ovl_179/sub_7EF53",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "power_heal",
+   "file_offset": 506909,
+   "size": 197,
+   "sha256": "047f294af0c14ef8450802a8a0f9dcc78509d893d889cc67ac0aa316d4ff637e",
+   "argument_words": 2,
+   "function": "ovl_183/sub_8400D",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "request_rest_spell",
+   "file_offset": 526754,
+   "size": 85,
+   "sha256": "cd97523ded9bf16bcfcc422394ea1d4e82545ade4e560cd186cf37680ac0129d",
+   "argument_words": 4,
+   "function": "ovl_189/sub_885E2",
+   "address_kind": "ovl"
+  },
+  {
+   "name": "physical_blow",
+   "file_offset": 362554,
+   "size": 1048,
+   "sha256": "790ec0447a642d0913d1e7179408ff1956bbd0ef5f2cdf6bc20518d0de9eb7a4",
+   "argument_words": 14,
+   "function": "ovl_156/sub_62E5A",
+   "address_kind": "ovl"
+  }
+ ],
+ "base_projection": "combat/types.json",
+ "descriptors": {
+  "image_segment": 15540,
+  "offset": 48,
+  "stride": 32,
+  "count": 196,
+  "selection": "Only descriptor indices used by the published recipe or observed native calls are retained",
+  "fields": [
+   {
+    "offset": 1,
+    "name": "range_base",
+    "type": "i16"
+   },
+   {
+    "offset": 3,
+    "name": "range_step",
+    "type": "u8"
+   },
+   {
+    "offset": 7,
+    "name": "field_07",
+    "type": "i16"
+   },
+   {
+    "offset": 9,
+    "name": "reach_base",
+    "type": "i16"
+   },
+   {
+    "offset": 11,
+    "name": "reach_step",
+    "type": "u8"
+   },
+   {
+    "offset": 12,
+    "name": "target_kind",
+    "type": "u8"
+   },
+   {
+    "offset": 13,
+    "name": "field_0d",
+    "type": "i16"
+   },
+   {
+    "offset": 16,
+    "name": "field_10",
+    "type": "i8"
+   },
+   {
+    "offset": 17,
+    "name": "flags_11",
+    "type": "u16"
+   },
+   {
+    "offset": 20,
+    "name": "field_14",
+    "type": "i16"
+   },
+   {
+    "offset": 22,
+    "name": "field_16",
+    "type": "i8"
+   },
+   {
+    "offset": 23,
+    "name": "reach_condition",
+    "type": "u8"
+   },
+   {
+    "offset": 25,
+    "name": "field_19",
+    "type": "i8"
+   },
+   {
+    "offset": 26,
+    "name": "damage_mask",
+    "type": "u16"
+   },
+   {
+    "offset": 31,
+    "name": "saving_throw",
+    "type": "u8"
+   }
+  ]
+ },
+ "party_power_flags": {
+  "image_segment": 14320,
+  "offset": 119,
+  "rows": 4,
+  "stride": 34,
+  "type": "u8"
+ },
+ "characters": {
+  "optional": true,
+  "pointer_segment": 17238,
+  "pointer_offset": 5729,
+  "stride": 71,
+  "selection": "Rows referenced by live combatants",
+  "fields": [
+   {
+    "offset": 8,
+    "name": "base_hit_points",
+    "type": "i16"
+   },
+   {
+    "offset": 12,
+    "name": "base_psionic_points",
+    "type": "i16"
+   },
+   {
+    "offset": 18,
+    "name": "legal_classes",
+    "type": "u16"
+   },
+   {
+    "offset": 24,
+    "name": "field_18",
+    "type": "i8"
+   },
+   {
+    "offset": 41,
+    "name": "magic_resistance",
+    "type": "i8"
+   },
+   {
+    "offset": 60,
+    "name": "allegiance",
+    "type": "u8"
+   },
+   {
+    "offset": 62,
+    "name": "spell_group",
+    "type": "u8"
+   },
+   {
+    "offset": 70,
+    "name": "psionic_group",
+    "type": "u8"
+   },
+   {
+    "offset": 27,
+    "name": "byte_1b",
+    "type": "i8"
+   },
+   {
+    "offset": 28,
+    "name": "byte_1c",
+    "type": "i8"
+   },
+   {
+    "offset": 29,
+    "name": "byte_1d",
+    "type": "i8"
+   },
+   {
+    "offset": 30,
+    "name": "byte_1e",
+    "type": "i8"
+   },
+   {
+    "offset": 31,
+    "name": "byte_1f",
+    "type": "i8"
+   },
+   {
+    "offset": 32,
+    "name": "byte_20",
+    "type": "i8"
+   },
+   {
+    "offset": 33,
+    "name": "byte_21",
+    "type": "i8"
+   },
+   {
+    "offset": 34,
+    "name": "byte_22",
+    "type": "i8"
+   },
+   {
+    "offset": 35,
+    "name": "byte_23",
+    "type": "i8"
+   },
+   {
+    "offset": 36,
+    "name": "byte_24",
+    "type": "i8"
+   },
+   {
+    "offset": 37,
+    "name": "byte_25",
+    "type": "i8"
+   },
+   {
+    "offset": 38,
+    "name": "byte_26",
+    "type": "i8"
+   },
+   {
+    "offset": 54,
+    "name": "byte_36",
+    "type": "i8"
+   },
+   {
+    "offset": 55,
+    "name": "byte_37",
+    "type": "i8"
+   },
+   {
+    "offset": 56,
+    "name": "byte_38",
+    "type": "i8"
+   },
+   {
+    "offset": 57,
+    "name": "byte_39",
+    "type": "i8"
+   },
+   {
+    "offset": 58,
+    "name": "byte_3a",
+    "type": "i8"
+   },
+   {
+    "offset": 59,
+    "name": "byte_3b",
+    "type": "i8"
+   }
+  ],
+  "optional_fields": [
+   {
+    "offset": 10,
+    "name": "maximum_hit_points",
+    "type": "i16",
+    "case_flag": "character_maximum_hp"
+   }
+  ]
+ },
+ "power_queue": {
+  "image_segment": 15935,
+  "offset": 0,
+  "stride": 14,
+  "count": 6,
+  "tag_offset": 84,
+  "tag_type": "i16",
+  "depth_segment": 17238,
+  "depth_offset": 7796,
+  "depth_type": "i8",
+  "fields": [
+   {
+    "offset": 0,
+    "name": "word_00",
+    "type": "i16"
+   },
+   {
+    "offset": 2,
+    "name": "word_02",
+    "type": "i16"
+   },
+   {
+    "offset": 4,
+    "name": "word_04",
+    "type": "i16"
+   },
+   {
+    "offset": 6,
+    "name": "word_06",
+    "type": "i16"
+   },
+   {
+    "offset": 8,
+    "name": "word_08",
+    "type": "i16"
+   },
+   {
+    "offset": 10,
+    "name": "word_0a",
+    "type": "i16"
+   },
+   {
+    "offset": 12,
+    "name": "byte_0c",
+    "type": "u8"
+   },
+   {
+    "offset": 13,
+    "name": "byte_0d",
+    "type": "u8"
+   }
+  ]
+ },
+ "state_hash": "SHA256 canonical UTF-8 JSON, sorted keys, comma/colon separators",
+ "state_encoding": "First checkpoint full; following combat record rows merge by index, all other fields replace",
+ "core_abi": [
+  "target",
+  "source",
+  "descriptor",
+  "argument_6",
+  "damage_offset",
+  "damage_segment",
+  "argument_12",
+  "argument_14_low_byte",
+  "argument_16",
+  "argument_18",
+  "argument_20_low_byte",
+  "argument_22_low_byte",
+  "argument_24_low_byte"
+ ]
+}

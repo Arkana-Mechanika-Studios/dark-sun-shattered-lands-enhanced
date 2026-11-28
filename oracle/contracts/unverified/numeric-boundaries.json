@@ -1,0 +1,8351 @@
+{
+ "archives": {
+  "BACKSAVE.GFF": "af5bb8e040de76ec795ffe7ab0bd2966a900de8e2c94c1250c5c49587935c7bb",
+  "CHARSAVE.GFF": "e407cc159a8a3de9913d89f3bd9e433548650a1d89c64e4ecb24a57a84945ba4",
+  "CINE.GFF": "353162f7ca6ff390300243eb8efbc04f72302c7b0765a28b3b704627464a9c97",
+  "DARKSAVE.GFF": "b0f2d474a62a541c5adb05e272d25dba7a539cd86f4507b67879cd00faa6c195",
+  "GM1.BNK": "843f012e7980e0a58722aa5c7a6e88b652f2f8d404834638cd994ca0869df5a8",
+  "GM2.BNK": "b4af656059a6afba5db2da972c3506ca08d899ca04c65389e0bec7aaf6536339",
+  "GPLDATA.GFF": "405fdadcf703b9ac15d05735e0a74cb41419e9178c6aced9f02538314dd6eb04",
+  "RESOURCE.GFF": "85d0afe53d40f6f1fa0285041531aeee153f170088826a87d1d3b976b5716179",
+  "RGN02.GFF": "fca4258a3fb6f6db81df95cf49c35852620354517ccbd2553dd590cd8eb0bc48",
+  "RGN03.GFF": "36e26d23fdcbdbff32170d4d9a652eab69bfe817b921d36e77a0aa9451d8c9b8",
+  "RGN04.GFF": "ddae048430ef1f3c41bf7853d44c5d50ea372a38bd735b5755816308efe3d15a",
+  "RGN05.GFF": "a45c6e43697f77227677c47cc75b96df7848a82d88e066d53c239870587ba747",
+  "RGN06.GFF": "ad6b388bbe616382878b7fac65f95174037179643e0d0a22c4b5fb1feb68dd68",
+  "RGN07.GFF": "bc7fc44d0319122529b46711123084eb9cd6d9204d2a61bfd1360d42adfa64a4",
+  "RGN08.GFF": "7ac06d472e2a9993d83c50e89de3a5c0eff03bf0542cc526516982eaa98ef378",
+  "RGN09.GFF": "2c2ed12dfc0a93bbcdde342c2d4461d44ab355eb847763ad905d25515a1b1238",
+  "RGN0A.GFF": "75762d8a6a3f32d69cbf6fd091920e83660526e26176c7d47a4942734ff961d1",
+  "RGN0B.GFF": "289ce600738c373c58dde4bc64370e3194bd52f018fb7b1329584cca0dcbc3ed",
+  "RGN0D.GFF": "05aba03712bc040bf962e8db0a04928723351354368f9517785dff7ac4075824",
+  "RGN0E.GFF": "25d9b258c5f23df5f50f0dec78b2c39ee1caba2b481295fc08a44f15e9e4e01e",
+  "RGN0F.GFF": "af238e6cc68eab92e7587620184ab8707fac8c9c78e6ef6d8035261ff0d7d60e",
+  "RGN12.GFF": "45824bbd1b1b964b8b0cd710b5d55575aaedb4430e2955c33c9b9b915b92f699",
+  "RGN14.GFF": "049ab2463e7372d3a6c0233a2138ca61c0851223087b0940426eec95bf039136",
+  "RGN1A.GFF": "bf6a6d88fd375aad7e42325a2a3e47997ffdcc48948548f7fc377c27d0e27bd1",
+  "RGN1B.GFF": "b382ff48d688ef75b3450929887dc424a849f7e738ab5db7a8ed6ba568dbe5f0",
+  "RGN1C.GFF": "48a5a139b2539e9cd3750959c7ade0e3ac69c5d0599cd2e80b1153d189905239",
+  "RGN1D.GFF": "4677f55a9bba12f5231b1e1dc5940967b36d32734ca7116f5492d40e81c3c099",
+  "RGN1E.GFF": "050bb7f41aa90cedf4fab1430bf5a58cdec40e5801571f7bf18c75a7dd585c7f",
+  "RGN1F.GFF": "c97cc0d9cb4b483ca76e0094f48c34e2823275ec229313838428a770b7be793b",
+  "RGN21.GFF": "6c8c60ed30e728392af5388ecae266a0160a5c32aa52fc659a2dd3df6a1c0cab",
+  "RGN22.GFF": "1328889d7bcced6fa51ec13952c374f3dcf62478782f37985177de702886fcfe",
+  "RGN23.GFF": "c7ccccd2eb1656df6bbf9c1b346428d17c3117bfcebf52dc5815139ec8bf271a",
+  "RGN26.GFF": "150c2ec11af635f19012419bd6212fe96717e784f89917516b766533a8f3768b",
+  "RGN27.GFF": "ee4624689eca719a736110be105c2c1bd21ed8050566474cf842661071a3bbe3",
+  "RGN28.GFF": "bc854e894c501b112a90f7eb78c3ccb130843d046081f3b0781d2911f214cc7a",
+  "RGN29.GFF": "b129ce9b6b7d0aa580f149214973a0bdca3534afa077e9e232f000903933790d",
+  "RGN2A.GFF": "2844212028b83accf00e84ed1398ef7a730f1db5709edb9575c2434b96ed3990",
+  "RGN2B.GFF": "93a124201959f8c6bc6cf7e7f72d0e53bcc30d07c365df32335824d25f5ffd7c",
+  "RGN2C.GFF": "bedf6c5a7d60a7a6b0d4e525bd51b804063301afee96078b729749d435b6119a",
+  "RGN2D.GFF": "33fe54dade1c97922f76e564610c1cd9a294ae2f3f76471ae057bbf1f2a26462",
+  "RGNFF.GFF": "6b3bd23b196848473f7c8b4a34050bb7bf36442cec3ebac60acc52992a923a55",
+  "SEGOBJEX.GFF": "8e9fd18debaa6389621dc72586c63465b88f40234637fd461a3ac84f911397ce",
+  "SOUND.CFG": "e529ba2cf33a4d9805eb5231d59d13c4fbe60c9fb55bd1d8c9baa274de084870",
+  "STDPATCH.AD": "c1999d9b247c960d62ca562aea5854fafe4efcdc0bc55fdbd4427854ed4125bd"
+ },
+ "backlog_sha256": "696505ed6734beec0d64fd901e0dabab189728ebde2043dc5763548963747cfc",
+ "cases": [
+  {
+   "after": {
+    "rectangle": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "rectangle": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201513,
+   "id": "zero-0",
+   "inputs": {
+    "rectangle": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 200980,
+   "id": "clear-0",
+   "inputs": {
+    "rectangle": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "source": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201091,
+   "id": "copy-0",
+   "inputs": {
+    "rectangle": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-0-0",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-0-1",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-0-2",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-0-3",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-0-4",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "rectangle": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "rectangle": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201513,
+   "id": "zero-1",
+   "inputs": {
+    "rectangle": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 200980,
+   "id": "clear-1",
+   "inputs": {
+    "rectangle": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "source": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201091,
+   "id": "copy-1",
+   "inputs": {
+    "rectangle": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-1-0",
+   "inputs": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-1-1",
+   "inputs": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-1-2",
+   "inputs": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "before": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-1-3",
+   "inputs": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-1-4",
+   "inputs": {
+    "first": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "rectangle": [
+     0,
+     -1,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "rectangle": [
+     0,
+     -1,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201513,
+   "id": "zero-2",
+   "inputs": {
+    "rectangle": [
+     0,
+     -1,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     -1,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 200980,
+   "id": "clear-2",
+   "inputs": {
+    "rectangle": [
+     0,
+     -1,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "source": [
+     0,
+     -1,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     -1,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201091,
+   "id": "copy-2",
+   "inputs": {
+    "rectangle": [
+     0,
+     -1,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     -1,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     -1,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-2-0",
+   "inputs": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     1,
+     -1,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-2-1",
+   "inputs": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     -1,
+     1,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     -1,
+     1,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-2-2",
+   "inputs": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     -1,
+     1,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     -1,
+     0,
+     1
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     -1,
+     0,
+     1
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-2-3",
+   "inputs": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     -1,
+     0,
+     1
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     -1,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     -1,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-2-4",
+   "inputs": {
+    "first": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "second": [
+     0,
+     -1,
+     0,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "rectangle": [
+     0,
+     0,
+     32767,
+     0
+    ]
+   },
+   "before": {
+    "rectangle": [
+     0,
+     0,
+     32767,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201513,
+   "id": "zero-3",
+   "inputs": {
+    "rectangle": [
+     0,
+     0,
+     32767,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     0,
+     32767,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 200980,
+   "id": "clear-3",
+   "inputs": {
+    "rectangle": [
+     0,
+     0,
+     32767,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "source": [
+     0,
+     0,
+     32767,
+     0
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     0,
+     32767,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201091,
+   "id": "copy-3",
+   "inputs": {
+    "rectangle": [
+     0,
+     0,
+     32767,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     32767,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     32767,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-3-0",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     1,
+     0,
+     32767,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     0,
+     1,
+     32767,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     0,
+     1,
+     32767,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-3-1",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     0,
+     1,
+     32767,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     -32768,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     -32768,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-3-2",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     -32768,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     32767,
+     1
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     32767,
+     1
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-3-3",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     32767,
+     1
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     32767,
+     0
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     32767,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-3-4",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     32767,
+     0
+    ],
+    "second": [
+     0,
+     0,
+     32767,
+     0
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "rectangle": [
+     0,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "before": {
+    "rectangle": [
+     0,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201513,
+   "id": "zero-4",
+   "inputs": {
+    "rectangle": [
+     0,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 200980,
+   "id": "clear-4",
+   "inputs": {
+    "rectangle": [
+     0,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "source": [
+     0,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201091,
+   "id": "copy-4",
+   "inputs": {
+    "rectangle": [
+     0,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     1,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     1,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-4-0",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     1,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     0,
+     1,
+     0,
+     -32768
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     0,
+     1,
+     0,
+     -32768
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-4-1",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     0,
+     1,
+     0,
+     -32768
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     0,
+     0,
+     1,
+     -32768
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     0,
+     0,
+     1,
+     -32768
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-4-2",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     0,
+     0,
+     1,
+     -32768
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     -32767
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     -32767
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-4-3",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     -32767
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-4-4",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     0,
+     -32768
+    ],
+    "second": [
+     0,
+     0,
+     0,
+     -32768
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "before": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201513,
+   "id": "zero-5",
+   "inputs": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 200980,
+   "id": "clear-5",
+   "inputs": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "source": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201091,
+   "id": "copy-5",
+   "inputs": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -6,
+     -9,
+     4,
+     11
+    ]
+   },
+   "before": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -6,
+     -9,
+     4,
+     11
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-5-0",
+   "inputs": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -6,
+     -9,
+     4,
+     11
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -7,
+     -8,
+     4,
+     11
+    ]
+   },
+   "before": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -7,
+     -8,
+     4,
+     11
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-5-1",
+   "inputs": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -7,
+     -8,
+     4,
+     11
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -7,
+     -9,
+     5,
+     11
+    ]
+   },
+   "before": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -7,
+     -9,
+     5,
+     11
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-5-2",
+   "inputs": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -7,
+     -9,
+     5,
+     11
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -7,
+     -9,
+     4,
+     12
+    ]
+   },
+   "before": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -7,
+     -9,
+     4,
+     12
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-5-3",
+   "inputs": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -7,
+     -9,
+     4,
+     12
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "before": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-5-4",
+   "inputs": {
+    "first": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "second": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "rectangle": [
+     10,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "before": {
+    "rectangle": [
+     10,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201513,
+   "id": "zero-6",
+   "inputs": {
+    "rectangle": [
+     10,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     10,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 200980,
+   "id": "clear-6",
+   "inputs": {
+    "rectangle": [
+     10,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "destination": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "source": [
+     10,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "before": {
+    "destination": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "source": [
+     10,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201091,
+   "id": "copy-6",
+   "inputs": {
+    "rectangle": [
+     10,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     11,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "before": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     11,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-6-0",
+   "inputs": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     11,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     10,
+     13,
+     -2,
+     -4
+    ]
+   },
+   "before": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     10,
+     13,
+     -2,
+     -4
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-6-1",
+   "inputs": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     10,
+     13,
+     -2,
+     -4
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     10,
+     12,
+     -1,
+     -4
+    ]
+   },
+   "before": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     10,
+     12,
+     -1,
+     -4
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-6-2",
+   "inputs": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     10,
+     12,
+     -1,
+     -4
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     10,
+     12,
+     -2,
+     -3
+    ]
+   },
+   "before": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     10,
+     12,
+     -2,
+     -3
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-6-3",
+   "inputs": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     10,
+     12,
+     -2,
+     -3
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     10,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "before": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     10,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201123,
+   "id": "equal-6-4",
+   "inputs": {
+    "first": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "second": [
+     10,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "before": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201241,
+   "id": "contains-0",
+   "inputs": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "x": -7,
+    "y": -9
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "before": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201241,
+   "id": "contains-1",
+   "inputs": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "x": 4,
+    "y": 11
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "before": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201241,
+   "id": "contains-2",
+   "inputs": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "x": 5,
+    "y": 11
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "before": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201241,
+   "id": "contains-3",
+   "inputs": {
+    "rectangle": [
+     -7,
+     -9,
+     4,
+     11
+    ],
+    "x": 4,
+    "y": 12
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "rectangle": [
+     10,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "before": {
+    "rectangle": [
+     10,
+     12,
+     -2,
+     -4
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201241,
+   "id": "contains-4",
+   "inputs": {
+    "rectangle": [
+     10,
+     12,
+     -2,
+     -4
+    ],
+    "x": 0,
+    "y": 0
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "rectangle": [
+     -32768,
+     -32768,
+     32767,
+     32767
+    ]
+   },
+   "before": {
+    "rectangle": [
+     -32768,
+     -32768,
+     32767,
+     32767
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201241,
+   "id": "contains-5",
+   "inputs": {
+    "rectangle": [
+     -32768,
+     -32768,
+     32767,
+     32767
+    ],
+    "x": -32768,
+    "y": 32767
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "rectangle": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "before": {
+    "rectangle": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 201241,
+   "id": "contains-6",
+   "inputs": {
+    "rectangle": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "x": 0,
+    "y": 0
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     4,
+     4
+    ],
+    "second": [
+     4,
+     4,
+     8,
+     8
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     4,
+     4
+    ],
+    "second": [
+     4,
+     4,
+     8,
+     8
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 190481,
+   "id": "overlaps-0",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     4,
+     4
+    ],
+    "second": [
+     4,
+     4,
+     8,
+     8
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     4,
+     4
+    ],
+    "second": [
+     5,
+     0,
+     8,
+     4
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     4,
+     4
+    ],
+    "second": [
+     5,
+     0,
+     8,
+     4
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 190481,
+   "id": "overlaps-1",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     4,
+     4
+    ],
+    "second": [
+     5,
+     0,
+     8,
+     4
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "first": [
+     0,
+     0,
+     4,
+     4
+    ],
+    "second": [
+     -2,
+     -2,
+     8,
+     8
+    ]
+   },
+   "before": {
+    "first": [
+     0,
+     0,
+     4,
+     4
+    ],
+    "second": [
+     -2,
+     -2,
+     8,
+     8
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 190481,
+   "id": "overlaps-2",
+   "inputs": {
+    "first": [
+     0,
+     0,
+     4,
+     4
+    ],
+    "second": [
+     -2,
+     -2,
+     8,
+     8
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "first": [
+     5,
+     5,
+     1,
+     1
+    ],
+    "second": [
+     0,
+     0,
+     6,
+     6
+    ]
+   },
+   "before": {
+    "first": [
+     5,
+     5,
+     1,
+     1
+    ],
+    "second": [
+     0,
+     0,
+     6,
+     6
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 190481,
+   "id": "overlaps-3",
+   "inputs": {
+    "first": [
+     5,
+     5,
+     1,
+     1
+    ],
+    "second": [
+     0,
+     0,
+     6,
+     6
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "first": [
+     5,
+     5,
+     1,
+     1
+    ],
+    "second": [
+     2,
+     2,
+     4,
+     4
+    ]
+   },
+   "before": {
+    "first": [
+     5,
+     5,
+     1,
+     1
+    ],
+    "second": [
+     2,
+     2,
+     4,
+     4
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 190481,
+   "id": "overlaps-4",
+   "inputs": {
+    "first": [
+     5,
+     5,
+     1,
+     1
+    ],
+    "second": [
+     2,
+     2,
+     4,
+     4
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "first": [
+     -32768,
+     0,
+     -1,
+     1
+    ],
+    "second": [
+     -1,
+     1,
+     32767,
+     2
+    ]
+   },
+   "before": {
+    "first": [
+     -32768,
+     0,
+     -1,
+     1
+    ],
+    "second": [
+     -1,
+     1,
+     32767,
+     2
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 190481,
+   "id": "overlaps-5",
+   "inputs": {
+    "first": [
+     -32768,
+     0,
+     -1,
+     1
+    ],
+    "second": [
+     -1,
+     1,
+     32767,
+     2
+    ]
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {
+    "x": 0,
+    "y": 0
+   },
+   "before": {
+    "x": 111,
+    "y": 222
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 190908,
+   "id": "snap-0-0",
+   "inputs": {
+    "x": 0,
+    "y": 0
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "x": 0,
+    "y": 8
+   },
+   "before": {
+    "x": 111,
+    "y": 222
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 190908,
+   "id": "snap-7-8",
+   "inputs": {
+    "x": 7,
+    "y": 8
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "x": 8,
+    "y": 8
+   },
+   "before": {
+    "x": 111,
+    "y": 222
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 190908,
+   "id": "snap-9-15",
+   "inputs": {
+    "x": 9,
+    "y": 15
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "x": -8,
+    "y": -8
+   },
+   "before": {
+    "x": 111,
+    "y": 222
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 190908,
+   "id": "snap--1--7",
+   "inputs": {
+    "x": -1,
+    "y": -7
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "x": -8,
+    "y": -16
+   },
+   "before": {
+    "x": 111,
+    "y": 222
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 190908,
+   "id": "snap--8--9",
+   "inputs": {
+    "x": -8,
+    "y": -9
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "x": 32760,
+    "y": -32768
+   },
+   "before": {
+    "x": 111,
+    "y": 222
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 190908,
+   "id": "snap-32767--32768",
+   "inputs": {
+    "x": 32767,
+    "y": -32768
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "colours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "before": {
+    "colours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174776,
+   "id": "colour--32768",
+   "inputs": {
+    "colour": -292,
+    "slot": -32768
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "colours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "before": {
+    "colours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174776,
+   "id": "colour--1",
+   "inputs": {
+    "colour": -292,
+    "slot": -1
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "colours": [
+     -292,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "before": {
+    "colours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174776,
+   "id": "colour-0",
+   "inputs": {
+    "colour": -292,
+    "slot": 0
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "colours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     -292
+    ]
+   },
+   "before": {
+    "colours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174776,
+   "id": "colour-9",
+   "inputs": {
+    "colour": -292,
+    "slot": 9
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "colours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "before": {
+    "colours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174776,
+   "id": "colour-10",
+   "inputs": {
+    "colour": -292,
+    "slot": 10
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "colours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "before": {
+    "colours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174776,
+   "id": "colour-32767",
+   "inputs": {
+    "colour": -292,
+    "slot": 32767
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "callback": 0
+   },
+   "before": {
+    "callback": 2271560481
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174890,
+   "id": "global_handler_set-0",
+   "inputs": {
+    "callback": 0
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "callback": 305419896
+   },
+   "before": {
+    "callback": 2271560481
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174890,
+   "id": "global_handler_set-305419896",
+   "inputs": {
+    "callback": 305419896
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "callback": 0
+   },
+   "before": {
+    "callback": 2271560481
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174914,
+   "id": "idle_callback_set-0",
+   "inputs": {
+    "callback": 0
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "callback": 305419896
+   },
+   "before": {
+    "callback": 2271560481
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174914,
+   "id": "idle_callback_set-305419896",
+   "inputs": {
+    "callback": 305419896
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "callback": 0
+   },
+   "before": {
+    "callback": 2271560481
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174938,
+   "id": "scene_callback_set-0",
+   "inputs": {
+    "callback": 0
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "callback": 305419896
+   },
+   "before": {
+    "callback": 2271560481
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174938,
+   "id": "scene_callback_set-305419896",
+   "inputs": {
+    "callback": 305419896
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "callback": 305419896
+   },
+   "before": {
+    "callback": 2271560481
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 180135,
+   "id": "window_message_callback_set-False",
+   "inputs": {
+    "callback": 305419896,
+    "window": "owned"
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "callback": 2271560481
+   },
+   "before": {
+    "callback": 2271560481
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 180135,
+   "id": "window_message_callback_set-True",
+   "inputs": {
+    "callback": 305419896,
+    "window": "null"
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "callback": 305419896
+   },
+   "before": {
+    "callback": 2271560481
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 180183,
+   "id": "window_after_callback_set-False",
+   "inputs": {
+    "callback": 305419896,
+    "window": "owned"
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "callback": 2271560481
+   },
+   "before": {
+    "callback": 2271560481
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 180183,
+   "id": "window_after_callback_set-True",
+   "inputs": {
+    "callback": 305419896,
+    "window": "null"
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "callback": 305419896
+   },
+   "before": {
+    "callback": 2271560481
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 180231,
+   "id": "window_before_callback_set-False",
+   "inputs": {
+    "callback": 305419896,
+    "window": "owned"
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "callback": 2271560481
+   },
+   "before": {
+    "callback": 2271560481
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 180231,
+   "id": "window_before_callback_set-True",
+   "inputs": {
+    "callback": 305419896,
+    "window": "null"
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "code": 0,
+    "message": "",
+    "output_code": 0,
+    "output_message": "case0"
+   },
+   "before": {
+    "code": 0,
+    "message": "case0",
+    "output_code": 123,
+    "output_message": ""
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174962,
+   "id": "error-take-0",
+   "inputs": {
+    "code": 0,
+    "message": "case0"
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "code": 0,
+    "message": "",
+    "output_code": 16,
+    "output_message": "AFPM 42"
+   },
+   "before": {
+    "code": 16,
+    "message": "AFPM 42",
+    "output_code": 123,
+    "output_message": ""
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174962,
+   "id": "error-take-16",
+   "inputs": {
+    "code": 16,
+    "message": "AFPM 42"
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "code": 0,
+    "message": "",
+    "output_code": -1,
+    "output_message": "negative"
+   },
+   "before": {
+    "code": -1,
+    "message": "negative",
+    "output_code": 123,
+    "output_message": ""
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 174962,
+   "id": "error-take--1",
+   "inputs": {
+    "code": -1,
+    "message": "negative"
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 197873,
+   "id": "control_rectangle-False",
+   "inputs": {
+    "id": 42,
+    "stored_rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "user_data": 2309737967
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 2309737967
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198134,
+   "id": "control_user_data_set-False",
+   "inputs": {
+    "id": 42,
+    "stored_rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "user_data": 2309737967
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198211,
+   "id": "status-False-0",
+   "inputs": {
+    "id": 42,
+    "mask": 61455,
+    "operation": 0,
+    "status": 42330
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 62815,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198211,
+   "id": "status-False-1",
+   "inputs": {
+    "id": 42,
+    "mask": 61455,
+    "operation": 1,
+    "status": 42330
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 1360,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198211,
+   "id": "status-False-2",
+   "inputs": {
+    "id": 42,
+    "mask": 61455,
+    "operation": 2,
+    "status": 42330
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 0,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198211,
+   "id": "status-False-3",
+   "inputs": {
+    "id": 42,
+    "mask": 61455,
+    "operation": 3,
+    "status": 42330
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198211,
+   "id": "status-False-4",
+   "inputs": {
+    "id": 42,
+    "mask": 61455,
+    "operation": 4,
+    "status": 42330
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198211,
+   "id": "status-False-65535",
+   "inputs": {
+    "id": 42,
+    "mask": 61455,
+    "operation": 65535,
+    "status": 42330
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "error_code": 16,
+    "output": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 197873,
+   "id": "control_rectangle-True",
+   "inputs": {
+    "id": 43,
+    "stored_rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "user_data": 2309737967
+   },
+   "returned": {
+    "abi": "i16",
+    "value": -1
+   }
+  },
+  {
+   "after": {
+    "error_code": 16,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198134,
+   "id": "control_user_data_set-True",
+   "inputs": {
+    "id": 43,
+    "stored_rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "user_data": 2309737967
+   },
+   "returned": {
+    "abi": "i16",
+    "value": -1
+   }
+  },
+  {
+   "after": {
+    "error_code": 16,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198211,
+   "id": "status-True-0",
+   "inputs": {
+    "id": 43,
+    "mask": 61455,
+    "operation": 0,
+    "status": 42330
+   },
+   "returned": {
+    "abi": "i16",
+    "value": -1
+   }
+  },
+  {
+   "after": {
+    "error_code": 16,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198211,
+   "id": "status-True-1",
+   "inputs": {
+    "id": 43,
+    "mask": 61455,
+    "operation": 1,
+    "status": 42330
+   },
+   "returned": {
+    "abi": "i16",
+    "value": -1
+   }
+  },
+  {
+   "after": {
+    "error_code": 16,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198211,
+   "id": "status-True-2",
+   "inputs": {
+    "id": 43,
+    "mask": 61455,
+    "operation": 2,
+    "status": 42330
+   },
+   "returned": {
+    "abi": "i16",
+    "value": -1
+   }
+  },
+  {
+   "after": {
+    "error_code": 16,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198211,
+   "id": "status-True-3",
+   "inputs": {
+    "id": 43,
+    "mask": 61455,
+    "operation": 3,
+    "status": 42330
+   },
+   "returned": {
+    "abi": "i16",
+    "value": -1
+   }
+  },
+  {
+   "after": {
+    "error_code": 16,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198211,
+   "id": "status-True-4",
+   "inputs": {
+    "id": 43,
+    "mask": 61455,
+    "operation": 4,
+    "status": 42330
+   },
+   "returned": {
+    "abi": "i16",
+    "value": -1
+   }
+  },
+  {
+   "after": {
+    "error_code": 16,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 198211,
+   "id": "status-True-65535",
+   "inputs": {
+    "id": 43,
+    "mask": 61455,
+    "operation": 65535,
+    "status": 42330
+   },
+   "returned": {
+    "abi": "i16",
+    "value": -1
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "flags": 0,
+    "state": 3
+   },
+   "before": {
+    "error_code": 0,
+    "flags": 0,
+    "state": -123
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 196326,
+   "id": "button-False-0",
+   "inputs": {
+    "flags": 0,
+    "missing": false
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "flags": 32768,
+    "state": 2
+   },
+   "before": {
+    "error_code": 0,
+    "flags": 32768,
+    "state": -123
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 196326,
+   "id": "button-False-32768",
+   "inputs": {
+    "flags": 32768,
+    "missing": false
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "flags": 65535,
+    "state": 2
+   },
+   "before": {
+    "error_code": 0,
+    "flags": 65535,
+    "state": -123
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 196326,
+   "id": "button-False-65535",
+   "inputs": {
+    "flags": 65535,
+    "missing": false
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "error_code": 16,
+    "flags": 0,
+    "state": -123
+   },
+   "before": {
+    "error_code": 0,
+    "flags": 0,
+    "state": -123
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 196326,
+   "id": "button-True-0",
+   "inputs": {
+    "flags": 0,
+    "missing": true
+   },
+   "returned": {
+    "abi": "i16",
+    "value": -1
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 455900,
+   "id": "cell-rectangle--32768",
+   "inputs": {
+    "cell": -32768,
+    "stored_rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 455900,
+   "id": "cell-rectangle--1",
+   "inputs": {
+    "cell": -1,
+    "stored_rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 455900,
+   "id": "cell-rectangle-0",
+   "inputs": {
+    "cell": 0,
+    "stored_rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 455900,
+   "id": "cell-rectangle-3",
+   "inputs": {
+    "cell": 3,
+    "stored_rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 455900,
+   "id": "cell-rectangle-4",
+   "inputs": {
+    "cell": 4,
+    "stored_rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {
+    "error_code": 0,
+    "output": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "before": {
+    "error_code": 0,
+    "output": [
+     101,
+     102,
+     103,
+     104
+    ],
+    "rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ],
+    "status": 42330,
+    "user_data": 305419896
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 455900,
+   "id": "cell-rectangle-20",
+   "inputs": {
+    "cell": 20,
+    "stored_rectangle": [
+     -5,
+     7,
+     19,
+     31
+    ]
+   },
+   "returned": {
+    "abi": "void"
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition--1",
+   "inputs": {
+    "condition": -1
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-0",
+   "inputs": {
+    "condition": 0
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-1",
+   "inputs": {
+    "condition": 1
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 65
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-2",
+   "inputs": {
+    "condition": 2
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 27
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-3",
+   "inputs": {
+    "condition": 3
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 64
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-4",
+   "inputs": {
+    "condition": 4
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 47
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-5",
+   "inputs": {
+    "condition": 5
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 41
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-6",
+   "inputs": {
+    "condition": 6
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 40
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-7",
+   "inputs": {
+    "condition": 7
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 25
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-8",
+   "inputs": {
+    "condition": 8
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 67
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-9",
+   "inputs": {
+    "condition": 9
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 24
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-10",
+   "inputs": {
+    "condition": 10
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 60
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-11",
+   "inputs": {
+    "condition": 11
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 54
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-12",
+   "inputs": {
+    "condition": 12
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 66
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-13",
+   "inputs": {
+    "condition": 13
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 56
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-14",
+   "inputs": {
+    "condition": 14
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 2
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-15",
+   "inputs": {
+    "condition": 15
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 1
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-16",
+   "inputs": {
+    "condition": 16
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 23
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-17",
+   "inputs": {
+    "condition": 17
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 57
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-18",
+   "inputs": {
+    "condition": 18
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 22
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-19",
+   "inputs": {
+    "condition": 19
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 55
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-20",
+   "inputs": {
+    "condition": 20
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 21
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-21",
+   "inputs": {
+    "condition": 21
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 20
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-22",
+   "inputs": {
+    "condition": 22
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 49
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-23",
+   "inputs": {
+    "condition": 23
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 50
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-24",
+   "inputs": {
+    "condition": 24
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 18
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-25",
+   "inputs": {
+    "condition": 25
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 17
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-26",
+   "inputs": {
+    "condition": 26
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 46
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-27",
+   "inputs": {
+    "condition": 27
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 45
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-28",
+   "inputs": {
+    "condition": 28
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 44
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-29",
+   "inputs": {
+    "condition": 29
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 43
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-30",
+   "inputs": {
+    "condition": 30
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 16
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-31",
+   "inputs": {
+    "condition": 31
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 53
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-32",
+   "inputs": {
+    "condition": 32
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 15
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-33",
+   "inputs": {
+    "condition": 33
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 62
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-34",
+   "inputs": {
+    "condition": 34
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 63
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-35",
+   "inputs": {
+    "condition": 35
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 68
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-36",
+   "inputs": {
+    "condition": 36
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 14
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-37",
+   "inputs": {
+    "condition": 37
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 13
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-38",
+   "inputs": {
+    "condition": 38
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 12
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-39",
+   "inputs": {
+    "condition": 39
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 11
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-40",
+   "inputs": {
+    "condition": 40
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 10
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-41",
+   "inputs": {
+    "condition": 41
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 9
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-42",
+   "inputs": {
+    "condition": 42
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 8
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-43",
+   "inputs": {
+    "condition": 43
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 7
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-44",
+   "inputs": {
+    "condition": 44
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 6
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-45",
+   "inputs": {
+    "condition": 45
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 52
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-46",
+   "inputs": {
+    "condition": 46
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 26
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-47",
+   "inputs": {
+    "condition": 47
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 58
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-48",
+   "inputs": {
+    "condition": 48
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 48
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-49",
+   "inputs": {
+    "condition": 49
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 33
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-50",
+   "inputs": {
+    "condition": 50
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 59
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-51",
+   "inputs": {
+    "condition": 51
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 61
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-52",
+   "inputs": {
+    "condition": 52
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 5
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-53",
+   "inputs": {
+    "condition": 53
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 32
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-54",
+   "inputs": {
+    "condition": 54
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 4
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-55",
+   "inputs": {
+    "condition": 55
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 19
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-56",
+   "inputs": {
+    "condition": 56
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 29
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-57",
+   "inputs": {
+    "condition": 57
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 28
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-58",
+   "inputs": {
+    "condition": 58
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 42
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-59",
+   "inputs": {
+    "condition": 59
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 30
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-60",
+   "inputs": {
+    "condition": 60
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 31
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-61",
+   "inputs": {
+    "condition": 61
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 35
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-62",
+   "inputs": {
+    "condition": 62
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 34
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-63",
+   "inputs": {
+    "condition": 63
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 38
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-64",
+   "inputs": {
+    "condition": 64
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 37
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-65",
+   "inputs": {
+    "condition": 65
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 36
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-66",
+   "inputs": {
+    "condition": 66
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 3
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-67",
+   "inputs": {
+    "condition": 67
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 39
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-68",
+   "inputs": {
+    "condition": 68
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 51
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-69",
+   "inputs": {
+    "condition": 69
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-255",
+   "inputs": {
+    "condition": 255
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 466752,
+   "id": "condition-32767",
+   "inputs": {
+    "condition": 32767
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour--32768",
+   "inputs": {
+    "class_id": -32768,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 4951
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour--1",
+   "inputs": {
+    "class_id": -1,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 4951
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-0",
+   "inputs": {
+    "class_id": 0,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 4951
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-1",
+   "inputs": {
+    "class_id": 1,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 39
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-2",
+   "inputs": {
+    "class_id": 2,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 64
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-3",
+   "inputs": {
+    "class_id": 3,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 77
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-4",
+   "inputs": {
+    "class_id": 4,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 56
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-5",
+   "inputs": {
+    "class_id": 5,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 39
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-6",
+   "inputs": {
+    "class_id": 6,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 64
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-7",
+   "inputs": {
+    "class_id": 7,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 77
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-8",
+   "inputs": {
+    "class_id": 8,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 56
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-9",
+   "inputs": {
+    "class_id": 9,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 4951
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-10",
+   "inputs": {
+    "class_id": 10,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 4951
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-11",
+   "inputs": {
+    "class_id": 11,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 4951
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-12",
+   "inputs": {
+    "class_id": 12,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 4951
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-13",
+   "inputs": {
+    "class_id": 13,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 39
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-14",
+   "inputs": {
+    "class_id": 14,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 64
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-15",
+   "inputs": {
+    "class_id": 15,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 77
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-16",
+   "inputs": {
+    "class_id": 16,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 56
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-17",
+   "inputs": {
+    "class_id": 17,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 4951
+   }
+  },
+  {
+   "after": {
+    "text_colour": 4951
+   },
+   "before": {
+    "text_colour": 4951
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 470313,
+   "id": "class-colour-32767",
+   "inputs": {
+    "class_id": 32767,
+    "text_colour": 4951
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 4951
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 0
+   },
+   "before": {
+    "selected_actor": 0
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-0--2",
+   "inputs": {
+    "actor": 0,
+    "after": -2
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 0
+   },
+   "before": {
+    "selected_actor": 0
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-0--1",
+   "inputs": {
+    "actor": 0,
+    "after": -1
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 0
+   },
+   "before": {
+    "selected_actor": 0
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-0-0",
+   "inputs": {
+    "actor": 0,
+    "after": 0
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 2
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 0
+   },
+   "before": {
+    "selected_actor": 0
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-0-1",
+   "inputs": {
+    "actor": 0,
+    "after": 1
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 2
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 0
+   },
+   "before": {
+    "selected_actor": 0
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-0-2",
+   "inputs": {
+    "actor": 0,
+    "after": 2
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 0
+   },
+   "before": {
+    "selected_actor": 0
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-0-3",
+   "inputs": {
+    "actor": 0,
+    "after": 3
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 0
+   },
+   "before": {
+    "selected_actor": 0
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-0-126",
+   "inputs": {
+    "actor": 0,
+    "after": 126
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 0
+   },
+   "before": {
+    "selected_actor": 0
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-0-127",
+   "inputs": {
+    "actor": 0,
+    "after": 127
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 1
+   },
+   "before": {
+    "selected_actor": 1
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-1--2",
+   "inputs": {
+    "actor": 1,
+    "after": -2
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 1
+   },
+   "before": {
+    "selected_actor": 1
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-1--1",
+   "inputs": {
+    "actor": 1,
+    "after": -1
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 1
+   },
+   "before": {
+    "selected_actor": 1
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-1-0",
+   "inputs": {
+    "actor": 1,
+    "after": 0
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 2
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 1
+   },
+   "before": {
+    "selected_actor": 1
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-1-1",
+   "inputs": {
+    "actor": 1,
+    "after": 1
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 2
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 1
+   },
+   "before": {
+    "selected_actor": 1
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-1-2",
+   "inputs": {
+    "actor": 1,
+    "after": 2
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 1
+   },
+   "before": {
+    "selected_actor": 1
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-1-3",
+   "inputs": {
+    "actor": 1,
+    "after": 3
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 1
+   },
+   "before": {
+    "selected_actor": 1
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-1-126",
+   "inputs": {
+    "actor": 1,
+    "after": 126
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 1
+   },
+   "before": {
+    "selected_actor": 1
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-1-127",
+   "inputs": {
+    "actor": 1,
+    "after": 127
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 2
+   },
+   "before": {
+    "selected_actor": 2
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-2--2",
+   "inputs": {
+    "actor": 2,
+    "after": -2
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 2
+   },
+   "before": {
+    "selected_actor": 2
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-2--1",
+   "inputs": {
+    "actor": 2,
+    "after": -1
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 2
+   },
+   "before": {
+    "selected_actor": 2
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-2-0",
+   "inputs": {
+    "actor": 2,
+    "after": 0
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 2
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 2
+   },
+   "before": {
+    "selected_actor": 2
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-2-1",
+   "inputs": {
+    "actor": 2,
+    "after": 1
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 2
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 2
+   },
+   "before": {
+    "selected_actor": 2
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-2-2",
+   "inputs": {
+    "actor": 2,
+    "after": 2
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 2
+   },
+   "before": {
+    "selected_actor": 2
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-2-3",
+   "inputs": {
+    "actor": 2,
+    "after": 3
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 2
+   },
+   "before": {
+    "selected_actor": 2
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-2-126",
+   "inputs": {
+    "actor": 2,
+    "after": 126
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 2
+   },
+   "before": {
+    "selected_actor": 2
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-2-127",
+   "inputs": {
+    "actor": 2,
+    "after": 127
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 3
+   },
+   "before": {
+    "selected_actor": 3
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-3--2",
+   "inputs": {
+    "actor": 3,
+    "after": -2
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 3
+   },
+   "before": {
+    "selected_actor": 3
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-3--1",
+   "inputs": {
+    "actor": 3,
+    "after": -1
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 0
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 3
+   },
+   "before": {
+    "selected_actor": 3
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-3-0",
+   "inputs": {
+    "actor": 3,
+    "after": 0
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 2
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 3
+   },
+   "before": {
+    "selected_actor": 3
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-3-1",
+   "inputs": {
+    "actor": 3,
+    "after": 1
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 2
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 3
+   },
+   "before": {
+    "selected_actor": 3
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-3-2",
+   "inputs": {
+    "actor": 3,
+    "after": 2
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 3
+   },
+   "before": {
+    "selected_actor": 3
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-3-3",
+   "inputs": {
+    "actor": 3,
+    "after": 3
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 3
+   },
+   "before": {
+    "selected_actor": 3
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-3-126",
+   "inputs": {
+    "actor": 3,
+    "after": 126
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {
+    "selected_actor": 3
+   },
+   "before": {
+    "selected_actor": 3
+   },
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 468243,
+   "id": "power-group-3-127",
+   "inputs": {
+    "actor": 3,
+    "after": 127
+   },
+   "returned": {
+    "abi": "u8",
+    "value": 255
+   }
+  },
+  {
+   "after": {},
+   "before": {},
+   "clock": {
+    "palette_due": false,
+    "tick": 0,
+    "tick_pending": false
+   },
+   "file_offset": 425080,
+   "id": "installed-roster-complete",
+   "inputs": {
+    "archive_sha256": "e407cc159a8a3de9913d89f3bd9e433548650a1d89c64e4ecb24a57a84945ba4"
+   },
+   "returned": {
+    "abi": "i16",
+    "value": 0
+   }
+  }
+ ],
+ "diagnostic_cells_restored": true,
+ "exe_sha256": "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96",
+ "functions": [
+  {
+   "argument_words": 2,
+   "file_offset": 174776,
+   "name": "colors_set",
+   "return_type": "i16",
+   "sha256": "40d69a8b69c1b858fc9d62db05dc387ba00749f388eb144d2ba162cc808dcd63",
+   "size": 94
+  },
+  {
+   "argument_words": 2,
+   "file_offset": 174890,
+   "name": "global_handler_set",
+   "return_type": "void",
+   "sha256": "66fc4dff91c81b00762637fa3e87853ded47a7b4442ba2a046035d99a600573d",
+   "size": 24
+  },
+  {
+   "argument_words": 2,
+   "file_offset": 174914,
+   "name": "idle_callback_set",
+   "return_type": "void",
+   "sha256": "ba1939f1bb82e75b72f5204706eceaae930357fe61a844cf420db4d524bfafb1",
+   "size": 24
+  },
+  {
+   "argument_words": 2,
+   "file_offset": 174938,
+   "name": "scene_callback_set",
+   "return_type": "void",
+   "sha256": "41116ffdadcd9a2cfad85135ba09def2c8ffd022bd2ccdc65d83efb46c7ff6d9",
+   "size": 24
+  },
+  {
+   "argument_words": 2,
+   "file_offset": 174962,
+   "name": "error_take",
+   "return_type": "void",
+   "sha256": "a7f30488747ab787fef0630162aa7341842ac39257c89ebe1a6367c9b398bd0a",
+   "size": 60
+  },
+  {
+   "argument_words": 4,
+   "file_offset": 180135,
+   "name": "window_message_callback_set",
+   "return_type": "i16",
+   "sha256": "ea93baa3f374495b1cbb09fffcb4af577d57c9dc666a53d2faa0c6ef1b8d058e",
+   "size": 48
+  },
+  {
+   "argument_words": 4,
+   "file_offset": 180183,
+   "name": "window_after_callback_set",
+   "return_type": "i16",
+   "sha256": "95151de829703903eb1c223973010018eeba780e6042a2b81eedbd89f83f1569",
+   "size": 48
+  },
+  {
+   "argument_words": 4,
+   "file_offset": 180231,
+   "name": "window_before_callback_set",
+   "return_type": "i16",
+   "sha256": "8b8d1a274b82bc46368ccd1fc3c1312f6388abe2bcf2db69226d19283233f05d",
+   "size": 48
+  },
+  {
+   "argument_words": 8,
+   "file_offset": 190481,
+   "name": "rectangle_overlaps",
+   "return_type": "i16",
+   "sha256": "e97483a26ea03c4b724c83f7b976fcb3af9a11089d7a65eb72b3dcd96a4015f7",
+   "size": 107
+  },
+  {
+   "argument_words": 6,
+   "file_offset": 190908,
+   "name": "snap_to_grid",
+   "return_type": "i16",
+   "sha256": "7469d5880292d6583784ba34339be7d865c5bbdf6f7dc9282937f7741ccd9f3b",
+   "size": 48
+  },
+  {
+   "argument_words": 6,
+   "file_offset": 196326,
+   "name": "button_state",
+   "return_type": "i16",
+   "sha256": "7d82265883fc0e77a33e885f564a2d5c67dc7fd2fb5c9e72991f7a61e0efa6b3",
+   "size": 118
+  },
+  {
+   "argument_words": 6,
+   "file_offset": 197873,
+   "name": "control_rectangle",
+   "return_type": "i16",
+   "sha256": "480c62f327b79071afd938b86a285ba0e6ef60cd299b9df97bd2cc2442ee972b",
+   "size": 107
+  },
+  {
+   "argument_words": 6,
+   "file_offset": 198134,
+   "name": "control_user_data_set",
+   "return_type": "i16",
+   "sha256": "f1287b18a29ffa0e05ad96c9b88b094c2645df5df84a3dcd8de8b4fd168e51aa",
+   "size": 77
+  },
+  {
+   "argument_words": 6,
+   "file_offset": 198211,
+   "name": "control_status_change",
+   "return_type": "i16",
+   "sha256": "6babe0339d0e3f9d747a26bdc88aab1914eb1762de5bbd62926d5f09d7fa4bda",
+   "size": 121
+  },
+  {
+   "argument_words": 2,
+   "file_offset": 200980,
+   "name": "rectangle_clear",
+   "return_type": "void",
+   "sha256": "2bea39a00bb6c2324e2e2751bb60597d6aab5d4ff4dd721b8a1ea8752ee2b244",
+   "size": 34
+  },
+  {
+   "argument_words": 4,
+   "file_offset": 201091,
+   "name": "rectangle_copy",
+   "return_type": "void",
+   "sha256": "13a34c8ca29ec7b31791f3a650c9819ae6d46d191d2205fcd68ba0bb61146ac7",
+   "size": 32
+  },
+  {
+   "argument_words": 4,
+   "file_offset": 201123,
+   "name": "rectangle_equal",
+   "return_type": "i16",
+   "sha256": "9e699893168186dc16a23aababd2606540baf345971f4bc35c91fc0c03944cbb",
+   "size": 85
+  },
+  {
+   "argument_words": 4,
+   "file_offset": 201241,
+   "name": "rectangle_contains",
+   "return_type": "i16",
+   "sha256": "7766171bc9c35151244db4b7808acf5e25a84fefac1796a9c7a0a9042afc2b6c",
+   "size": 55
+  },
+  {
+   "argument_words": 2,
+   "file_offset": 201513,
+   "name": "rectangle_is_zero",
+   "return_type": "i16",
+   "sha256": "49fdd6ef399c0d9c091c31f668cf84f42c4176802b9d78e1960233af53622f39",
+   "size": 53
+  },
+  {
+   "argument_words": 9,
+   "file_offset": 455900,
+   "name": "cell_rectangle",
+   "return_type": "void",
+   "sha256": "239b6216bf92aa97f86ef13db3a9483886b9385a69b22d2991d43b6f2167ecff",
+   "size": 87
+  },
+  {
+   "argument_words": 1,
+   "file_offset": 466752,
+   "name": "condition_rank",
+   "return_type": "i16",
+   "sha256": "3508f2a245b9a3d6b4e0147cc7a3df5f9e88d041050de1f247293299ae730eec",
+   "size": 92
+  },
+  {
+   "argument_words": 1,
+   "file_offset": 470313,
+   "name": "class_colour",
+   "return_type": "i16",
+   "sha256": "38e42c9955a1c78a227d9564e8e79c9fb1c5d15e96747d21dcc5c071c42c451a",
+   "size": 47
+  },
+  {
+   "argument_words": 1,
+   "file_offset": 468243,
+   "name": "next_power_group",
+   "return_type": "u8",
+   "sha256": "d13191f25fbf3375d343d734ccfa59fa17c1e4bc92ca5390240037c340002cad",
+   "size": 83
+  },
+  {
+   "argument_words": 0,
+   "file_offset": 425080,
+   "name": "roster_complete",
+   "return_type": "i16",
+   "sha256": "63e3c39386f411341de3c3caa5f0ccf83776d9075f6dd47acadca473693b9e79",
+   "size": 97
+  }
+ ],
+ "limitations": [
+  "Diagnostic boundaries do not establish live window drawing, resource loading, or C# parity.",
+  "Pointer setters store numeric sentinels but never execute them.",
+  "Roster case covers the installed nineteen-slot catalog only."
+ ],
+ "method": "Native direct calls on the frozen manual96 clock; owned numeric window records and save-loaded party. Void returns do not assert incidental AX.",
+ "recorder_bindings": {
+  "combat.py": "25c450fb945d12d4d8099e89a2516948be6561dd9a4b3d76ebc1e0dcd76dde77",
+  "dosbox_events.py": "7cc9dbdc95643a024f189d87777ecde8d332d6302e4ad37ec017bd510a24ba4c",
+  "events.py": "e15d04e8c035a6207a64440afb009eec466a4c4ce05dfbcb7ee289ed02e896f5",
+  "lockstep_v2.py": "3ee0a349fdbce87f0c2a15ff26e0e9965908a45d2ac66482ecc96157f4cdffe4",
+  "playthrough.py": "9518a9ce1dc1d5b0de62fd51e600ee3a057ba1daa8b3ca62a0c557d63357620d",
+  "powers.py": "2711c3ce48ed1006a5aa8b47eb25b8feb1465378767eba64f8bdc85c350f96e9",
+  "step6.py": "a1232c9aff470c64b9d421bcf70df24dc929d391f578a588a01d2aaa6f865f85",
+  "step7_divergences.py": "4a8f7af39d5623450fd41486cf77627030d3aa945d607ad3aa1668d05fa89bf2",
+  "travel.py": "e664443a5ea14469ed77685167c6009dcd0ede76931e275bbff77f8c4338273b",
+  "unverified_cases.py": "44b330d84596535a70f8bf619575d96ac4caf39e679c455dd7cf4bfc73291799",
+  "world_step.py": "f588b2342c0a3a4740418becf935289d46c443a8e542c42a876820a3a33a5d12"
+ },
+ "request_sha256": "4aaed6156d42c5f586d8bb7dafac3d1a7e9913bd56c9d80acb5295a9f1569c61",
+ "save_sha256": "5c0cee48c7ed6774a631c071e0c41e8de5e07edfc834fd409ad38ddcd1ed5a87",
+ "schema": "dsun.unverified-original-cases.v1",
+ "status": "complete",
+ "world_projection_changes": []
+}
