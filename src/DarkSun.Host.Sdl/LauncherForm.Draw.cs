@@ -235,13 +235,13 @@ internal sealed partial class LauncherForm
         var strong = LauncherArt.Face(LauncherArt.Strong, 17);
         var small = LauncherArt.Face(LauncherArt.Text, 16);
         const int y = 254;
-        if (FolderValid)
+        if (FolderValid && ExecutableSupported)
         {
             var x = strong.Draw(canvas, "Found", ContentX, y, LauncherPalette.Good);
             small.Draw(canvas, " - the game files are there.", x, y + 1, LauncherPalette.InkDim);
             return;
         }
-        const string label = "Not found.";
+        var label = FolderValid ? "Other version." : "Not found.";
         var lines = small.Wrap(label + " " + Message, ContentWidth);
         var at = strong.Draw(canvas, label, ContentX, y, LauncherPalette.Bad);
         small.Draw(canvas, lines[0].Substring(label.Length), at, y + 1, LauncherPalette.InkDim);

@@ -76,6 +76,24 @@ public sealed class LauncherTests : IDisposable
     }
 
     [Fact]
+    public void AnotherBuildOfTheExecutableIsFoundButNamedAsNotTheOneTheProgramReads()
+    {
+        // a player report (2026-12): creation and the world did not work; the program reads its tables out of DSUN.EXE at the places of one build, so another build is told apart
+        var game = MakeGame();
+        var form = new LauncherForm(new HostSettings(), "settings.json", () => null, () => null, game);
+
+        Assert.True(form.FolderValid);
+        Assert.False(form.ExecutableSupported);
+        Assert.Equal(LauncherForm.UnsupportedExecutable, form.Message);
+        var line = GameFolder.ExecutableLine(game);
+        Assert.Contains("DSUN.EXE 1 bytes", line);
+        Assert.Contains(Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(new byte[] { 0 })), line);
+        Assert.Contains("NOT the build", line);
+        Assert.Equal("Game: no readable DSUN.EXE", GameFolder.ExecutableLine(Path.Combine(_folder, "nope")));
+        Assert.Null(GameFolder.ExecutableSha256(null));
+    }
+
+    [Fact]
     public void AFolderWithTheGamesFilesIsValidAndOneWithoutThemNamesWhatIsMissing()
     {
         Assert.True(GameFolder.IsValid(MakeGame()));

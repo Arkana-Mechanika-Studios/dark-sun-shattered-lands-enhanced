@@ -73,6 +73,9 @@ internal static class ProblemReport
     /// <summary>The system as the report names it.</summary>
     internal static string SystemText => $"{RuntimeInformation.OSDescription}, {RuntimeInformation.OSArchitecture}; {RuntimeInformation.FrameworkDescription}";
 
+    /// <summary>The game's DSUN.EXE as the session found it (<see cref="GameFolder.ExecutableLine"/>), set at start; in the log and in report.txt.</summary>
+    internal static string? GameText { get; set; }
+
     /// <summary>Whether this is the key of the report: Ctrl-F12, a first press (no repeat).</summary>
     internal static bool IsReportKey(in SdlEvent e) =>
         e.Type == EventKeyDown && e.Keyboard.Repeat == 0 && e.Keyboard.Scancode == ScancodeF12 && (e.Keyboard.Mod & ModCtrl) != 0;
@@ -131,6 +134,7 @@ internal static class ProblemReport
         notes.AppendLine(Title);
         notes.AppendLine($"Written: {now:s}");
         notes.AppendLine($"System: {SystemText}");
+        notes.AppendLine(GameText ?? "Game: unknown");
         notes.AppendLine($"Command line: {(context.Arguments.Count == 0 ? "(none)" : string.Join(' ', context.Arguments))}");
         if (ReadShared(context.LogFile, LogTailBytes) is { } log)
         {

@@ -189,6 +189,9 @@ internal sealed class StackTitle : ITitleHost
     }
 
     // the host's statistics screen and creation drawn on an indexed canvas (the fill the title's window used, then the screen) and copied onto the page; the selector is on the page
+    // orig: the display exchange sub_3F3B7 (erase, flip, draw) shows the cursor over the statistics and creation windows. The canvas is the page without the cursor (Screens.Draw), so the
+    // cursor is taken off before the copy and drawn again over it, as the world's composition does (TextWindowHost.RedrawBehind); copying the canvas over it had left the cursor off
+    // the shown page on both screens (play-test of 0.9.0: creation looked unresponsive)
     private void DrawOverlay()
     {
         if (Screens.Active)
@@ -196,7 +199,17 @@ internal sealed class StackTitle : ITitleHost
             var canvas = new IndexedCanvas(Width, Height);
             canvas.Fill(0, 0, Width, Height, Background);
             Screens.Draw(canvas);
+            var cursor = _session.Stack.Cursor;
+            var cursorDrawn = cursor.DrawnKind != -1;
+            if (cursorDrawn)
+            {
+                cursor.EraseIfPagesAgree();
+            }
             Array.Copy(canvas.Pixels, _session.Stack.Screen.Pixels, canvas.Pixels.Length);
+            if (cursorDrawn)
+            {
+                cursor.DrawIfPagesAgree();
+            }
         }
         // the load selector is on the page already (its window of the stack)
         _session.Present();

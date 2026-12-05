@@ -122,6 +122,57 @@ public sealed class CursorLeftoverTests(ITestOutputHelper output)
     }
 
     /// <summary>
+    /// Create on the title: the statistics screen (the roster of the four slots) and the creation screen of a slot are shown with the software cursor on them, at the pointer, as the title is.
+    /// The page the window shows (Capture) differs from the page without the cursor only where the arrow is. (Play-test of 0.9.0: the cursor was gone on both screens, creation looked unresponsive.)
+    /// </summary>
+    // orig: the statistics window and the creation window WIND 3011 are windows of the one GUI; its display exchange sub_3F3B7 (erase, flip, draw) shows the cursor over them
+    [Fact]
+    public void TheCreateScreensOfTheTitleShowTheCursor()
+    {
+        var folder = GameDirectory.Locate();
+        if (folder is null || !File.Exists(Path.Combine(folder, "SEGOBJEX.GFF")) || !SDL_Init(InitVideo))
+        {
+            output.WriteLine("NOT REPLAYABLE: the player's game is not at hand");
+            return;
+        }
+        try
+        {
+            PlayCommand.SetFolder(folder);
+            using var session = new GuiSession(folder, visible: false);
+            var title = new StackTitle(session, GameSession.NewGame(folder, new NoText(), PlayCommand.MakeView, output.WriteLine), Art(folder));
+            title.Open();
+            var stack = session.Stack;
+
+            void AssertCursorShown(string screen, int x, int y)
+            {
+                title.Screens.Move(x, y);
+                title.Capture();
+                var shown = stack.Screen.Pixels.ToArray();
+                var clean = CleanPage(stack);
+                var differences = Differences(shown, clean);
+                output.WriteLine($"{screen} at ({x}, {y}): cursor {stack.CursorImages.Resource:X}, press state {stack.Pointer.PressState}, draw lock {stack.Cursor.DrawLocked}, {differences} pixels of the cursor shown");
+                Assert.Equal((short)x, stack.Cursor.X);
+                Assert.Equal((short)y, stack.Cursor.Y);
+                Assert.InRange(differences, 1, 400);
+            }
+
+            title.Choose("create");
+            Assert.True(title.Screens.Active);
+            AssertCursorShown("statistics", 200, 150);
+            AssertCursorShown("statistics", 60, 40);
+
+            title.Screens.BeginCreation(0, false);
+            Assert.True(title.Screens.CreationActive);
+            AssertCursorShown("creation", 200, 150);
+            AssertCursorShown("creation", 60, 40);
+        }
+        finally
+        {
+            SDL_Quit();
+        }
+    }
+
+    /// <summary>
     /// A story scene played over a page with the cursor on it (the world's scene click, the opening before the title): the page it held comes back as it was, and the cursor taken off it again
     /// shows the page's picture and none of what the scene drew. The scene's own frames (the stills, the player's pages) were drawn over the cursor's pixels.
     /// </summary>

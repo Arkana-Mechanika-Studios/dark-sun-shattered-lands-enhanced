@@ -151,6 +151,9 @@ internal static class SdlNative
     /// <summary>The flag of a message box that shows an error.</summary>
     internal const uint MessageBoxError = 0x10;
 
+    /// <summary>The flag of a message box that shows a warning.</summary>
+    internal const uint MessageBoxWarning = 0x20;
+
     /// <summary>The flag of a message box that shows information.</summary>
     internal const uint MessageBoxInformation = 0x40;
 

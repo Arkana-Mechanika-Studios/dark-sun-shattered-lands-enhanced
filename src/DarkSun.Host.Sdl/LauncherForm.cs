@@ -117,9 +117,16 @@ internal sealed partial class LauncherForm
     public bool NeedsDraw { get; private set; } = true;
 
     /// <summary>A line under the folder: the problem with it, or what was found.</summary>
-    public string Message => Folder is null ? "Choose the folder the game is installed in." : GameFolder.Describe(Folder) is { Length: > 0 } problem ? problem : "Game files found.";
+    public string Message => Folder is null ? "Choose the folder the game is installed in." : GameFolder.Describe(Folder) is { Length: > 0 } problem ? problem
+        : !ExecutableSupported ? UnsupportedExecutable : "Game files found.";
+
+    /// <summary>The line for a game folder whose DSUN.EXE is another build than the one the program reads (Play still starts it).</summary>
+    internal const string UnsupportedExecutable = "This DSUN.EXE is not the version 1.10 this program reads: the game will not play properly.";
 
     public bool FolderValid => GameFolder.IsValid(Folder);
+
+    /// <summary>Whether the shown folder's DSUN.EXE is the build the program reads (<see cref="GameFolder.ExecutableSupported"/>).</summary>
+    public bool ExecutableSupported => GameFolder.ExecutableSupported(Folder);
 
     /// <summary>The items that can be clicked now: the ones of the page shown and those every page has.</summary>
     public IReadOnlyList<Item> Items => [.. _items.Where(Visible)];

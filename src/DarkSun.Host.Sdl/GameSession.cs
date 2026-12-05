@@ -145,6 +145,10 @@ internal sealed class GameSession : IRegionSwitch, IRegionHost
         {
             presentation.SoundOut = sound.Effect;
         }
+        if (outputs.Device.Length > 0)
+        {
+            _log(outputs.Device);
+        }
         foreach (var note in outputs.Notes)
         {
             _log(note);

@@ -35,6 +35,67 @@ internal static class GameFolder
         var missing = Missing(folder);
         return missing.Count == 0 ? "" : "Not a Dark Sun folder, missing " + string.Join(", ", missing) + ".";
     }
+
+    private static (string Path, DateTime Written, long Length, string Sha256)? s_hashed;
+
+    /// <summary>The SHA-256 of the folder's DSUN.EXE (lower-case hex), or null when it cannot be read; kept while the file is unchanged.</summary>
+    public static string? ExecutableSha256(string? folder)
+    {
+        if (string.IsNullOrWhiteSpace(folder))
+        {
+            return null;
+        }
+        var path = Path.GetFullPath(Path.Combine(folder, Content.GameFiles.ExecutableName));
+        try
+        {
+            var info = new FileInfo(path);
+            if (!info.Exists)
+            {
+                return null;
+            }
+            if (s_hashed is { } known && known.Path == path && known.Written == info.LastWriteTimeUtc && known.Length == info.Length)
+            {
+                return known.Sha256;
+            }
+            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            var sha = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(stream));
+            s_hashed = (path, info.LastWriteTimeUtc, info.Length, sha);
+            return sha;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Whether the folder's DSUN.EXE is the build this program reads (<see cref="Core.Text.OriginalText.ExecutableSha256"/>): the program reads the script data, the creation tables,
+    /// the sound tables and the messages out of it at that build's places, so another build (another version, a patched executable) plays wrongly.
+    /// </summary>
+    public static bool ExecutableSupported(string? folder) => ExecutableSha256(folder) == Core.Text.OriginalText.ExecutableSha256;
+
+    /// <summary>The box a start shows when the folder's DSUN.EXE is another build (<see cref="ExecutableSupported"/>).</summary>
+    // broken into lines by hand: SDL's message box on Windows does not wrap a long line
+    public const string UnsupportedWarning =
+        "The DSUN.EXE in your game folder is not the version this program\n" +
+        "was made for (version 1.10 of the DOS release, as sold by GOG).\n\n" +
+        "The program reads the game's rules and tables out of that file, so\n" +
+        "with another version character creation, the world and other parts\n" +
+        "will not work properly.\n\n" +
+        "The game starts anyway. If you report a problem, please say where\n" +
+        "your copy of the game comes from.";
+
+    /// <summary>One line for the log and the problem report: the folder's DSUN.EXE, its size and hash, and whether it is the build this program reads.</summary>
+    public static string ExecutableLine(string? folder)
+    {
+        var path = string.IsNullOrWhiteSpace(folder) ? null : Path.Combine(folder, Content.GameFiles.ExecutableName);
+        if (path is null || !File.Exists(path) || ExecutableSha256(folder) is not { } sha)
+        {
+            return "Game: no readable DSUN.EXE";
+        }
+        var verdict = sha == Core.Text.OriginalText.ExecutableSha256 ? "the supported build" : "NOT the build this program reads";
+        return $"Game: DSUN.EXE {new FileInfo(path).Length} bytes, SHA-256 {sha} ({verdict})";
+    }
 }
 
 /// <summary>The Windows folder-picker dialog through a few shell calls (no WinForms or WPF: nothing to add to a self-contained publish).</summary>

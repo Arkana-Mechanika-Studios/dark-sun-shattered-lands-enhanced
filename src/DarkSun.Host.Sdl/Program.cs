@@ -91,11 +91,20 @@ if (!args.Contains("--snapshot"))
         var log = new StreamWriter(new FileStream(Path.Combine(logs, "playtest.log"), FileMode.Append, FileAccess.Write, FileShare.ReadWrite)) { AutoFlush = true };
         log.WriteLine($"--- {DateTime.Now:s} {string.Join(' ', args)}");
         log.WriteLine($"{ProblemReport.Title}; {ProblemReport.SystemText}");
+        // which DSUN.EXE the session reads: another build than the supported one plays wrongly, and a report must say so
+        ProblemReport.GameText = GameFolder.ExecutableLine(folder);
+        log.WriteLine(ProblemReport.GameText);
         Console.SetOut(new TeeWriter(Console.Out, log));
         Console.SetError(new TeeWriter(Console.Error, log));
     }
     catch (IOException)
     {
+    }
+    // every start with another build of DSUN.EXE warns the player (the launcher's line is not seen when the game starts directly); the game goes on after the box
+    if (!GameFolder.ExecutableSupported(folder))
+    {
+        Console.Error.WriteLine(GameFolder.UnsupportedWarning);
+        _ = SDL_ShowSimpleMessageBox(MessageBoxWarning, "Dark Sun: another version of the game", GameFolder.UnsupportedWarning, IntPtr.Zero);
     }
 }
 // an exception nothing caught ends the program, but not silently: its type, message and stack go to the log (and the console) and, for a real window (no --snapshot), an SDL message box shows

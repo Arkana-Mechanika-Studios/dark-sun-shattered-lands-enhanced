@@ -17,8 +17,8 @@ internal static class Launcher
         }
         try
         {
-            // opens at the picture's own size (scale 1), smoothly filtered: the launcher's text is drawn at that size
-            using var display = new SdlDisplay(LauncherForm.Width, LauncherForm.Height, true, new DisplayOptions(false, 1, false, true, false), systemCursor: true);
+            // opens at the picture's own size (scale 1) and fits the window when it is resized or maximised, smoothly filtered (the display's event filter maps the mouse to the picture)
+            using var display = new SdlDisplay(LauncherForm.Width, LauncherForm.Height, true, new DisplayOptions(false, 0, false, true, false) { OpeningScaleOverride = 1 }, systemCursor: true);
             var pixels = new uint[LauncherForm.Width * LauncherForm.Height];
             LauncherForm? form = null;
             string? Pick(string title) => FolderDialog.Pick(title, () =>

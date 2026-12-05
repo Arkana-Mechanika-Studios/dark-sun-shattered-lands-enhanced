@@ -99,6 +99,28 @@ internal static class SdlSoundNative
     [DllImport("winmm.dll")]
     internal static extern uint midiOutClose(IntPtr handle);
 
+    [DllImport("winmm.dll")]
+    internal static extern uint midiOutGetNumDevs();
+
+    /// <summary>MIDIOUTCAPSW: what Windows says about a MIDI output (only the name is read, for the log).</summary>
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    internal struct MidiOutCaps
+    {
+        public ushort Manufacturer;
+        public ushort Product;
+        public uint DriverVersion;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+        public string Name;
+        public ushort Technology;
+        public ushort Voices;
+        public ushort Notes;
+        public ushort ChannelMask;
+        public uint Support;
+    }
+
+    [DllImport("winmm.dll", CharSet = CharSet.Unicode)]
+    internal static extern uint midiOutGetDevCapsW(UIntPtr device, out MidiOutCaps caps, uint size);
+
     internal static string Error() => SdlNative.Error();
 }
 
@@ -195,9 +217,11 @@ internal sealed class WinMidiPort : IMidiPort, IDisposable
     private readonly object _lock = new();
     private IntPtr _handle;
 
+    private bool _errorLogged;
+
     private WinMidiPort(IntPtr handle) => _handle = handle;
 
-    /// <summary>Opens the mapper's device; null when there is none (or this is not Windows).</summary>
+    /// <summary>Opens the mapper's device; null when there is none (or this is not Windows). A refused open goes to the log (the console) with Windows' error code.</summary>
     public static WinMidiPort? Open()
     {
         if (!OperatingSystem.IsWindows())
@@ -206,11 +230,39 @@ internal sealed class WinMidiPort : IMidiPort, IDisposable
         }
         try
         {
-            return SdlSoundNative.midiOutOpen(out var handle, MidiMapper, IntPtr.Zero, IntPtr.Zero, 0) == 0 ? new WinMidiPort(handle) : null;
+            var result = SdlSoundNative.midiOutOpen(out var handle, MidiMapper, IntPtr.Zero, IntPtr.Zero, 0);
+            if (result != 0)
+            {
+                Console.Error.WriteLine($"Music: Windows refused the MIDI synthesizer (midiOutOpen error {result}; {Devices()})");
+                return null;
+            }
+            return new WinMidiPort(handle);
         }
         catch (DllNotFoundException)
         {
             return null;
+        }
+    }
+
+    /// <summary>The MIDI outputs Windows lists, for the log: how many and their names.</summary>
+    public static string Devices()
+    {
+        try
+        {
+            var count = SdlSoundNative.midiOutGetNumDevs();
+            var names = new List<string>();
+            for (uint i = 0; i < count && i < 8; i++)
+            {
+                if (SdlSoundNative.midiOutGetDevCapsW((UIntPtr)i, out var caps, (uint)Marshal.SizeOf<SdlSoundNative.MidiOutCaps>()) == 0)
+                {
+                    names.Add(caps.Name);
+                }
+            }
+            return $"{count} MIDI output(s): {string.Join(", ", names)}";
+        }
+        catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException)
+        {
+            return "no MIDI outputs";
         }
     }
 
@@ -220,7 +272,13 @@ internal sealed class WinMidiPort : IMidiPort, IDisposable
         {
             if (_handle != IntPtr.Zero)
             {
-                SdlSoundNative.midiOutShortMsg(_handle, (uint)(status & 0xFF | (data1 & 0x7F) << 8 | (data2 & 0x7F) << 16));
+                var result = SdlSoundNative.midiOutShortMsg(_handle, (uint)(status & 0xFF | (data1 & 0x7F) << 8 | (data2 & 0x7F) << 16));
+                // the first refused message goes to the log (the console): the music is then silent while the game goes on
+                if (result != 0 && !_errorLogged)
+                {
+                    _errorLogged = true;
+                    Console.Error.WriteLine($"Music: Windows refused a MIDI message (midiOutShortMsg error {result}); the music may be silent");
+                }
             }
         }
     }

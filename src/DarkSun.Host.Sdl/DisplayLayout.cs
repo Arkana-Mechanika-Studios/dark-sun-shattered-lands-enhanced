@@ -12,8 +12,11 @@ internal readonly record struct DisplayOptions(bool Fullscreen, int Scale, bool 
     /// <summary>Today's behaviour: a resizable window opening at 3 times the picture, the picture fitted to it with square pixels and hard edges.</summary>
     public static DisplayOptions Default => new(false, 0, false, false, false);
 
-    /// <summary>The scale factor the window opens at: the chosen one, else 3.</summary>
-    public int OpeningScale => Scale > 0 ? Scale : 3;
+    /// <summary>The scale a fitted window (<see cref="Scale"/> 0) opens at instead of 3 (0 = 3); the launcher opens at its picture's own size and still fits the window.</summary>
+    public int OpeningScaleOverride { get; init; }
+
+    /// <summary>The scale factor the window opens at: the chosen one, else the override, else 3.</summary>
+    public int OpeningScale => Scale > 0 ? Scale : OpeningScaleOverride > 0 ? OpeningScaleOverride : 3;
 }
 
 /// <summary>Where the picture lies in the window and how a window point maps back to a picture pixel (pure, no SDL).</summary>

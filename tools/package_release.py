@@ -312,7 +312,8 @@ def pack_tar(files, top, target):
 def write_sha256(target):
     digest = hashlib.sha256(Path(target).read_bytes()).hexdigest()
     sidecar = Path(str(target) + '.sha256')
-    sidecar.write_text(f'{digest}  {Path(target).name}\n', encoding='utf-8')
+    # LF only, on Windows too: sha256sum -c reads a carriage return as part of the file's name
+    sidecar.write_bytes(f'{digest}  {Path(target).name}\n'.encode('utf-8'))
     return digest
 
 

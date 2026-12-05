@@ -121,7 +121,12 @@ public sealed class StackFrontHostTests(ITestOutputHelper output)
                 canvas.Fill(0, 0, Width, Height, 0xFE);
                 title.Screens.Draw(canvas);
                 title.Capture();
+                // the page is the screen's picture with the cursor drawn over it: taken off, the picture
+                var withCursor = session.Stack.Screen.Pixels.ToArray();
+                session.Stack.Cursor.Erase();
                 Assert.Equal(canvas.Pixels, session.Stack.Screen.Pixels);
+                Assert.NotEqual(canvas.Pixels, withCursor);
+                session.Stack.Cursor.Draw();
                 title.Key(SdlKeyEscape);
                 Assert.False(title.Screens.Active);
                 Assert.True(title.Title.IsOpen);

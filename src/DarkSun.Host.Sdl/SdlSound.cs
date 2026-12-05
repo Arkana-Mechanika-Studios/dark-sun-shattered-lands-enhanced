@@ -19,6 +19,9 @@ namespace DarkSun.Host.Sdl;
 internal sealed record SdlSoundOutputs(ISoundResources Resources, IPcmOutput Pcm, IMidiPort Midi, IReadOnlyList<string> Notes, bool Fm = false, SynthAudioOutput? SynthOutput = null,
     bool RealTime = false, bool Mt32 = false)
 {
+    /// <summary>One line for the log: what plays the music (and the effects' device), so a report says where the sound went.</summary>
+    public string Device { get; init; } = "";
+
     /// <summary>
     /// The installed game's sound resources, the SDL audio device and the music synthesizer the settings choose; a missing device is replaced by a silent one and noted.
     /// </summary>
@@ -32,19 +35,20 @@ internal sealed record SdlSoundOutputs(ISoundResources Resources, IPcmOutput Pcm
     {
         var notes = new List<string>();
         IPcmOutput pcm = !effects ? new SilentPcmOutput() : SdlPcmOutput.Open(out var error) ?? (IPcmOutput)new SilentPcmOutput();
+        string Line(string music) => $"Sound: music on {music}; effects {(!effects ? "off (the settings)" : pcm is SilentPcmOutput ? "silent (no audio device)" : "on")}";
         if (effects && pcm is SilentPcmOutput)
         {
             notes.Add("No digital audio: the sound effects are silent.");
         }
         if (!music)
         {
-            return new SdlSoundOutputs(GffSoundResources.Open(folder), pcm, new SilentMidiPort(), notes, RealTime: true);
+            return new SdlSoundOutputs(GffSoundResources.Open(folder), pcm, new SilentMidiPort(), notes, RealTime: true) { Device = Line("off (the settings)") };
         }
         if (device is MusicDevice.Mt32 or MusicDevice.Auto)
         {
             if (OpenMt32(mt32Roms, out var reason) is { } mt32)
             {
-                return new SdlSoundOutputs(GffSoundResources.Open(folder), pcm, mt32.Driver, notes, SynthOutput: mt32.Output, RealTime: true, Mt32: true);
+                return new SdlSoundOutputs(GffSoundResources.Open(folder), pcm, mt32.Driver, notes, SynthOutput: mt32.Output, RealTime: true, Mt32: true) { Device = Line("the emulated MT-32") };
             }
             if (device == MusicDevice.Mt32)
             {
@@ -60,19 +64,19 @@ internal sealed record SdlSoundOutputs(ISoundResources Resources, IPcmOutput Pcm
             if (midi is null && device == MusicDevice.GeneralMidi)
             {
                 notes.Add("No MIDI synthesizer: the music is silent.");
-                return new SdlSoundOutputs(GffSoundResources.Open(folder), pcm, new SilentMidiPort(), notes, RealTime: true);
+                return new SdlSoundOutputs(GffSoundResources.Open(folder), pcm, new SilentMidiPort(), notes, RealTime: true) { Device = Line("none (no MIDI synthesizer)") };
             }
         }
         if (midi is not null)
         {
-            return new SdlSoundOutputs(GffSoundResources.Open(folder), pcm, midi, notes, RealTime: true);
+            return new SdlSoundOutputs(GffSoundResources.Open(folder), pcm, midi, notes, RealTime: true) { Device = Line($"Windows MIDI ({WinMidiPort.Devices()})") };
         }
         // the FM synthesizer: the game's own timbres (STDPATCH.AD) on an OPL2 chip emulation
         var timbres = FmTimbres.Open(folder);
         if (timbres is null)
         {
             notes.Add("STDPATCH.AD (the game's FM timbres) was not found: the music is silent.");
-            return new SdlSoundOutputs(GffSoundResources.Open(folder), pcm, new SilentMidiPort(), notes, RealTime: true);
+            return new SdlSoundOutputs(GffSoundResources.Open(folder), pcm, new SilentMidiPort(), notes, RealTime: true) { Device = Line("none (no FM timbres)") };
         }
         var port = new FmMidiPort(timbres);
         var output = SynthAudioOutput.Open(port, out var fmError);
@@ -80,7 +84,7 @@ internal sealed record SdlSoundOutputs(ISoundResources Resources, IPcmOutput Pcm
         {
             notes.Add($"No audio device for the FM music ({fmError}): the music is silent.");
         }
-        return new SdlSoundOutputs(GffSoundResources.Open(folder), pcm, port, notes, Fm: true, SynthOutput: output, RealTime: true);
+        return new SdlSoundOutputs(GffSoundResources.Open(folder), pcm, port, notes, Fm: true, SynthOutput: output, RealTime: true) { Device = Line(output is null ? "none (no audio device for FM)" : "the FM synthesizer") };
     }
 
     /// <summary>The emulated MT-32 with the player's ROMs and its audio device; null (and why) when the ROMs, the library or the device are missing.</summary>
