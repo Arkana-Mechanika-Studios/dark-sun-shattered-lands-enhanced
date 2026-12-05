@@ -173,6 +173,57 @@ public sealed class CursorLeftoverTests(ITestOutputHelper output)
     }
 
     /// <summary>
+    /// Create on the title, then a slot's creation left with Escape: the statistics screen comes back on the title's fill, as it first opened. (Play-test of 0.9.1: the creation screen
+    /// stayed around the statistics screen's frame.)
+    /// </summary>
+    [Fact]
+    public void TheStatisticsScreenAfterCreationStandsOnTheTitlesFill()
+    {
+        var folder = GameDirectory.Locate();
+        if (folder is null || !File.Exists(Path.Combine(folder, "SEGOBJEX.GFF")) || !SDL_Init(InitVideo))
+        {
+            output.WriteLine("NOT REPLAYABLE: the player's game is not at hand");
+            return;
+        }
+        try
+        {
+            PlayCommand.SetFolder(folder);
+            using var session = new GuiSession(folder, visible: false);
+            var title = new StackTitle(session, GameSession.NewGame(folder, new NoText(), PlayCommand.MakeView, output.WriteLine), Art(folder));
+            title.Open();
+            var stack = session.Stack;
+            title.Choose("create");
+            title.Screens.Move(5, 5);
+            title.Capture();
+            var first = CleanPage(stack);
+            var fill = first.Where((value, index) => index % GuiStack.ScreenWidth < 20 && value == 0xFE).Count();
+            Assert.True(fill > 2000, $"{fill} pixels of the fill around the frame");
+
+            title.Screens.BeginCreation(0, false);
+            title.Capture();
+            for (var press = 0; press < 10 && title.Screens.CreationActive; press++)
+            {
+                title.Screens.Key(SdlKeyEscape);
+                title.Capture();
+            }
+            Assert.False(title.Screens.CreationActive);
+            Assert.True(title.Screens.Active);
+            title.Screens.Move(5, 5);
+            title.Capture();
+            var again = CleanPage(stack);
+            // the strips beside the frame (the header label's text is drawn in other colours after creation)
+            bool Beside(int index) => index % GuiStack.ScreenWidth is < 20 or >= GuiStack.ScreenWidth - 20;
+            var left = first.Where((value, index) => Beside(index) && value == 0xFE && again[index] != 0xFE).Count();
+            output.WriteLine($"{left} pixels of the fill covered after creation");
+            Assert.Equal(0, left);
+        }
+        finally
+        {
+            SDL_Quit();
+        }
+    }
+
+    /// <summary>
     /// A story scene played over a page with the cursor on it (the world's scene click, the opening before the title): the page it held comes back as it was, and the cursor taken off it again
     /// shows the page's picture and none of what the scene drew. The scene's own frames (the stills, the player's pages) were drawn over the cursor's pixels.
     /// </summary>

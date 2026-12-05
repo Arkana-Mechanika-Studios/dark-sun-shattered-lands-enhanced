@@ -80,6 +80,9 @@ if (GameFolder.Missing(folder) is { Count: > 0 } missing)
     StartError($"{folder} is not a Dark Sun game folder (missing {string.Join(", ", missing)}).");
     return 2;
 }
+// the folder this run plays from is the one every reader of the game finds (the creation screen, the game's interface text): a player has no DSUN_GAME or dsun.local.json
+GameDirectory.Chosen = Path.GetFullPath(folder);
+GameText.Install();
 // the display, the world's feel (--frame-ticks N, --no-smooth), the cursor and the sound start come from the settings
 resolved.Effective.Activate();
 if (!args.Contains("--snapshot"))

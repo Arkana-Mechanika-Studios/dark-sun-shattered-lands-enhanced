@@ -44,7 +44,7 @@ internal sealed class StackTitle : ITitleHost
         _session = session;
         _game = game;
         Title = new TitleScreen(game.World) { Host = this, StartRequested = Start, LoadRequested = OpenLoad };
-        Screens = new CharacterScreensHost(game, art, session);
+        Screens = new CharacterScreensHost(game, art, session) { Behind = PaintBehindScreens };
         // a member made at the title gets what the original's creation gives it (sub_6FCEC: the starting equipment sub_70C51, the placement, the export sub_70113): the party services of the game
         // orig: sub_6FCEC's accept path runs the same services at the title as in the world
         GuiWorldInterface.Characters(game, Screens, saveFolder);
@@ -90,6 +90,20 @@ internal sealed class StackTitle : ITitleHost
     {
         Title.Open(1);
         _session.Stack.Run(GuiRun.StartOnly, () => _session.Input.Pointer);
+    }
+
+    // the screens of the title (scene mode 0, no world under them) stand on the title's fill: the statistics screen reopened after creation had kept creation's pixels around its frame
+    // (play-test of 0.9.1). DIVERGENCE: not compared with the original's page after a creation left from the title; its first open shows this fill around the frame
+    private void PaintBehindScreens()
+    {
+        if (_game.World.SceneMode != 0)
+        {
+            return;
+        }
+        var stack = _session.Stack;
+        stack.Cursor.Erase();
+        stack.Drawing.FillRect(0, 0, 0, Width - 1, Height - 1, Background);
+        stack.Cursor.Draw();
     }
 
     // orig: sub_7CBF0 exe 0x74300 (the load selector over the title)

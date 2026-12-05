@@ -252,6 +252,29 @@ public sealed class FmMusicTests(ITestOutputHelper output)
         Assert.Equal(3, real.Session.World.Engine.Music.Driver.Transition);
     }
 
+    /// <summary>
+    /// A region's arrival music after a story scene that faded its music out (the arena's opening, movie operation 0x66): the change does not hold the black screen for the five-second
+    /// fade-out; the next change waits again. (Play-test of 0.9.1: about seven seconds of black before the arena.)
+    /// </summary>
+    [Fact]
+    public void TheMusicChangeAfterASceneFadedItsMusicOutDoesNotWait()
+    {
+        using var real = Open(realTime: true);
+        if (real is null)
+        {
+            return;
+        }
+        real.Session.World.Music(1);
+        real.Sound.SceneFade(8000, SdlSound.SceneFadeOut);
+        Assert.True(real.Sound.SceneMusicFadingOut);
+        var change = Stopwatch.StartNew();
+        real.Sound.StartArrivalMusic(3);
+        Assert.True(change.ElapsedMilliseconds < 1000, $"{change.ElapsedMilliseconds} ms: the change waited for the fade-out");
+        Assert.Equal(3, real.Session.World.Engine.Music.Driver.Transition);
+        Assert.True(real.Sound.Device.WaitsForFades);
+        Assert.False(real.Sound.SceneMusicFadingOut);
+    }
+
     [Fact]
     public void ThePiecesRenderToWaveFilesToListenTo()
     {

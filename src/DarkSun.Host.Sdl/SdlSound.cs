@@ -229,13 +229,48 @@ internal sealed class SdlSound : IDisposable
     // orig: sub_45F75(5000, sound) exe 0x3B375 after sub_2A712's gate
     public void StartMusic(int sound)
     {
-        Guard($"music {sound}", () => Engine.PlayMusic(MusicTransition, sound));
+        Guard($"music {sound}", () => ChangeMusic(sound));
     }
 
     /// <summary>The music a region setup starts on arrival: the transition of five seconds to the region's music slot.</summary>
     // orig: sub_6BE8E exe 0x6233E, first step (sound on): "if (sub_455B4()) sub_455F9(); sub_45F75(0x1388, byte 3931:028C)"; sub_455B4 / sub_455F9 are the host's AIL status housekeeping
     // (replaced.csv: they decide no game rule), so only the transition start is done here; the gate DS:1162 is the caller's
-    public void StartArrivalMusic(int slot) => Guard($"arrival music {slot}", () => Engine.PlayMusic(MusicTransition, slot));
+    public void StartArrivalMusic(int slot) => Guard($"arrival music {slot}", () => ChangeMusic(slot));
+
+    /// <summary>The fade mode of the player's music ramp that lowers the music to silence (sub_45E3D with 0x33, movie operation 0x66).</summary>
+    internal const int SceneFadeOut = 0x33;
+
+    /// <summary>A story scene has faded its music out (the player's ramp to silence) and no music change has come since.</summary>
+    internal bool SceneMusicFadingOut { get; set; }
+
+    /// <summary>The player's music ramp (movie operations 0x65 and 0x66): the engine's fade, noting a fade to silence for the next music change.</summary>
+    public void SceneFade(int milliseconds, int mode)
+    {
+        Engine.FadeMusic(milliseconds, mode);
+        SceneMusicFadingOut = mode == SceneFadeOut;
+    }
+
+    // the transition of five seconds to another music. orig: sub_45F75 fades the playing music out and polls the millisecond counter until the fade time has passed, with the screen as it is
+    // and the game stopped. DIVERGENCE: after a story scene that faded its music out itself, the change does not wait for its fade-out (the old music goes on fading to silence in the
+    // background, as when the counter answers at once): the arena's opening ends on a black screen, and the original's wait held it there five seconds longer while the region loaded (play-test
+    // of 0.9.1: about seven seconds of black before the arena)
+    private void ChangeMusic(int sound)
+    {
+        var waits = Device.WaitsForFades;
+        if (SceneMusicFadingOut)
+        {
+            Device.WaitsForFades = false;
+        }
+        try
+        {
+            Engine.PlayMusic(MusicTransition, sound);
+        }
+        finally
+        {
+            Device.WaitsForFades = waits;
+            SceneMusicFadingOut = false;
+        }
+    }
 
     /// <summary>The combat host's music call: the music volume (the combat start raises it by 15, the end lowers it by 15).</summary>
     // orig: sub_45D1A exe 0x3B11A (SoundEngine.SetMusicVolume); CombatState.MusicByte is the byte 3931:02AE the combat code adds to and subtracts from

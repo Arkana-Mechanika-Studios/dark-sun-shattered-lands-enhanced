@@ -3,8 +3,8 @@ using System.Text.Json;
 namespace DarkSun.Content;
 
 /// <summary>
-/// Where the player's installed game is: the DSUN_GAME environment variable, else the "game" key of
-/// dsun.local.json in this folder or an enclosing one (the project's machine-local settings). The game
+/// Where the player's installed game is: the folder the running program chose (<see cref="Chosen"/>: the launcher's or the settings'), else the DSUN_GAME environment
+/// variable, else the "game" key of dsun.local.json in this folder or an enclosing one (the project's machine-local settings). The game
 /// folder is only ever read.
 /// </summary>
 public static class GameDirectory
@@ -12,8 +12,16 @@ public static class GameDirectory
     /// <summary>The environment variable that names the game folder.</summary>
     public const string EnvironmentVariable = "DSUN_GAME";
 
-    /// <summary>The game folder, or null when neither the environment nor the machine-local settings name an existing one.</summary>
-    public static string? Locate(string? startFolder = null) => FromEnvironment() ?? FromLocalSettings(startFolder);
+    /// <summary>
+    /// The game folder the running program plays from, set by the host once it has resolved it (the launcher's choice or the settings file's); every later
+    /// <see cref="Locate"/> answers it. Null: none chosen (the tools and tests, which use the environment or dsun.local.json).
+    /// </summary>
+    // a player's machine has neither DSUN_GAME nor dsun.local.json: without this, the creation screen and the game's interface text found no game (0.9.1 play-test)
+    public static string? Chosen { get; set; }
+
+    /// <summary>The game folder, or null when neither the chosen folder, the environment nor the machine-local settings name an existing one.</summary>
+    public static string? Locate(string? startFolder = null) =>
+        Chosen is { Length: > 0 } chosen && Directory.Exists(chosen) ? chosen : FromEnvironment() ?? FromLocalSettings(startFolder);
 
     /// <summary>The folder DSUN_GAME names, when it exists.</summary>
     public static string? FromEnvironment()

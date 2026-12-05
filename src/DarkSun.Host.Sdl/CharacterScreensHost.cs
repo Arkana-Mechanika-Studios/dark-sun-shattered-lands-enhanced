@@ -109,6 +109,12 @@ internal sealed class CharacterScreensHost
         Settled();
     }
 
+    /// <summary>
+    /// Paints what lies behind the screens on the stack's page before a screen's window is built from the rules' state (the title's fill); none: the page is left as it is (the world
+    /// window draws the world under the screens itself).
+    /// </summary>
+    internal Action? Behind { get; set; }
+
     /// <summary>Draws the scene (the world and the interface) on the stack's page (the world window's); none: the page is left as it is.</summary>
     internal Action? SceneRepaint { get; set; }
 
@@ -263,15 +269,16 @@ internal sealed class CharacterScreensHost
     {
         try
         {
-            _creation ??= GameDirectory.Locate() is { } folder
-                ? new CreationWindow(_gui.Stack, _session.World, folder, Party)   // the session's one stack: its page and input queue
-                : throw new InvalidOperationException("The game folder is not known.");
+            // the session's game folder (the launcher's choice): the lookup of the tools (DSUN_GAME, dsun.local.json) finds nothing on a player's machine
+            _creation ??= new CreationWindow(_gui.Stack, _session.World, _session.Folder, Party);   // the session's one stack: its page and input queue
             _creation.Begin(slot, edit);
             Status = _creation.Status;
         }
         catch (Exception x) when (x is InvalidOperationException or IOException)
         {
             Status = $"the creation screen cannot open: {x.Message}";
+            // the status line is not shown to the player: the log (and a problem report) must say why the click did nothing
+            Console.Error.WriteLine(Status);
         }
     }
 
@@ -322,6 +329,8 @@ internal sealed class CharacterScreensHost
         {
             _session.Guard("screens", () =>
             {
+                // the statistics window draws its frame picture only: the screen it follows (creation fills the whole page) stays around it unless what is behind is painted first
+                Behind?.Invoke();
                 if (Open().Adopt())
                 {
                     Settled();

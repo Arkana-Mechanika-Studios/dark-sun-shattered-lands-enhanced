@@ -177,7 +177,8 @@ internal sealed class GameSession : IRegionSwitch, IRegionHost
         // the player's music ramps (sub_45E3D, movie operations 0x65 and 0x66) are the engine's fade
         if (sound is not null)
         {
-            movies.Host.Fade = sound.FadeMusic;
+            // the session's own sound notes a fade to silence, so the next music change does not hold the screen for it (SdlSound.SceneFade)
+            movies.Host.Fade = Sound is { } own && ReferenceEquals(own.Engine, sound) ? own.SceneFade : sound.FadeMusic;
         }
         return movies;
     }
