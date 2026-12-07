@@ -176,8 +176,7 @@ are kept; the ones found so far are listed in [docs/ORIGINAL_BUGS.md](docs/ORIGI
 
 Thanks to [OpenDS](https://github.com/VirInvictus/opends) (VirInvictus) for its open documentation of the game's
 file formats, its script machine and its executable, and for its catalogue of the original program's functions:
-its names and findings are a cross-check throughout this work (they are used as reference, never as proof: every
-reconstructed function is still matched against the original's own bytes).
+its names and findings are a cross-check throughout this work.
 
 ## License
 
