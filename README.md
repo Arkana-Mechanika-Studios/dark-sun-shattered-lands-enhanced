@@ -158,7 +158,7 @@ Everything else, with the command-line forms and the switches for testing, is in
 
 ## Status
 
-Playable from start to end. Preview releases: every part of the game is ported, but it has not yet been played by hand from start to finish. As of 2026-12-07:
+Playable from start to end. As of 2026-12-07:
 
 * **Ported:** all 1861 gameplay functions of the original are ported or replaced by the host (1556 ported, 305 replaced by the host's own services, 0 remaining).
 * **Checked against the original:** 90.0% of the ported functions replay cases recorded from the original or are exercised by an equal whole-game replay (209 and 1191 functions); 144 are tested from the code only and 12 have no test yet.

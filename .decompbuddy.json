@@ -1,6 +1,6 @@
 {
   "title": "Dark Sun Shattered Lands Enhanced",
-  "description": "Dark Sun: Shattered Lands (SSI, 1993) rebuilt in C# to run natively on today's Windows and Linux, without DOSBox, and to play exactly like the original. The rules of the game are rewritten from the original program and checked against it running; the screens, music and sound are drawn and played from your own copy of the game. Playable from start to end. Preview releases: every part of the game is ported, but it has not yet been played by hand from start to finish.",
+  "description": "Dark Sun: Shattered Lands (SSI, 1993) rebuilt in C# to run natively on today's Windows and Linux, without DOSBox, and to play exactly like the original. The rules of the game are rewritten from the original program and checked against it running; the screens, music and sound are drawn and played from your own copy of the game. Playable from start to end.",
   "art": "docs/screenshots/arena.png",
   "install_notes": "Use your own installation of the DOS release of Dark Sun: Shattered Lands, version 1.10 (the folder with DSUN.EXE, GPLDATA.GFF, RESOURCE.GFF and SEGOBJEX.GFF). Run the launcher, choose that folder with Change... and press Play. The game folder is only read, never changed. Saves and settings go to your user folder (%LOCALAPPDATA%\\DarkSunRewrite on Windows, ~/.local/share/DarkSunRewrite on Linux)."
 }
