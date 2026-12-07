@@ -186,7 +186,8 @@ internal static class AppCommand
                     break;
                 case PlayCommand.StepKind.Click:
                     title.Click(step.A, step.B);
-                    Console.WriteLine($"click ({step.A}, {step.B}): {title.Status}; {title.Screens.Status}; screens {(title.Screens.Active ? "open" : "closed")}, {title.Screens.Screens.Open}");
+                    Console.WriteLine($"click ({step.A}, {step.B}): {title.Status}; {title.Screens.Status}; screens {(title.Screens.Active ? "open" : "closed")}, {title.Screens.Screens.Open}; "
+                        + $"creation {(title.Screens.CreationActive ? "open" : "closed")}; game text {(DarkSun.Core.Text.OriginalText.Available ? "read" : "missing")}");
                     break;
                 case PlayCommand.StepKind.Key:
                     title.Key(step.Name.ToLowerInvariant() switch { "esc" => SdlKeyEscape, "enter" => SdlKeyReturn, var n => n[0] });

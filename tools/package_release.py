@@ -17,6 +17,8 @@ Each package also carries the MT-32 emulation as separate, replaceable libraries
 empty MT32_ROMS folder with its README.txt; it refuses to pack without them, and refuses any ROM file (the player's MT-32 ROMs are never packed).
 The Linux package built on a machine without the SDL 3 runtime library (libSDL3.so.0) is packed without it and says so: the player's system then
 needs its own SDL 3 (libsdl3-0 where the distribution has it); the CI job on Linux builds SDL 3 from its source release, and the package carries it.
+With the game folder known, each package for this machine's own system is then played as on a player's machine (smoke_package.py: the folder known only from
+the settings file, character creation opened, the game's text read); a package that fails is deleted. --no-smoke skips it.
 """
 import argparse
 import gzip
@@ -32,6 +34,9 @@ import tarfile
 import zipfile
 import zlib
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import smoke_package  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / 'build' / 'release-work'
@@ -325,6 +330,9 @@ def package(rid, ver, out, folder, documents, game=None, require_game=False):
     refuse_unless_clean(files, game, require_game)
     if missing := missing_parts(files, rid):
         raise Refused(f'the {rid} package lacks the MT-32 parts ' + ', '.join(missing) + '; nothing is packed')
+    # the program cannot start without SDL 3: a build from a checkout that does not find the project's copy (toolchain/sdl3) publishes without it
+    if rid.startswith('win') and 'SDL3.dll' not in files:
+        raise Refused(f'the {rid} package lacks SDL3.dll (the build did not find toolchain/sdl3 from this checkout); nothing is packed')
     top = f'{NAME}-{ver}-{rid}'
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -340,6 +348,7 @@ def main(argv=None):
     ap.add_argument('--linux-sdl', help='the libSDL3.so.0 to carry in the Linux package (default: the system\'s, on Linux)')
     ap.add_argument('--out', default=str(WORK), help='output folder (default build/release-work)')
     ap.add_argument('--require-game', action='store_true', help='fail when no game folder is known for the game-text check')
+    ap.add_argument('--no-smoke', action='store_true', help="do not play the packages as on a player's machine")
     args = ap.parse_args(argv)
     ver = version()
     game = game_folder()
@@ -351,6 +360,13 @@ def main(argv=None):
                   "player's own SDL 3. Build it on Linux (CI does) or pass --linux-sdl PATH.", file=sys.stderr)
         folder = publish(rid, sdl)
         target = package(rid, ver, args.out, folder, documents, game, args.require_game)
+        if game and not args.no_smoke and smoke_package.runs_here(target):
+            try:
+                print(f'{target.name}: plays as on a player\'s machine: {smoke_package.smoke(target, game)}')
+            except smoke_package.SmokeFailed:
+                target.unlink()
+                Path(str(target) + '.sha256').unlink()
+                raise
         print(f'{target} ({target.stat().st_size / 1e6:.1f} MB), sha256 {Path(str(target) + ".sha256").read_text().split()[0]}')
     return 0
 

@@ -6,7 +6,7 @@ and no date yet.
 
 ## Where it stands
 
-As of 2026-11-27: all 1861 functions of the original's game logic are ported (1556) or replaced by the program's own services (305, such as the window, the sound card and the files). Of the ported ones, 887 are exercised by whole-game sessions that end equal to the original's and 437 more replay cases recorded from the original; 201 are tested from the code only, and 31 have no test yet.
+As of 2026-12-07: all 1861 functions of the original's game logic are ported (1556) or replaced by the program's own services (305, such as the window, the sound card and the files). Of the ported ones, 1191 are exercised by whole-game sessions that end equal to the original's and 209 more replay cases recorded from the original; 144 are tested from the code only, and 12 have no test yet.
 
 | Part of the game | Reached by whole-game sessions compared with the original |
 |---|---|

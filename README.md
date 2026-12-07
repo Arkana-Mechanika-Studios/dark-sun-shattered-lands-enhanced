@@ -1,5 +1,7 @@
 # Dark Sun Shattered Lands Enhanced
 
+[![Listed on Decomp Buddy](https://decompbuddy.com/badge.svg)](https://decompbuddy.com/games/dark-sun-shattered-lands-dark-sun-shattered-lands-enhanced-ibm-pc-ms-dos)
+
 *Dark Sun: Shattered Lands*, SSI's 1993 role-playing game of Athas, a world burnt to sand and salt under a
 crimson sun, where sorcerer-kings rule the last cities, magic kills the land it draws on, every mind has a
 psionic power and slaves fight for their lives in the arena of Draj, rebuilt in C# to run natively on
@@ -156,10 +158,10 @@ Everything else, with the command-line forms and the switches for testing, is in
 
 ## Status
 
-Not playable end to end yet, and there is no release. As of 2026-11-27:
+Preview releases: every part of the game is ported, but it has not yet been played by hand from start to finish. As of 2026-12-07:
 
 * **Ported:** all 1861 gameplay functions of the original are ported or replaced by the host (1556 ported, 305 replaced by the host's own services, 0 remaining).
-* **Checked against the original:** 85.1% of the ported functions replay cases recorded from the original or are exercised by an equal whole-game replay (437 and 887 functions); 201 are tested from the code only and 31 have no test yet.
+* **Checked against the original:** 90.0% of the ported functions replay cases recorded from the original or are exercised by an equal whole-game replay (209 and 1191 functions); 144 are tested from the code only and 12 have no test yet.
 * **Reached by whole-game replays:** 33 of 33 regions, 250 of 250 scripts, 55 of 55 fights, 27 of 27 interface windows, 13 of 13 cinematics, 181 of 181 sounds and 31 of 31 pieces of music.
 
 Every number is generated: `docs/verification/completeness.json`. What remains is reaching the rest of the game in recorded sessions and the problems those sessions find; please report anything that differs from the original.
@@ -169,6 +171,13 @@ the arena the game has been reached only by the recorded sessions counted above,
 
 What is left, part by part: [docs/ROADMAP.md](docs/ROADMAP.md). The original's own bugs are part of the game and
 are kept; the ones found so far are listed in [docs/ORIGINAL_BUGS.md](docs/ORIGINAL_BUGS.md).
+
+## Thanks
+
+Thanks to [OpenDS](https://github.com/VirInvictus/opends) (VirInvictus) for its open documentation of the game's
+file formats, its script machine and its executable, and for its catalogue of the original program's functions:
+its names and findings are a cross-check throughout this work (they are used as reference, never as proof: every
+reconstructed function is still matched against the original's own bytes).
 
 ## License
 

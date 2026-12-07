@@ -276,12 +276,6 @@ public sealed partial class GuiTextWindow
         return chosen;
     }
 
-    /// <summary>Chooses the item in <paramref name="slot"/> without a click or key (the hidden host answers by itself); <see cref="Finish"/> then ends the wait with it.</summary>
-    public void Answer(int slot)
-    {
-        Selected = slot;
-    }
-
     /// <summary>Everything closes: the three windows, the gathered text, the portrait bitmap; the world's screen is drawn again.</summary>
     // orig: sub_856F5 exe 0x7D655: sub_856C0, DS:1F0D = 1, the windows freed (sub_6BC8F(window, 0)) and cleared, the portrait freed, sub_27CC9 (the world's), sub_39A8E (the display refresh)
     public void Close()

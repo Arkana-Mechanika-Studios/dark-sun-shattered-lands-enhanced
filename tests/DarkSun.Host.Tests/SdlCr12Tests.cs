@@ -248,4 +248,9 @@ public sealed partial class SdlPlaythroughTests
     // the region's exit challenge is answered with the word the script holds in local string 0 ({"local_string": 0}), read from the player's copy on both sides.
     [Fact]
     public void Cr14PlaythroughStageTenChallenge() => ReplayPacket("playthrough/cr14-stage10-challenge", "cr14-stage10-challenge", 0, expectedMenuIoFiles: 2);
+
+    // Recorded-session full playthrough, stage 11 (oracle/contracts/playthrough/cr14-stage11-gate): north and east across region 38, the guard's fight near (75,8) won
+    // under computer control, the bone gate opened with a look-click, the north exit's question answered yes, into region 10 at (34,94), a menu save
+    [Fact]
+    public void Cr14PlaythroughStageElevenGate() => ReplayPacket("playthrough/cr14-stage11-gate", "cr14-stage11-gate", 0, expectedMenuIoFiles: 2);
 }

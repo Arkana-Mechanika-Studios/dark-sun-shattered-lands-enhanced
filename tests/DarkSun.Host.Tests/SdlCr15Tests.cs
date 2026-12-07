@@ -134,8 +134,15 @@ public sealed partial class SdlPlaythroughTests
 
     private static string SweepsFolder => PlaythroughCase.Folder("sweeps");
 
+    /// <summary>
+    /// The variable naming the stages one process replays ("kind/stage" joined by commas): the C# test runner (a tool of the maintainers (not published)) splits the sweep
+    /// over several processes, because SDL runs one replay at a time in a process. Unset: every stage.
+    /// </summary>
+    public const string StagesVariable = "DSUN_CR15_STAGES";
+
     public static IEnumerable<object[]> Cr15Stages()
     {
+        var only = Environment.GetEnvironmentVariable(StagesVariable) is { Length: > 0 } list ? new HashSet<string>(list.Split(',')) : null;
         var found = false;
         foreach (var kind in new[] { "regions", "fights", "scenes", "music", "scripts", "sounds", "windows", "regenerations", "creations", "screens" })
         {
@@ -146,6 +153,10 @@ public sealed partial class SdlPlaythroughTests
             }
             foreach (var stage in JsonNode.Parse(File.ReadAllText(aggregate))!["stages"]!.AsArray())
             {
+                if (only is not null && !only.Contains($"{kind}/{(string)stage!["stage"]!}"))
+                {
+                    continue;
+                }
                 found = true;
                 yield return [kind, (string)stage!["stage"]!];
             }

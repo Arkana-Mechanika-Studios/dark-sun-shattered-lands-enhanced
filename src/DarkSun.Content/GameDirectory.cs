@@ -13,6 +13,14 @@ public static class GameDirectory
     public const string EnvironmentVariable = "DSUN_GAME";
 
     /// <summary>
+    /// Set to "1" to run as on a player's machine: the developer lookups (<see cref="FromEnvironment"/>, <see cref="FromLocalSettings"/>) find nothing, so only
+    /// the folder the program chose counts (the package's smoke test, a tool of the maintainers (not published), runs the game this way from inside the project).
+    /// </summary>
+    public const string PlayerMachineVariable = "DSUN_PLAYER_MACHINE";
+
+    private static bool PlayerMachine => Environment.GetEnvironmentVariable(PlayerMachineVariable) == "1";
+
+    /// <summary>
     /// The game folder the running program plays from, set by the host once it has resolved it (the launcher's choice or the settings file's); every later
     /// <see cref="Locate"/> answers it. Null: none chosen (the tools and tests, which use the environment or dsun.local.json).
     /// </summary>
@@ -26,6 +34,10 @@ public static class GameDirectory
     /// <summary>The folder DSUN_GAME names, when it exists.</summary>
     public static string? FromEnvironment()
     {
+        if (PlayerMachine)
+        {
+            return null;
+        }
         var fromEnvironment = Environment.GetEnvironmentVariable(EnvironmentVariable);
         return !string.IsNullOrEmpty(fromEnvironment) && Directory.Exists(fromEnvironment) ? fromEnvironment : null;
     }
@@ -33,6 +45,10 @@ public static class GameDirectory
     /// <summary>The "game" key of the first dsun.local.json found from <paramref name="startFolder"/> (default: the program's folder) upward, when it names an existing folder.</summary>
     public static string? FromLocalSettings(string? startFolder = null)
     {
+        if (PlayerMachine)
+        {
+            return null;
+        }
         for (var folder = new DirectoryInfo(startFolder ?? AppContext.BaseDirectory); folder != null; folder = folder.Parent)
         {
             var settings = Path.Combine(folder.FullName, "dsun.local.json");

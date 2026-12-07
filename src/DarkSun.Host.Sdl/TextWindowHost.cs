@@ -1,4 +1,5 @@
 using DarkSun.Content.Graphics;
+using DarkSun.Core.Frontend;
 using DarkSun.Presentation;
 using DarkSun.Presentation.Gui;
 using static DarkSun.Host.Sdl.SdlNative;
@@ -72,12 +73,17 @@ internal sealed class TextWindowHost : ITextWindowInput, IGuiTextWindowHost, IDi
         {
             if (Answers is { } answers)
             {
+                // the replay's dismissal reaches the text window's own handler as the Enter key (the recording keeps that the text was dismissed, not
+                // which of Esc, Enter, Space or a click did it; each ends the wait the same way), so the handler is what a replay checks
                 answers.WaitForDismiss(window);
+                _windows.TextMessage(GuiMessage.KeyPressed(BiosKey.Enter));
+                if (_windows.Waiting)
+                {
+                    throw new InvalidOperationException("The text window's handler did not take the dismissal.");
+                }
+                return;
             }
-            else
-            {
-                AnsweredScreens.Add(Capture());
-            }
+            AnsweredScreens.Add(Capture());
             _windows.Dismiss();
             return;
         }
@@ -103,7 +109,13 @@ internal sealed class TextWindowHost : ITextWindowInput, IGuiTextWindowHost, IDi
                 {
                     // orig: the choice wait sub_859A9 ends as for a click: the chosen item flashes three times (sub_284FD(1) after each state) before the wait ends; the screen
                     // witness of oracle/contracts/sweeps/scripts/cr16-gpl168-x2 (mode presents) shows the six frames of each choice
-                    _windows.Answer(slot);
+                    // the replay's choice reaches the menu window's own handler as a click on the item's button (the recording keeps the item, not
+                    // whether a click or its key chose it)
+                    _windows.MenuMessage(GuiMessage.ControlPressed(GuiTextWindow.FirstItem + slot));
+                    if (_windows.Selected != slot)
+                    {
+                        throw new InvalidOperationException($"The menu window's handler did not take the choice of slot {slot}.");
+                    }
                     return _windows.Finish();
                 }
                 _windows.Dismiss();
