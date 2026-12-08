@@ -327,15 +327,7 @@ internal sealed class CharacterScreensHost
         var creating = _creation is { Active: true };
         if (open && !creating && _stackScreens?.Window is null)
         {
-            _session.Guard("screens", () =>
-            {
-                // the statistics window draws its frame picture only: the screen it follows (creation fills the whole page) stays around it unless what is behind is painted first
-                Behind?.Invoke();
-                if (Open().Adopt())
-                {
-                    Settled();
-                }
-            });
+            AdoptOpened();
         }
         else if (!open && _stackScreens?.Window is not null)
         {
@@ -353,6 +345,29 @@ internal sealed class CharacterScreensHost
             _pendingRemembered = -1;
             _session.Guard("screens", () => remembered(slot));
         }
+    }
+
+    /// <summary>
+    /// A screen the rules opened inside a message's dispatch (the HUD main callback's letter keys from a window of the interface) gets its stack window at once, as the original's opener
+    /// builds and activates it there; closing and resuming stay with the frame's synchronisation.
+    /// </summary>
+    // orig: sub_79E43 exe 0x71153, the 0x62A case: the closer runs, then the opener (the statistics screen's sub_916D2) makes its window the active one; native
+    // screens/cr16-screen-options-about-c1: V on the options window's credits page leaves the statistics window active (event key-v) and RETURN closes it
+    internal void AdoptOpened()
+    {
+        if (Screens.Open == CharacterScreen.None || _creation is { Active: true } || _stackScreens?.Window is not null)
+        {
+            return;
+        }
+        _session.Guard("screens", () =>
+        {
+            // the statistics window draws its frame picture only: the screen it follows (creation fills the whole page) stays around it unless what is behind is painted first
+            Behind?.Invoke();
+            if (Open().Adopt())
+            {
+                Settled();
+            }
+        });
     }
 
     // the stack's loop for the input that was queued: one message at a time, each followed by the display exchange; then the page is kept

@@ -170,6 +170,7 @@ public sealed class GuiStack : IGuiMessageSource
 
     /// <summary>Loads a PAL resource of RESOURCE.GFF into the palette registers.</summary>
     /// <param name="id">the PAL resource id</param>
+    // orig: sub_6BD9C exe 0x6224C; DIVERGENCE: a missing PAL throws, the original writes nothing
     public void UsePalette(int id)
     {
         var palette = Palette.Read(Resources.Chunk("PAL ", id) ?? throw new InvalidDataException($"RESOURCE.GFF has no PAL {id}."));
@@ -261,6 +262,11 @@ public sealed class GuiStack : IGuiMessageSource
     // orig: sub_70F38 (ovl_170: n times sub_1C274, the retrace wait)
     public Action<int>? WaitRetraces { get; set; }
 
+    /// <summary>Takes the party screen window that is up (DS:11A4), or none when it closes: the popups show it again when they close (GuiInterface wires it to its PopupWindows).</summary>
+    // orig: DS:11A4 is set by the openers sub_7536B (exe 0x6C25C) and sub_916D2 (exe 0x8A515) and cleared by their closers (exe 0x6C692, 0x8A7D4); sub_5F861 and sub_5FE89 show it
+    // (sub_364D8) when they take their popup down
+    public Action<GuiOpenWindow?>? ScreenWindowChanged { get; set; }
+
     /// <summary>
     /// Runs <paramref name="draw"/> with the software cursor off the page: erased before, its erase and draw locked during, drawn again after. The original draws its windows on the work page
     /// and shows them by flipping pages, so its cursor never lies under what a window's paint hooks draw; on the stack's one page the nested erase and draw pairs of the drawing (a show, its
@@ -284,7 +290,7 @@ public sealed class GuiStack : IGuiMessageSource
     }
 
     /// <summary>Shows the page, then waits for a number of retraces: the pause of a button flash or of a label left on the screen.</summary>
-    // orig: sub_70F38 (ovl_170/sub_70f38.c), after the page shown (sub_284FD)
+    // orig: sub_70F38 exe 0x67948 (ovl_170/sub_70f38.c), after the page shown (sub_284FD)
     public void Delay(int retraces)
     {
         Display.Present();

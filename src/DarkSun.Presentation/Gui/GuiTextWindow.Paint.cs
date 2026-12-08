@@ -10,14 +10,14 @@ public sealed partial class GuiTextWindow
 {
     // ---------------------------------------------------------------- the paint hooks
 
-    // sub_84CD0: the interface picture 0xF at the window's origin, before the controls
+    // orig: sub_84CD0 exe 0x7CC30: the interface picture 0xF at the window's origin, before the controls
     private int PanelPaint(GuiOpenWindow window)
     {
         _panel.Draw(PanelPicture, window.X, window.Y, 0);
         return 0;
     }
 
-    // sub_86010: the portrait, after the controls
+    // orig: sub_86010 exe 0x7DF70: the portrait, after the controls
     private int PortraitPaint()
     {
         DrawPortrait(_portrait);

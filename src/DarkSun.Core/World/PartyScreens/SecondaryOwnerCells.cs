@@ -34,9 +34,12 @@ public sealed partial class SecondaryOwnerCells(GameWorld world)
     /// <summary>The world whose items are shown.</summary>
     public GameWorld World { get; } = world ?? throw new ArgumentNullException(nameof(world));
 
-    /// <summary>The graph node each cell shows (-1 for none).</summary>
-    // orig: DS:9408, six words
-    public short[] CellNodes { get; } = [Empty, Empty, Empty, Empty, Empty, Empty];
+    /// <summary>The graph node each cell shows (-1 for none). They start at 0 and keep their values until the owner's items are numbered again.</summary>
+    // orig: DS:9408, six words, 0 in the executable's data; only sub_8AE3A sets them (to -1, then the numbered rows), so an inventory opened with a counterpart that is
+    // not a creature (sub_7536B gives the cells their handler but does not number them) presses and describes the words as an earlier shop left them, or 0
+    // BUG: with such a counterpart the cells name rows of an empty owner graph, so they offer item 0 (or the rows an earlier shop left) for sale
+    // (found by screens/cr16-screen-odd-counterpart-cells-c1)
+    public short[] CellNodes { get; } = new short[6];
 
     /// <summary>The page of cells shown: the cells are the items numbered 6 * page + 1 to 6 * page + 6.</summary>
     // orig: DS:2ED0

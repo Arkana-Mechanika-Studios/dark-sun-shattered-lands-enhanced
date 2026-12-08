@@ -252,6 +252,7 @@ public sealed class GuiCharacterScreens
         _stack.SetInputMode(InputMode);
         var window = _stack.OpenWindow(InventoryTemplate, 0, 0, InventoryMessage) ?? throw new InvalidOperationException("The inventory window could not be opened.");
         (Window, _kind) = (window, GuiCharacterScreen.Inventory);
+        _stack.ScreenWindowChanged?.Invoke(window);
         var canvas = kit.Canvas(window);
         var controls = canvas.Controls;
         var pieces = kit.Pieces;
@@ -291,7 +292,9 @@ public sealed class GuiCharacterScreens
         }
         controls.SetState(CharacterScreens.InventoryButton, GuiButtonState.Press);
         _stack.Dispatcher.SetIdleCallback(message => world.HudHelp.Callback(Words(message)));
-        if ((ushort)world.Inventory.State.SecondaryOwner < InventoryState.NoSecondary)
+        // orig: sub_7536B exe 0x6C462: the six cells' handler and the disabled buttons follow the counterpart argument below 0x270F, also one that is not a creature
+        // (whose DS:179C the opener sets back to 0x270F before)
+        if ((ushort)secondary < InventoryState.NoSecondary)
         {
             for (var control = SecondaryFirst; control <= SecondaryLast; control++)
             {
@@ -320,6 +323,7 @@ public sealed class GuiCharacterScreens
         _stack.SetInputMode(InputMode);
         var window = _stack.OpenWindow(StatisticsTemplate, 0, StatisticsTop, StatisticsMessage) ?? throw new InvalidOperationException("The statistics window could not be opened.");
         (Window, _kind) = (window, GuiCharacterScreen.Statistics);
+        _stack.ScreenWindowChanged?.Invoke(window);
         var canvas = kit.Canvas(window);
         var controls = canvas.Controls;
         var pieces = kit.Pieces;
@@ -376,6 +380,7 @@ public sealed class GuiCharacterScreens
         {
             var inventory = _kind == GuiCharacterScreen.Inventory;
             Window = null;
+            _stack.ScreenWindowChanged?.Invoke(null);
             _presentation.Window = null;
             _presentation.Portraits = null;
             _stack.Inventory.Colours.Text = InterfaceColours.InitialText;

@@ -15,7 +15,6 @@ namespace DarkSun.Host.Sdl;
 /// until a Start, then those of PlayCommand (--click X Y walks, --tport, --frames, ...), and the last screen is written as a PNG.
 /// </summary>
 // orig: `_main` exe 0x1A521, seg 1512 (the title call 42A0:0020, the loop on DS:11DA, the DS:116A restart after a game over); the maintainers' notes (not published)
-// orig: sub_6BD9C exe 0x6224C (mapped by the gap audit: this reproduces it)
 internal static class AppCommand
 {
     /// <summary>

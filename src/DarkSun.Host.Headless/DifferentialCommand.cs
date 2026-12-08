@@ -209,12 +209,15 @@ internal static class DifferentialCommand
     // the adapters that answer a function key, in the order they are asked: the first that supports the key calls the product method
     private static readonly (Func<string, bool> Supports, Func<string, JsonObject, JsonObject, long> Invoke)[] Adapters =
     [
+        (DifferentialContent.Supports, DifferentialContent.Invoke),
+        (DifferentialAudio.Supports, DifferentialAudio.Invoke),
         (DifferentialNext.Supports, DifferentialNext.Invoke),
         (DifferentialParty.Supports, DifferentialParty.Invoke),
         (DifferentialInventory.Supports, DifferentialInventory.Invoke),
         (DifferentialCreation.Supports, DifferentialCreation.Invoke),
         (DifferentialGuiWave3.Supports, DifferentialGuiWave3.Invoke),
         (DifferentialGuiWave4.Supports, DifferentialGuiWave4.Invoke),
+        (DifferentialGuiWave5.Supports, DifferentialGuiWave5.Invoke),
         (DifferentialGuiWave2.Supports, DifferentialGuiWave2.Invoke),
         (DifferentialGui.Supports, DifferentialGui.Invoke),
     ];

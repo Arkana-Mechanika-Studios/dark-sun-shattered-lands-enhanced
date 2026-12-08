@@ -55,6 +55,10 @@ public enum ScreenResult
 
     /// <summary>The operation belongs to a part that is not ported yet (the screen cannot go on with it).</summary>
     NotPorted,
+
+    /// <summary>The click was handled and drew what it changed itself: the screen's window is not drawn again (the shop's MORE and SELL).</summary>
+    // orig: sub_758B1's MORE and SELL cases end at its common exit (overlay offset 0xF5C) without a show of the window (sub_364D8)
+    Drawn,
 }
 
 /// <summary>
@@ -288,6 +292,16 @@ public sealed class CharacterScreens : IInventoryPresentation
         State.SelectedActor = actor;
         ActiveActor = actor;
         State.SecondaryOwner = secondary;
+        // orig: exe 0x6C3DF: a secondary owner below 0x270F (unsigned) gets the 80-node graph buffer DS:542E (the graph allocation of 0x50 nodes of 0xA bytes), whatever its kind; sub_75780 frees
+        // it and stores the null the free returns. The cell callback draws the stats panel (which disables SELL) only while DS:542E is null (exe 0x6D1F0)
+        // the buffer is a zero-filled allocation (farcalloc): a counterpart that is not a creature leaves it empty, so its cells name node 0 of it, item 0
+        World.ItemHover.SecondaryGraph = (ushort)secondary < NoSecondary ? World.SecondaryCells.Graph : null;
+        if ((ushort)secondary < NoSecondary)
+        {
+            Array.Clear(World.SecondaryCells.Graph);
+            // orig: exe 0x6C407: DS:542A = the combat record of the counterpart's catalog index, before its kind is tested
+            World.SecondaryCells.OwnerCombatant = World.Objects.Entry(secondary).Index;
+        }
         World.SuspendScene();
         Open = CharacterScreen.Inventory;
         ModalLoopRunning = true;
@@ -319,7 +333,6 @@ public sealed class CharacterScreens : IInventoryPresentation
         {
             // orig: sub_7536B sets DS:542A to the secondary owner's combat record and numbers its items into the six cells (sub_8AE3A: the display numbers of its item records)
             var cells = World.SecondaryCells;
-            cells.OwnerCombatant = World.Objects.Entry(State.SecondaryOwner).Index;
             cells.Renumber(cells.OwnerCombatant, State.SecondaryOwner);
             World.Inventory.DrawSecondaryItems();
         }
@@ -341,6 +354,8 @@ public sealed class CharacterScreens : IInventoryPresentation
         PortraitTargetPending = false;
         // orig: sub_75780 never writes DS:179C: the secondary owner stays as the opener left it (the regional replay's trade-close keeps 47)
         State.CellMapPresent = false;
+        // orig: exe 0x6C606: DS:542E freed and set to the null the free returns
+        World.ItemHover.SecondaryGraph = null;
         Open = CharacterScreen.None;
     }
 
@@ -529,9 +544,24 @@ public sealed class CharacterScreens : IInventoryPresentation
         {
             case SplitButton:
                 return Split();
+            case MoreButton:
+                // orig: sub_758B1 overlay offset 0xEA9: DS:2ED0 (the page) + 1, sub_8AE3A (DS:542A, DS:179C) through 4300:002A and sub_8B01D through 4300:0025
+                {
+                    var cells = World.SecondaryCells;
+                    cells.Page++;
+                    cells.Renumber(cells.OwnerCombatant, State.SecondaryOwner);
+                    cells.RedrawPanel();
+                    return ScreenResult.Drawn;
+                }
+            case SellButton:
+                // orig: sub_758B1 overlay offset 0xEC6: with an item held (sub_7BEE0) sub_8B630 through 4300:0020, else nothing
+                if (World.ItemTrade.HasHeldItem)
+                {
+                    World.SecondaryCells.Sell();
+                }
+                return ScreenResult.Drawn;
             default:
-                // DROP puts the held item on the ground (an item-on-the-map service), MORE pages the secondary owner's cells (sub_8AE3A, sub_8B01D) and SELL
-                // is the shop (sub_8B630): none is ported
+                // DROP puts the held item on the ground at the member's place (overlay offset 0xE38: 4281:004D, the default cursor, sub_76FE8, sub_284FD (1)): not ported
                 return ScreenResult.NotPorted;
         }
     }
@@ -673,10 +703,42 @@ public sealed class CharacterScreens : IInventoryPresentation
             }
             else
             {
-                World.Inventory.Exchange(cell);
+                // orig: sub_77472 link 019B..01FB: the cell's item goes under the item scripts' scratch handle 3972:000C (kind byte 1, then the
+                // pool index of the actor graph's node, 3B6A-relative +4) before anything else, and stays there after the exchange (native
+                // screens/cr16-screen-inventory-cells-c1: catalog[0x20A] = item 21 from the exchange click on)
+                World.Objects.SetEntry(World.ItemUse.ScratchHandle, ObjectKind.Item, item);
+                // DIVERGENCE: with no secondary owner (DS:179C 9999) and flag 0x20 on the held object or the scratch handle (039D:08AA), link
+                // 01FE..0308 runs the use-with script (sub_13D0F) instead; that branch is not reproduced here
+                if (!MergeHeld(item))
+                {
+                    World.Inventory.Exchange(cell);
+                }
             }
             RebuildCells(Actor);
         });
+    }
+
+    /// <summary>The held stack joins the cell's stack of the same item: the quantities add and the held graph is freed.</summary>
+    // orig: sub_77472 link 030B..0457: same item id (word +0), both templates below 9999 with the template flag +15 & 2; the held quantity (word +2) is
+    // added to the cell item's, the held graph freed (sub_2BD34 on DS:179E) and DS:17A0 set to -1; otherwise link 045A exchanges (sub_77EBC)
+    private bool MergeHeld(int item)
+    {
+        if (HeldItem() is not { } held)
+        {
+            return false;
+        }
+        var records = new CombatRecords(World.Objects);
+        var target = records.Item(item);
+        if (CombatRecords.Word(target, CombatRecords.ItemId) != CombatRecords.Word(records.Item(held), CombatRecords.ItemId)
+            || !IsStackable(item) || !IsStackable(held))
+        {
+            return false;
+        }
+        System.Buffers.Binary.BinaryPrimitives.WriteInt16LittleEndian(target[CombatRecords.ItemCount..],
+            (short)(CombatRecords.Word(target, CombatRecords.ItemCount) + CombatRecords.Word(records.Item(held), CombatRecords.ItemCount)));
+        World.Contents.Graphs.Free(State.HeldOwner);
+        State.HeldNode = -1;
+        return true;
     }
 
     /// <summary>

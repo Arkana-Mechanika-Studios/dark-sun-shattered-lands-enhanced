@@ -23,6 +23,7 @@ public sealed class ScreensHostTests(ITestOutputHelper output)
     private const int SdlKeyP = 0x1970;
     private const int SdlKeyEscape = 0x011B;
     private const int KeyEnter = 0x1C0D;
+    private const int KeyV = 0x2F76;
 
     private sealed class Rig : IDisposable
     {
@@ -182,5 +183,51 @@ public sealed class ScreensHostTests(ITestOutputHelper output)
         Assert.False(creation.Active);
         Assert.Equal(CharacterScreen.None, world.Screens.Open);
         Assert.NotNull(rig.Ui.EffectWindow);
+    }
+    // orig: sub_79E43 exe 0x71153, the 0x62A case reached from the options window's message callback sub_871DF (event 6 with the closer): the options window closes and the statistics
+    // opener builds its window, which is the active one at once (native screens/cr16-screen-options-about-c1, event key-v)
+    [Fact]
+    public void VOnTheOptionsWindowOpensTheStatisticsWindowAsTheActiveOne()
+    {
+        if (Open() is not { } rig)
+        {
+            return;
+        }
+        using var _ = rig;
+
+        Assert.True(rig.Window.KeyWordPressed(SdlKeyP));
+        Assert.NotNull(rig.Ui.OptionsWindow);
+        Assert.True(rig.Window.KeyWordPressed(KeyV));
+
+        Assert.Null(rig.Ui.OptionsWindow);
+        Assert.Equal(CharacterScreen.Statistics, rig.Game.World.Screens.Open);
+        Assert.NotNull(rig.Gui.Stack.Windows.Active);
+        Assert.Same(rig.Gui.Stack.Windows.Active, rig.Window.Screens!.Window);
+    }
+
+    // orig: sub_77472 exe 0x6E2B2, link 019B: a click with an item held on an occupied cell puts the cell's item under the scratch handle 3972:000C (0x20A) before the exchange
+    // sub_77EBC, and nothing takes it off (native screens/cr16-screen-inventory-cells-c1: SAVE01's first member, cells 7, 18 and 4)
+    [Fact]
+    public void AnExchangeLeavesTheCellsItemUnderTheScratchHandle()
+    {
+        if (Open() is not { } rig)
+        {
+            return;
+        }
+        using var _ = rig;
+        var world = rig.Game.World;
+        var screens = world.Screens;
+        screens.OpenInventory(0);
+        int Click(int cell) => (int)screens.CellClick(InventoryCells.ControlOfCell(cell), CharacterScreens.LeftClick, 0);
+
+        Click(7);
+        Click(18);
+        Click(4);
+        var target = screens.Cells.ItemAt(18);
+        Assert.True(target >= 0);
+        Assert.Equal((int)ScreenResult.Handled, Click(18));
+
+        Assert.Equal((ObjectKind.Item, target), world.Objects.Entry(world.ItemUse.ScratchHandle));
+        Assert.Equal(target, screens.HeldItem());
     }
 }

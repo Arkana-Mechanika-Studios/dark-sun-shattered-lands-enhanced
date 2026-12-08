@@ -71,7 +71,13 @@ public sealed class OptionsPages(OptionsWindow options, HudText hud, AudioSettin
     /// <summary>Whether the credits page has seen its key 0x40; only then does key 0x20 bring the controls page back.</summary>
     // orig: word DS:9CDC, cleared when the credits page is built (sub_87960) and set by key 0x40 (sub_87A94)
     // UNCERTAIN: the name; the keys 0x20 and 0x40 are the callback's mask word, not characters (the events of the page's own button)
-    public bool KeySeen { get; set; }
+    // the word is also the last word of the spell list DS:9B86..DS:9CDD and the action menu's armed word (SpellScreenWindow.GroupPictureArmed): one cell, so the
+    // credits press leaves the list word 171 at 1 (native sweeps/screens/cr16-screen-options-credits-click-c1)
+    public bool KeySeen
+    {
+        get => _hud.World.SpellWindow.GroupPictureArmed;
+        set => _hud.World.SpellWindow.GroupPictureArmed = value;
+    }
 
     private PartsData Data => _hud.World.InterfaceData ?? throw new InvalidOperationException("The interface data is not loaded (LoadExecutableTables).");
 

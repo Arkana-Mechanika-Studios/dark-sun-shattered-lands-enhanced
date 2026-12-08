@@ -14,20 +14,22 @@ nearest harmless thing. Everything else the rewrite does differently on purpose 
 
 | Area | Bugs kept |
 |---|---|
-| Content | 1 |
+| Content | 2 |
 | Core/Audio | 3 |
 | Core/Characters | 1 |
 | Core/Frontend | 4 |
 | Core/Scripting | 3 |
 | Core/Text | 3 |
-| Core/World | 20 |
+| Core/World | 21 |
 | Presentation | 2 |
-| total | 37 |
+| total | 39 |
 
 ## Content
 
 - `Remove`, [`DarkSun.Content/Graphics/BitmapFrameRemoval.cs:27`](../src/DarkSun.Content/Graphics/BitmapFrameRemoval.cs#L27), original: `sub_5E2AD`  
   the last step subtracts 4 from the size's low word and then subtracts the borrow from that same low word (sbb [si], 0 instead of [si+2]), so a size whose low word is below 4 (a resource of 64 KiB or more) loses one more and keeps its high word
+- `Move`, [`DarkSun.Content/Graphics/BitmapFrameRemoval.cs:67`](../src/DarkSun.Content/Graphics/BitmapFrameRemoval.cs#L67), original: `sub_20B8F`, `exe 0x15F8F`, `0980:738F`  
+  so a move of a single byte does nothing: removing the last frame when exactly one byte follows its slot leaves that byte where it was (found by the content-v1-3 differential campaign)
 
 ## Core/Audio
 
@@ -98,6 +100,8 @@ nearest harmless thing. Everything else the rewrite does differently on purpose 
   the permission for a psionic power is asked for the index 0xB2E + the power, not the power: the original adds the icon offset to the register before it subtracts 0x8A for the call (sub_5FFBC asks for the power itself). The question is asked as the original asks it
 - `Redraw`, [`DarkSun.Core/World/PartyScreens/QuickSpellPanel.cs:123`](../src/DarkSun.Core/World/PartyScreens/QuickSpellPanel.cs#L123)  
   the icon is already added when the permission is asked for (see above)
+- `CellNodes`, [`DarkSun.Core/World/PartyScreens/SecondaryOwnerCells.cs:40`](../src/DarkSun.Core/World/PartyScreens/SecondaryOwnerCells.cs#L40), original: `DS:9408`, `sub_8AE3A`  
+  with such a counterpart the cells name rows of an empty owner graph, so they offer item 0 (or the rows an earlier shop left) for sale (found by screens/cr16-screen-odd-counterpart-cells-c1)
 - `BeforeRemove`, [`DarkSun.Core/World/Powers/EffectServices.cs:201`](../src/DarkSun.Core/World/Powers/EffectServices.cs#L201), original: `sub_80BCF`, `exe 0x7872F`, `exe 0x78963`  
   kind 69 reads the effect record at position 69, the kind itself, not the record being removed: the original indexes the list by the kind (the record may lie past the list's end, where the bytes are whatever stood there; here a zeroed or stale record)
 - `Reachable`, [`DarkSun.Core/World/Powers/EffectTrail.cs:113`](../src/DarkSun.Core/World/Powers/EffectTrail.cs#L113), original: `sub_2443B`, `sub_7DFBA`  

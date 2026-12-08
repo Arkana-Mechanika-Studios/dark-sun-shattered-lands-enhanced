@@ -52,6 +52,16 @@ public sealed class BitmapFrameRemovalTests
     }
 
     [Fact]
+    public void ASingleByteMoveIsSkippedLikeTheOriginalsMemmove()
+    {
+        // an empty last frame with one byte of frame data before it: the table shift moves size - 14 = 1 byte, which the original's
+        // memmove skips (a content-v1-3 trial case), so the new last slot keeps its corrected offset
+        var resource = Resource([0xA8], []);
+        BitmapFrameRemoval.Remove(resource, 1);
+        Assert.Equal<byte>([11, 0, 0, 0, 1, 0, 10, 0, 0, 0, 11, 0, 0, 0, 0xA8], resource);
+    }
+
+    [Fact]
     public void AMiddleFrameIsTakenOutAndTheOthersMoveDown()
     {
         var resource = Resource(A, B, C);

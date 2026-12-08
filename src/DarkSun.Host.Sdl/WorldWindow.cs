@@ -507,6 +507,7 @@ internal sealed partial class WorldWindow : IDisposable, IReplaySeam<ITextWindow
             {
                 stack.Display.Present();
                 _quit |= screens is { Dialog: false };
+                AdoptScreens();
                 continue;
             }
             if (message.Event == GuiEvent.Key)
@@ -515,8 +516,12 @@ internal sealed partial class WorldWindow : IDisposable, IReplaySeam<ITextWindow
             }
             stack.Dispatcher.DispatchAndPresent(message, stack.Display);
             _quit |= screens is { Dialog: false };
+            AdoptScreens();
         }
     }
+
+    // a screen the message opened through the game's own callbacks gets its stack window now (CharacterScreensHost.AdoptOpened): the next message finds it active
+    private void AdoptScreens() => Screens?.AdoptOpened();
 
     // a key no window claimed: a hot key of the world, or of the overlay that has the screen
     private void WorldKey(ushort word)

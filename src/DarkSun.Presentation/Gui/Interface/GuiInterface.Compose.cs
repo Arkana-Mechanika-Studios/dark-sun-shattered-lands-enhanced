@@ -114,6 +114,8 @@ public sealed partial class GuiInterface
     {
         var stack = _stack;
         _popups = new PopupWindows(_world, stack.Manager, stack.Dispatcher, stack.Display, stack.SetInputMode);
+        var popups = _popups;
+        stack.ScreenWindowChanged = window => popups.ActiveScreenWindow = window;
         Buttons = new ButtonMenu(new ButtonMenuServices(_world, _popups, _world.PopupMenu, stack.Manager, stack.Services, stack.Dispatcher, stack.Input, _host.Modal ?? stack.MessageSource,
             stack.Resources, PlacePopup, (resource, kind) => stack.CursorImages.Select(resource, kind), PartyPresentation, stack.SetInputMode,
             () => PopupFreeMemory?.Invoke() ?? uint.MaxValue));

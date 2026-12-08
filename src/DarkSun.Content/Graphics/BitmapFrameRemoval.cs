@@ -63,9 +63,12 @@ public static class BitmapFrameRemoval
     private static int SlotAt(int slot) => TableAt + SlotSize * slot;
 
     // memmove(table + to, table + from, length), the offsets and the length in 32 bits
+    // orig: the huge memmove sub_20B8F exe 0x15F8F (0980:738F) first subtracts 2 from the 32-bit length and returns on a borrow
+    // BUG: so a move of a single byte does nothing: removing the last frame when exactly one byte follows its slot leaves that byte where it was
+    // (found by the content-v1-3 differential campaign)
     private static void Move(byte[] resource, uint to, uint from, uint length)
     {
-        if (length == 0)
+        if (length < 2)
         {
             return;
         }
