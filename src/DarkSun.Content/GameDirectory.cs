@@ -14,7 +14,7 @@ public static class GameDirectory
 
     /// <summary>
     /// Set to "1" to run as on a player's machine: the developer lookups (<see cref="FromEnvironment"/>, <see cref="FromLocalSettings"/>) find nothing, so only
-    /// the folder the program chose counts (the package's smoke test, a tool of the maintainers (not published), runs the game this way from inside the project).
+    /// the folder the program chose counts (the package's smoke test, tools/smoke_package.py, runs the game this way from inside the project).
     /// </summary>
     public const string PlayerMachineVariable = "DSUN_PLAYER_MACHINE";
 
