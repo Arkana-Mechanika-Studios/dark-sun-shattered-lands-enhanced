@@ -1,6 +1,6 @@
-# Dark Sun Shattered Lands Enhanced 0.9.2
+# Dark Sun Shattered Lands Enhanced 0.9.3
 
-Dark Sun Shattered Lands Enhanced 0.9.2 is a test version: Dark Sun: Shattered Lands in a new program, running
+Dark Sun Shattered Lands Enhanced 0.9.3 is a test version: Dark Sun: Shattered Lands in a new program, running
 natively on today's Windows and Linux, with no DOSBox needed. It plays the whole game, and every part of it
 has been compared with the original, but it has not yet been played through to the end. Please play it and tell us what
 you find.
@@ -9,6 +9,14 @@ you find.
 files). Nothing from the game is included: the program reads your installation and never changes it.
 Dark Sun: Shattered Lands (c) 1993 SSI / TSR. This is an unofficial fan project, not affiliated with, endorsed or supported
 by the game's rights holders.
+
+## New in 0.9.3
+
+* Shops: the MORE button turns to the shop's next page of goods, and SELL sells the item you hold (neither worked before).
+  Clicking one of the shop's goods keeps the shop panel open, as in the original.
+* The inventory and statistics screens are shown again when a pop-up over them closes.
+* The fan Russian translation of the game is recognised: its `DSUN.EXE` changes only text, in place, so the program reads it
+  as version 1.10. No version warning, and the interface messages come from the translated file.
 
 ## New in 0.9.2
 
@@ -75,9 +83,9 @@ The full list is `docs/ROADMAP.md` in the repository.
 
 ## Getting started
 
-1. Download `DarkSunShatteredLandsEnhanced-0.9.2-win-x64.zip` (Windows) or `DarkSunShatteredLandsEnhanced-0.9.2-linux-x64.tar.gz`
+1. Download `DarkSunShatteredLandsEnhanced-0.9.3-win-x64.zip` (Windows) or `DarkSunShatteredLandsEnhanced-0.9.3-linux-x64.tar.gz`
    (Linux, experimental) and unpack it into a folder of its own. On Linux, unpack with
-   `tar xzf DarkSunShatteredLandsEnhanced-0.9.2-linux-x64.tar.gz` so that `DarkSun` stays executable.
+   `tar xzf DarkSunShatteredLandsEnhanced-0.9.3-linux-x64.tar.gz` so that `DarkSun` stays executable.
 2. Start `DarkSun Launcher.exe` (`./DarkSun-Launcher` on Linux). The launcher asks for your game folder (the one with
    `DSUN.EXE`), the display and sound settings and, on its Sound page, the folder of your MT-32 ROM files if you have them
    (no ROM comes with the program; `MT32_ROMS/README.txt` says which files); press Play. The settings are kept for the next start, and `DarkSun.exe`
@@ -104,8 +112,8 @@ one zip and says where it is. Nothing is sent by itself; attach the zip to an is
 
 | File | |
 |---|---|
-| `DarkSunShatteredLandsEnhanced-0.9.2-win-x64.zip` | Windows x64: `DarkSun Launcher.exe`, `DarkSun.exe` (one file: the .NET runtime is inside) and `SDL3.dll`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `docs/SETTINGS.md`, `docs/problems.md`, these notes |
-| `DarkSunShatteredLandsEnhanced-0.9.2-linux-x64.tar.gz` | Linux x64 (experimental): `DarkSun-Launcher`, `install-desktop-entries`, `DarkSun`, the SDL 3 library when the build carries it, the same documents |
+| `DarkSunShatteredLandsEnhanced-0.9.3-win-x64.zip` | Windows x64: `DarkSun Launcher.exe`, `DarkSun.exe` (one file: the .NET runtime is inside) and `SDL3.dll`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `docs/SETTINGS.md`, `docs/problems.md`, these notes |
+| `DarkSunShatteredLandsEnhanced-0.9.3-linux-x64.tar.gz` | Linux x64 (experimental): `DarkSun-Launcher`, `install-desktop-entries`, `DarkSun`, the SDL 3 library when the build carries it, the same documents |
 | `*.sha256` | the SHA-256 checksum of each package |
 
 The program is free software under the GPL-3.0-or-later (`LICENSE`); the components it carries and their licences are in

@@ -16,8 +16,8 @@ namespace DarkSun.Presentation.Gui;
 // C: every GUI caller passes the flags 0. The bitmap blit draws the frame's covered pixels through the canvas of the surface's root, clipped to the surface's own rectangle (the clip rectangle the clipped
 // draws set on the draw surface), mirrored in place by flag bit 0 (horizontal) and bit 1 (vertical); the original decodes the span stream straight into the planes. The vertical
 // reflection of the original is read from the flag test at exe 0x15919, not compared with a capture.
-// UNVERIFIED: no original case for any of these; the exclusive-or line steps like a Bresenham line from the first end to the second, both ends included; sub_212B5 is the
-// sloped-line code of gfx_draw_line with an exclusive-or store, but only the frame's horizontal and vertical lines (GuiOutline) are drawn through it
+// UNVERIFIED: no original case for the blit, the fill or the surface operations; the exclusive-or pixel and line are SurfacePainter's ports, checked against the original
+// (differential:vga-v1-1-2)
 public sealed class GuiSurfaceDrawing(GraphicsSurfaces surfaces, SurfaceCanvases canvases, SurfacePainter painter) : IGuiCursorSurfaces<GuiBitmap>, IGuiFillPainter
 {
     private const int MirrorHorizontal = 1;
@@ -91,30 +91,6 @@ public sealed class GuiSurfaceDrawing(GraphicsSurfaces surfaces, SurfaceCanvases
     public void XorPixel(int surface, int x, int y, int value) => _painter.XorPixel((short)surface, (short)x, (short)y, (ushort)value);
 
     /// <inheritdoc />
-    public void XorLine(int surface, int x1, int y1, int x2, int y2, int value)
-    {
-        int dx = Math.Abs(x2 - x1), dy = -Math.Abs(y2 - y1);
-        int stepX = x1 < x2 ? 1 : -1, stepY = y1 < y2 ? 1 : -1;
-        var error = dx + dy;
-        var (x, y) = (x1, y1);
-        while (true)
-        {
-            XorPixel(surface, x, y, value);
-            if (x == x2 && y == y2)
-            {
-                return;
-            }
-            var doubled = 2 * error;
-            if (doubled >= dy)
-            {
-                error += dy;
-                x += stepX;
-            }
-            if (doubled <= dx)
-            {
-                error += dx;
-                y += stepY;
-            }
-        }
-    }
+    public void XorLine(int surface, int x1, int y1, int x2, int y2, int value) =>
+        _painter.XorLine((short)surface, (short)x1, (short)y1, (short)x2, (short)y2, (ushort)value);
 }

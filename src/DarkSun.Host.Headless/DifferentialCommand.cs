@@ -218,6 +218,7 @@ internal static class DifferentialCommand
         (DifferentialGuiWave3.Supports, DifferentialGuiWave3.Invoke),
         (DifferentialGuiWave4.Supports, DifferentialGuiWave4.Invoke),
         (DifferentialGuiWave5.Supports, DifferentialGuiWave5.Invoke),
+        (DifferentialVga1.Supports, DifferentialVga1.Invoke),
         (DifferentialGuiWave2.Supports, DifferentialGuiWave2.Invoke),
         (DifferentialGui.Supports, DifferentialGui.Invoke),
     ];

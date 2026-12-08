@@ -297,8 +297,11 @@ public sealed class GuiPaintersTests
         Assert.Equal(4, rig.Page.Covered.Skip(100 * 320).Count(c => c));
     }
 
+    // the original's exclusive-or reads the group's first pixel (plane 0) and writes the point (SurfacePainter.XorPixel, BUG): a level line is drawn from its second
+    // point when the rows are equal, here right to left, so each group's first pixel is read before it changes and the first drawing is the plain exclusive-or;
+    // the second drawing restores only what reads an unchanged first pixel
     [Fact]
-    public void TheExclusiveOrPixelAndLineDrawTwiceRestoreTheSurface()
+    public void TheExclusiveOrPixelAndLineDrawTwiceDoNotRestoreColumnsReadThroughAnUntouchedGroupStart()
     {
         var rig = new SurfaceRig();
         Array.Fill(rig.Page.Pixels, (byte)0x15);
@@ -313,7 +316,13 @@ public sealed class GuiPaintersTests
         rig.Drawing.XorPixel(0, 3, 4, 0x0F);
         rig.Drawing.XorLine(0, 10, 10, 20, 10, 0x0F);
         rig.Drawing.XorLine(0, 30, 10, 30, 15, 0x0F);
-        Assert.All(rig.Page.Pixels, pixel => Assert.Equal(0x15, pixel));
+        // (3, 4), (10, 10), (11, 10) and the column x = 30 read a first pixel the drawing never touched (x = 0, 8 and 28), so they keep the exclusive-or
+        Assert.Equal(0x1A, rig.At(3, 4));
+        Assert.Equal(0x1A, rig.At(10, 10));
+        Assert.Equal(0x1A, rig.At(11, 10));
+        Assert.All(Enumerable.Range(10, 6), y => Assert.Equal(0x1A, rig.At(30, y)));
+        Assert.All(Enumerable.Range(12, 9), x => Assert.Equal(0x15, rig.At(x, 10)));
+        Assert.Equal(320 * 200 - 9, rig.Page.Pixels.Count(p => p == 0x15));
     }
 
     [Fact]
@@ -328,8 +337,10 @@ public sealed class GuiPaintersTests
         Assert.Equal(0xFF, rig.At(40, 40));
     }
 
+    // the frame's four lines through the original's exclusive-or (see above): the top line runs right to left (its rows are equal, so it starts at the second point),
+    // the bottom one left to right from (10, 15), so its pixels after a changed group start read that start back and become 0
     [Fact]
-    public void TheRubberBandFrameXorsItsFourEdgesOnceEach()
+    public void TheRubberBandFrameXorsItsFourEdgesThroughTheGroupStarts()
     {
         var rig = new SurfaceRig();
         var colors = new GuiColors();
@@ -337,9 +348,16 @@ public sealed class GuiPaintersTests
         colors.Set(8, 0x34);
         GuiOutline.Draw(rig.Drawing, 0, colors, 10, 10, 20, 15);
         var value = (byte)(0x14 ^ 0x34);
-        Assert.Equal(2 * 11 + 2 * 4, rig.Page.Pixels.Count(p => p == value));
+        Assert.All(Enumerable.Range(10, 11), x => Assert.Equal(value, rig.At(x, 10)));
+        Assert.All(Enumerable.Range(11, 5), y => Assert.Equal(value, rig.At(20, y)));
+        Assert.All(Enumerable.Range(11, 4), y => Assert.Equal(value, rig.At(10, y)));
+        Assert.All(new[] { 10, 11, 12, 16 }, x => Assert.Equal(value, rig.At(x, 15)));
+        Assert.All(new[] { 13, 14, 15, 17, 18, 19 }, x => Assert.Equal(0, rig.At(x, 15)));
+        Assert.Equal(11 + 5 + 4 + 4, rig.Page.Pixels.Count(p => p == value));
         GuiOutline.Draw(rig.Drawing, 0, colors, 10, 10, 20, 15);
-        Assert.All(rig.Page.Pixels, pixel => Assert.Equal(0, pixel));
+        // the top line's left end reads x = 8, which no edge touches: the second drawing does not erase it
+        Assert.Equal(value, rig.At(10, 10));
+        Assert.Equal(value, rig.At(11, 10));
     }
 
     // ---- the clipped painters over the real font ----

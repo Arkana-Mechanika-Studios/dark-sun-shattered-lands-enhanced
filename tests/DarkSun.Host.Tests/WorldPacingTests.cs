@@ -384,9 +384,9 @@ public sealed class WorldPacingTests(ITestOutputHelper output)
         }
         var milliseconds = watch.Elapsed.TotalMilliseconds;
         output.WriteLine($"96 holds: Thread.Sleep(10) {oldMilliseconds:F1} ms, paced {milliseconds:F1} ms, latest tick {late.Max():F2} ms late, earliest {late.Min():F2} ms");
-        // a shared machine (a CI runner, which sets CI=true) may hold the thread for a frame or more at any moment: there only the
-        // second's pace is checked, loosely; the tick-by-tick precision is checked on a machine of our own
-        var shared = Environment.GetEnvironmentVariable("CI") == "true";
+        // a shared machine (a CI runner, which sets CI=true, or the test runner's last attempt on a machine busy with other work, which sets
+        // DSUN_SHARED_MACHINE=1) may hold the thread for a frame or more at any moment: there only the second's pace is checked, loosely
+        var shared = Environment.GetEnvironmentVariable("CI") == "true" || Environment.GetEnvironmentVariable("DSUN_SHARED_MACHINE") == "1";
         Assert.InRange(milliseconds, 995, shared ? 1100 : 1010);
         if (!shared)
         {

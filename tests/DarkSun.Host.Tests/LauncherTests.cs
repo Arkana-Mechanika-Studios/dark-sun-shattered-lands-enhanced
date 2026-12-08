@@ -88,7 +88,7 @@ public sealed class LauncherTests : IDisposable
         var line = GameFolder.ExecutableLine(game);
         Assert.Contains("DSUN.EXE 1 bytes", line);
         Assert.Contains(Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(new byte[] { 0 })), line);
-        Assert.Contains("NOT the build", line);
+        Assert.Contains("NOT a build", line);
         Assert.Equal("Game: no readable DSUN.EXE", GameFolder.ExecutableLine(Path.Combine(_folder, "nope")));
         Assert.Null(GameFolder.ExecutableSha256(null));
     }

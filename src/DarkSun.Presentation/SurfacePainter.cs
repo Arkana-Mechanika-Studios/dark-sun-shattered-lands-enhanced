@@ -23,8 +23,7 @@ public sealed partial class SurfacePainter(GraphicsSurfaces surfaces, SurfaceCan
     /// <param name="y">the row on the screen</param>
     /// <param name="colour">the palette index (the low byte of the word)</param>
     // orig: gfx_put_pixel sub_1C2F4 exe 0x116F4 asm: the selection of the surface (the active and backing cells), then x against the left and right corners and y against
-    // the top and bottom ones, all signed compares, then one plane write of the colour's low byte
-    // UNVERIFIED: no original case; ported from the symbolic assembly.
+    // the top and bottom ones, all signed compares, then one plane write of the colour's low byte; tests: SurfacePainterTests, differential:vga-v1-2-1
     public void PutPixel(short surface, short x, short y, ushort colour)
     {
         var target = Begin(surface);
@@ -42,8 +41,7 @@ public sealed partial class SurfacePainter(GraphicsSurfaces surfaces, SurfaceCan
     /// <returns>the palette index (0 to 255), or 0xFFFF when the point lies outside the surface's rectangle</returns>
     // orig: sub_1C418 exe 0x11818 asm (matching/assembly/mechanical/seg_0980/sub_1C418.c): the same selection of the surface as gfx_put_pixel, AX is 0xFFFF, then x against the
     // left and right corners and y against the top and bottom ones, all signed compares, and one plane read of the byte at the point (the read-plane register is put
-    // back to plane 0 afterwards)
-    // UNVERIFIED: no original case; ported from the symbolic assembly. Its callers are the dissolves of the cinematics (MovieTransition, Transition) and the overlay
+    // back to plane 0 afterwards); tests: SurfacePainterTests, differential:vga-v1-2-1. Its callers are the dissolves of the cinematics (MovieTransition, Transition) and the overlay
     // sub_8A739 (the fade of a creature leaving the screen).
     // DIVERGENCE: the original reads the byte of the plane x & 3 selects; here the canvas pixel (see the class), and a pixel never drawn on a canvas reads 0
     public int GetPixel(short surface, short x, short y)
@@ -61,19 +59,23 @@ public sealed partial class SurfacePainter(GraphicsSurfaces surfaces, SurfaceCan
         return target.Canvas.Pixels[row * target.Canvas.Width + column];
     }
 
-    /// <summary>Exclusive-ors a value into one pixel of a surface, so that doing it twice restores the pixel; a point outside the surface's rectangle is ignored.</summary>
+    /// <summary>
+    /// Exclusive-ors a value into one pixel of a surface through the video card's planes, as the original does: the byte read back is the pixel at the start of
+    /// the point's group of four (the plane the read-map register selects, plane 0), and the result of the exclusive-or is written to the point. For a point whose
+    /// column is a multiple of four that is the point exclusive-ored; for the other three columns of a group it is the group's first pixel exclusive-ored, so
+    /// doing it twice does not restore the pixel. A point outside the surface's rectangle is ignored.
+    /// </summary>
     /// <param name="surface">the surface handle</param>
     /// <param name="x">the column on the screen</param>
     /// <param name="y">the row on the screen</param>
     /// <param name="value">the word whose low byte is exclusive-ored in</param>
     // orig: sub_21758 exe 0x16B58 asm (matching/assembly/mechanical/seg_0980/sub_21758.c): the same selection and the same four signed compares as gfx_put_pixel, the
     // plane mask of x & 3 (gfx_plane_masks) written to the sequencer, then `xor byte ptr es:[di], al` with the low byte of the value; the GUI's rubber-band frame
-    // (GuiOutline, IGuiXorSurface.XorPixel) is its caller, through sub_392A9 and sub_39E62
-    // UNVERIFIED: no original case; ported from the symbolic assembly.
-    // C: RepeatWord is set only by Host.Headless/DifferentialGui. The exclusive-or is a read-modify-write through the video memory: the byte read comes from the plane the read-map register holds (plane 0 after
-    // GetPixel and the other primitives put it back) and the result is written to the plane x & 3 selects. For a pixel in plane 0 that is the pixel exclusive-ored; for
-    // the other planes the original's result depends on the register, which no case here observes. The rewrite exclusive-ors the pixel itself, the effect the frame's
-    // callers rely on (drawing the frame twice erases it).
+    // (GuiOutline, IGuiXorSurface.XorPixel) is its caller, through sub_392A9 and sub_39E62; tests: SurfacePainterTests, differential:vga-v1-1-2
+    // BUG: the exclusive-or is a read-modify-write through the video memory with the read map left at plane 0 and only the map mask set to the point's plane, so
+    // the byte read is the group's first pixel, not the point: a point in columns 1 to 3 of its group becomes that first pixel exclusive-ored with the value, and
+    // drawing the rubber band a second time does not erase it there (the differential campaign vga-v1-1-2 observed this in every such case)
+    // DIVERGENCE: a group start left of the root canvas (a root whose left corner is not a multiple of four) reads as 0 here
     public void XorPixel(short surface, short x, short y, ushort value)
     {
         var target = Begin(surface);
@@ -81,13 +83,22 @@ public sealed partial class SurfacePainter(GraphicsSurfaces surfaces, SurfaceCan
         {
             return;
         }
+        XorPlanar(target, x, y, (byte)value);
+    }
+
+    // one exclusive-or write of the VGA as the driver leaves it (read map 0, write mode 0, function replace): the point's pixel becomes the pixel at the start of its
+    // group of four, read through plane 0, exclusive-ored with the value
+    private static void XorPlanar(Target target, int x, int y, byte value)
+    {
         var (column, row) = (x - target.OriginX, y - target.OriginY);
         if ((uint)column >= (uint)target.Canvas.Width || (uint)row >= (uint)target.Canvas.Height)
         {
             return;
         }
+        var first = (x & ~3) - target.OriginX;
         var at = row * target.Canvas.Width + column;
-        target.Canvas.Pixels[at] ^= (byte)value;
+        var read = (uint)first < (uint)target.Canvas.Width ? target.Canvas.Pixels[row * target.Canvas.Width + first] : (byte)0;
+        target.Canvas.Pixels[at] = (byte)(read ^ value);
         target.Canvas.Covered[at] = true;
     }
 
@@ -103,11 +114,10 @@ public sealed partial class SurfacePainter(GraphicsSurfaces surfaces, SurfaceCan
     /// <param name="colour">the palette index (the low byte of the word)</param>
     // orig: gfx_fill_rect sub_1CC8C exe 0x1208C asm (matching/graphics/fill_core.c): nothing when the right corner is left of the surface or the left corner right of
     // it; the right corner is held to the surface's right, the left corner and the top row to its left and top; then row after row from the top while the row is
-    // within the surface's bottom and the rectangle's bottom
-    // UNVERIFIED: no original case; ported from the symbolic assembly.
+    // within the surface's bottom and the rectangle's bottom; tests: SurfacePainterTests, differential:vga-v1-2-1
     // C: every compare is signed; the colour is the word's low byte
     // DIVERGENCE: with the clipped right corner left of the left corner the original's pixel count runs below zero and writes a 64 KB run of video memory; here nothing is
-    // drawn
+    // drawn (vga-v1-2-1 lists those cases: rejected when the run changes memory outside the observed windows, different when it only paints the windows)
     public void FillRect(short surface, short left, short top, short right, short bottom, ushort colour)
     {
         var target = Begin(surface);

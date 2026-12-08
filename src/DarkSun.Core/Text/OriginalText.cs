@@ -103,7 +103,7 @@ public enum OriginalMessage
 
 /// <summary>
 /// The interface messages of the original, read from the player's installed DSUN.EXE (its bytes come from the host through <see cref="UseSource"/>, because the game rules read no file; accepted only when their SHA-256 is
-/// <see cref="ExecutableSha256"/>, since the positions below belong to that build). Nothing of the game's text is embedded in the program, in the tests or in the
+/// <see cref="ExecutableSha256"/> or a translation of it made in place (<see cref="IsKnownBuild"/>), since the positions below belong to that build). Nothing of the game's text is embedded in the program, in the tests or in the
 /// documents: code asks for a <see cref="OriginalMessage"/>, a test compares with the same call.
 /// DIVERGENCE (no game): <see cref="Get"/> returns the neutral placeholder "[Name]___" (the name of the message in square brackets, cut or padded with underscores to the message's real length) for every message, so a program or a
 /// test that runs without the game shows names instead of the game's words; the game itself cannot run without its executable. Tests whose result depends on the real
@@ -113,6 +113,24 @@ public static class OriginalText
 {
     /// <summary>The SHA-256 of the DSUN.EXE the positions of the table belong to.</summary>
     public const string ExecutableSha256 = "7bbd84f105b1ebe538a4abdfccdb2bacbf5b4fa763b45fa3a84499780f1d8c96";
+
+    /// <summary>
+    /// The SHA-256 of the fan Russian translation's DSUN.EXE (release 1.0, applied to <see cref="ExecutableSha256"/>): it changes 4,800 bytes between exe 0x48CED and the file's end in
+    /// place, each a text byte (printable, newline or NUL) in both builds, so the code, the tables and the positions below are the original's (a shorter message is padded with NUL bytes) and it
+    /// is read as the original is.
+    /// </summary>
+    public const string RussianTranslationSha256 = "2350729dad99d77fe68ee647db25ae7488bc10df1d6f4c30a6a236bb7764bd10";
+
+    /// <summary>Whether a DSUN.EXE with this SHA-256 (lower-case hex) keeps the original's positions: the original, or a translation of it made in place.</summary>
+    public static bool IsKnownBuild(string? sha256) => sha256 is ExecutableSha256 or RussianTranslationSha256;
+
+    /// <summary>A few words naming a known build (<see cref="IsKnownBuild"/>) for the log and the problem report, or null for another build.</summary>
+    public static string? DescribeBuild(string? sha256) => sha256 switch
+    {
+        ExecutableSha256 => "version 1.10",
+        RussianTranslationSha256 => "version 1.10 with the Russian translation 1.0",
+        _ => null,
+    };
 
     private readonly record struct Position(int At, int Length);
 
@@ -253,9 +271,18 @@ public static class OriginalText
         var text = Placeholder(id, position.Length);
         if (image.Value is { } exe && position.At + position.Length <= exe.Length)
         {
-            text = Encoding.Latin1.GetString(exe, position.At, position.Length);
+            text = Read(exe, position.At, position.Length);
         }
         return Cache[index] = text;
+    }
+
+    /// <summary>
+    /// The message at a position, up to a NUL byte: the original's messages fill their whole length (none holds a NUL), a translation made in place pads a shorter text with NULs.
+    /// </summary>
+    internal static string Read(byte[] exe, int at, int length)
+    {
+        var end = Array.IndexOf(exe, (byte)0, at, length);
+        return Encoding.Latin1.GetString(exe, at, end >= 0 ? end - at : length);
     }
 
     // The name in square brackets, cut or padded with underscores to the length of the real message, so that a fake executable image a test builds
@@ -272,6 +299,6 @@ public static class OriginalText
     private static byte[]? ReadExecutable()
     {
         var bytes = source?.Invoke();
-        return bytes != null && Convert.ToHexStringLower(SHA256.HashData(bytes)) == ExecutableSha256 ? bytes : null;
+        return bytes != null && IsKnownBuild(Convert.ToHexStringLower(SHA256.HashData(bytes))) ? bytes : null;
     }
 }

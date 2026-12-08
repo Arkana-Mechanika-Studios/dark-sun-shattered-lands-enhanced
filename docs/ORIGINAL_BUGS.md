@@ -21,8 +21,8 @@ nearest harmless thing. Everything else the rewrite does differently on purpose 
 | Core/Scripting | 3 |
 | Core/Text | 3 |
 | Core/World | 21 |
-| Presentation | 2 |
-| total | 39 |
+| Presentation | 4 |
+| total | 41 |
 
 ## Content
 
@@ -121,6 +121,10 @@ nearest harmless thing. Everything else the rewrite does differently on purpose 
 
 ## Presentation
 
+- `XorLine`, [`DarkSun.Presentation/SurfacePainter.Xor.cs:26`](../src/DarkSun.Presentation/SurfacePainter.Xor.cs#L26), original: `sub_212B5`, `exe 0x166B5`  
+  the pixels go through the exclusive-or of XorPixel, so a second drawing does not erase columns 1 to 3 of a group (see XorPixel)
+- `XorPixel`, [`DarkSun.Presentation/SurfacePainter.cs:75`](../src/DarkSun.Presentation/SurfacePainter.cs#L75), original: `sub_21758`, `exe 0x16B58`  
+  the exclusive-or is a read-modify-write through the video memory with the read map left at plane 0 and only the map mask set to the point's plane, so the byte read is the group's first pixel, not the point: a point in columns 1 to 3 of its group becomes that first pixel exclusive-ored with the value, and drawing the rubber band a second time does not erase it there (the differential campaign vga-v1-1-2 observed this in every such case)
 - `DrawWrappedText`, [`DarkSun.Presentation/TextEngine.Wrap.cs:36`](../src/DarkSun.Presentation/TextEngine.Wrap.cs#L36), original: `sub_1FB9B`, `exe 0x14F9B`, `exe 0x1519B`, `exe 0x151DA`  
   when the last word of a text is too wide for a line the break is taken at the terminating zero, and the justify routine then draws on past the text looking for a space; the original runs through whatever memory follows, here the first word ends at the end of the buffer
 - `MenuPage`, [`DarkSun.Presentation/TextWindow.cs:116`](../src/DarkSun.Presentation/TextWindow.cs#L116), original: `DS:1F0B`, `sub_85A5A`, `DS:5502`  

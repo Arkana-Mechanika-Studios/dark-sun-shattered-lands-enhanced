@@ -12,7 +12,7 @@ namespace DarkSun.Presentation;
 /// <param name="display">the display exchange's dirty rectangle</param>
 /// <typeparam name="TBitmap">the host's bitmap type (the cursor's, which the dirty rectangle tests)</typeparam>
 // orig: sub_3E9B4 exe 0x33DB4 (Line), sub_3EAFD exe 0x33EFD (FillRect), sub_3EC46 exe 0x34046 (Outline), sub_3F28C exe 0x3468C (Plot); all matched C; the loop they share is
-// ClipPass; tests: ClippedShapeDrawTests
+// ClipPass; tests: ClippedShapeDrawTests, differential:vga-v1-3-1 (the display exchange in its request-only path)
 public sealed class ClippedShapeDraw<TBitmap>(DrawContext context, GraphicsSurfaces surfaces, SurfacePainter painter, DisplayDirtyRegion<TBitmap> display)
     where TBitmap : class
 {
@@ -45,6 +45,8 @@ public sealed class ClippedShapeDraw<TBitmap>(DrawContext context, GraphicsSurfa
     // orig: sub_3EAFD exe 0x33EFD matched: the same as the line with gfx_fill_rect (SurfacePainter.FillRect) as the drawing
     // C: the fill is given the corners in the order they were given; a backwards rectangle selects the clip rectangles by its ordered box but fills nothing
     // (SurfacePainter.FillRect does not reorder)
+    // DIVERGENCE: when the backwards rectangle's corners, cut to a clip rectangle, leave the right corner left of the left one, the original's fill writes a 64 KB
+    // run of video memory (see SurfacePainter.FillRect); here nothing is drawn
     public int FillRect(int x0, int y0, int x1, int y1, int color) =>
         Shape(x0, y0, x1, y1, (surface, a, b, c, d) => _painter.FillRect(surface, a, b, c, d, (ushort)color));
 

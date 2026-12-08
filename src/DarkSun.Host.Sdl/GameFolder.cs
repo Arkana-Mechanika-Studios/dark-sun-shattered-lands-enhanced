@@ -69,10 +69,10 @@ internal static class GameFolder
     }
 
     /// <summary>
-    /// Whether the folder's DSUN.EXE is the build this program reads (<see cref="Core.Text.OriginalText.ExecutableSha256"/>): the program reads the script data, the creation tables,
-    /// the sound tables and the messages out of it at that build's places, so another build (another version, a patched executable) plays wrongly.
+    /// Whether the folder's DSUN.EXE is a build this program reads (<see cref="Core.Text.OriginalText.IsKnownBuild"/>: version 1.10, or a translation of it made in place): the program
+    /// reads the script data, the creation tables, the sound tables and the messages out of it at that build's places, so another build (another version, a patched executable) plays wrongly.
     /// </summary>
-    public static bool ExecutableSupported(string? folder) => ExecutableSha256(folder) == Core.Text.OriginalText.ExecutableSha256;
+    public static bool ExecutableSupported(string? folder) => Core.Text.OriginalText.IsKnownBuild(ExecutableSha256(folder));
 
     /// <summary>The box a start shows when the folder's DSUN.EXE is another build (<see cref="ExecutableSupported"/>).</summary>
     // broken into lines by hand: SDL's message box on Windows does not wrap a long line
@@ -93,7 +93,7 @@ internal static class GameFolder
         {
             return "Game: no readable DSUN.EXE";
         }
-        var verdict = sha == Core.Text.OriginalText.ExecutableSha256 ? "the supported build" : "NOT the build this program reads";
+        var verdict = Core.Text.OriginalText.DescribeBuild(sha) is { } build ? "a supported build, " + build : "NOT a build this program reads";
         return $"Game: DSUN.EXE {new FileInfo(path).Length} bytes, SHA-256 {sha} ({verdict})";
     }
 }

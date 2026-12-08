@@ -7,7 +7,7 @@ namespace DarkSun.Presentation;
 /// <param name="surfaces">the surface table, which gives each handle's root and the root's width</param>
 /// <param name="canvases">the pixels of the roots</param>
 // orig: sub_24A90 exe 0x19E90 asm (segment 149E) and sub_3F5F8 exe 0x349F8 asm (segment 2F5F): two copies of one routine, so one implementation; the page restore of
-// the screens (a saved copy of the page put back) and the display exchange; tests: SurfacePageCopyTests
+// the screens (a saved copy of the page put back) and the display exchange; tests: SurfacePageCopyTests, differential:vga-v1-2-1
 public sealed class SurfacePageCopy(GraphicsSurfaces surfaces, SurfaceCanvases canvases)
 {
     /// <summary>The bytes the original copies: 320 x 200 pixels at four pixels a byte.</summary>
@@ -25,7 +25,6 @@ public sealed class SurfacePageCopy(GraphicsSurfaces surfaces, SurfaceCanvases c
     // orig: sub_24A90 exe 0x19E90 asm; sub_3F5F8 exe 0x349F8 asm: the destination is selected first and its backing base becomes the target segment, then the source
     // and its base the source segment; write mode 1 (latch copy) and the map mask 0xF for 0x3E80 byte copies from offset 0 to offset 0, then the mode restored. The
     // two selections leave the source's cells as the last selection
-    // UNVERIFIED: no original case; ported from the symbolic assembly.
     // DIVERGENCE: the copy is of the roots' storage from its first byte, as the original's, but the group of four pixels starts at the root's left corner here;
     // a root whose left corner is not a multiple of four is shifted in the original. A root smaller than 0x3E80 bytes reads and writes its neighbours in the
     // original (the surface arena); here only the root's own pixels move.
