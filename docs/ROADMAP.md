@@ -1,8 +1,7 @@
 # Roadmap
 
-What is left before a first release, from the project's own counts
-(`docs/verification/completeness.json`) and the differences marked in the code. There is no release
-and no date yet.
+What is left before version 1.0, from the project's own counts (`docs/verification/completeness.json`) and the
+differences marked in the code. The 0.9 releases already play the whole game; there is no date for 1.0 yet.
 
 ## Where it stands
 
@@ -20,16 +19,27 @@ As of 2026-12-07: all 1861 functions of the original's game logic are ported (15
 
 ## To be done
 
-### Playing the whole story continuously
+### Checking every function against the original
 
 Every function of the original's game logic is ported, and every script, region, fight, window, scene, sound and
 piece of music has been compared with the original in recorded sessions, most of them started from a prepared
-point of the game. The story is now being played continuously on the original and in the program, chapter by
-chapter, with every difference found fixed: the first three of its sixteen chapters (the arena, the escape and
-the sewers) are done. Continuous play reaches states that prepared starts do not, such as values left over in
-memory from earlier events. Anything still missing from the recordings is listed here:
+point of the game. The first three of the story's sixteen chapters (the arena, the escape and the sewers) were also
+played continuously on the original and in the program. For 1.0 the remaining functions are checked one by one:
+each runs on the original's code and in the program with the same inputs, thousands of times, and the results must
+be equal (the drawing routines of the graphics driver are the latest done). Anything still missing from the
+recordings is listed here:
 
 * the differences those sessions find, fixed in the C# (a bug of the original is kept).
+
+### Optional fixes
+
+The original's own bugs are kept, so the game plays as it did (`docs/ORIGINAL_BUGS.md`). 1.0 adds a switch, off by
+default, that fixes the confirmed ones.
+
+### Mods
+
+A mods folder: game files edited with the community's tools (pictures, text, scripts) placed there are used instead
+of the installed ones, without touching the installation.
 
 ### Sound and music
 
@@ -43,8 +53,6 @@ memory from earlier events. Anything still missing from the recordings is listed
 
 ### Around the game
 
-* Releases: the ready-built program for Windows and Linux, with release notes and checksums, is made by CI and by
-  `tools/package_release.py` (self-contained); the first published release waits for the items above.
 * A full play-through by hand from the arena to the end; so far the hand checks cover the opening, the title,
   character creation and the arena's fights.
 

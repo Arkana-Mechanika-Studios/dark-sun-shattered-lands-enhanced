@@ -58,7 +58,9 @@ Options of the command line only:
 The first of these that names a folder is used: `--game`, the environment variable `DSUN_GAME`, the settings
 file's `game`, the `game` key of a `dsun.local.json` in the program's folder or one above it (meant for
 developers). The folder must hold `DSUN.EXE`, `GPLDATA.GFF`, `RESOURCE.GFF` and `SEGOBJEX.GFF`; the launcher
-and the start-up message say which are missing. The files are only read.
+and the start-up message say which are missing. The files are only read. The program reads the game's rules and tables
+out of `DSUN.EXE`, so it checks that file: version 1.10, or the fan Russian translation of it (which changes only text),
+plays; with another version the launcher says so and every start shows a warning (the game still starts).
 
 When none is known and the game would start from its beginning, the launcher opens by itself. Its **Change...**
 button opens the Windows folder picker; elsewhere paste the path (**Paste path** or Ctrl+V; a path in quotes

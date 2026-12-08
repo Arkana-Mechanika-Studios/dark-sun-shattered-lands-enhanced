@@ -33,7 +33,8 @@ The screens, the music and the sound are the original's, drawn and played from y
 
 **You need your own copy of Dark Sun: Shattered Lands** (the DOS release, version 1.10, with `DSUN.EXE`,
 `GPLDATA.GFF`, `RESOURCE.GFF` and `SEGOBJEX.GFF` in its folder). Nothing from the game is included here:
-the program reads your installation and never changes it.
+the program reads your installation and never changes it. The fan Russian translation of version 1.10 works too: it
+changes only the game's text, in place.
 
 ## Getting started
 
