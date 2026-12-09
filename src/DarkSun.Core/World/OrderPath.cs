@@ -437,11 +437,13 @@ public sealed class OrderPath(ObjectStore objects, ActorTable actors, OrderTable
             attacks.SharedList.Collect(world, other);
             world.CombatState.GrantActions(other, FreeAttackStatus);
             attacks.Resolve(other, slot, attacks.SharedList, 1);
-            if (world.CombatState.Actions(record) == 0)
+            // FIX(actor_run_order_path-reaction-index): sub_636D2 is given the enemy's and the mover's handles, not their combat record indices
+            var (enemyKey, moverKey) = ReactionActors(other, record, slot, own, world.Fixed);
+            if (world.CombatState.Actions(enemyKey) == 0)
             {
                 Reactions[record] = 0;
             }
-            if ((world.CombatState.Actions(own) & 1) != 0)
+            if ((world.CombatState.Actions(moverKey) & 1) != 0)
             {
                 continue;
             }
@@ -454,6 +456,10 @@ public sealed class OrderPath(ObjectStore objects, ActorTable actors, OrderTable
         }
         return false;
     }
+
+    // C: the original step of CombatReactions (see its BUG): the combat record indices in the Classic mode, the handles in the Fixed mode
+    internal static (int Enemy, int Mover) ReactionActors(int enemyHandle, int enemyRecord, int moverHandle, int moverRecord, bool fixedMode) =>
+        fixedMode ? (enemyHandle, moverHandle) : (enemyRecord, moverRecord);
 
     // orig: sub_2CC45 exe 0x22045 matched: the least distance between a cell of one actor's footprint and a cell of the other's
     public int FootprintDistance(int first, int second)

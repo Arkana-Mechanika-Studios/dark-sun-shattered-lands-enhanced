@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using DarkSun.Content;
 using DarkSun.Content.Gff;
 using DarkSun.Core.Characters;
 using DarkSun.Core.Frontend;
@@ -42,7 +43,11 @@ public sealed class SavedCharacterFile(GameWorld world, string path, string? see
     public bool Exists => SourcePath is not null;
 
     // the file the archive is read from: the save folder's copy, else the seed, else none
-    private string? SourcePath => File.Exists(FilePath) ? FilePath : seed is not null && File.Exists(seed) ? seed : null;
+    private string? SourcePath => File.Exists(FilePath) ? FilePath : seed is not null && GameFiles.Exists(Path.GetDirectoryName(seed) ?? "", Path.GetFileName(seed)) ? seed : null;
+
+    // the bytes of the source: the save folder's copy as it is, the game's file as the active mods change it (GameFiles)
+    private byte[] ReadSource(string source) =>
+        source == FilePath ? File.ReadAllBytes(source) : GameFiles.Read(Path.GetDirectoryName(source) ?? "", Path.GetFileName(source));
 
     /// <summary>The file is opened (nested opens count).</summary>
     // orig: sub_71419
@@ -151,7 +156,7 @@ public sealed class SavedCharacterFile(GameWorld world, string path, string? see
         {
             return;
         }
-        var bytes = File.ReadAllBytes(source);
+        var bytes = ReadSource(source);
         _stream = new MemoryStream();
         _stream.Write(bytes);
         _archive = OpenGffArchive.Open(_stream, Spare);
@@ -167,7 +172,7 @@ public sealed class SavedCharacterFile(GameWorld world, string path, string? see
                 return null;
             }
             // a read outside an open pair reads the file as it is
-            var bytes = File.ReadAllBytes(source);
+            var bytes = ReadSource(source);
             return GffArchive.Parse(bytes).ReadChunk(tag, id);
         }
         return GffArchive.Parse(_stream.ToArray()).ReadChunk(tag, id);

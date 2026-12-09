@@ -85,8 +85,11 @@ public sealed class TriggerTable
     /// Registers a one-key trigger: the list stays in ascending key order (signed); a trigger with the key already
     /// listed replaces the first seven bytes of that node, otherwise a new node is linked in.
     /// </summary>
+    /// <param name="list">the list</param>
+    /// <param name="trigger">the trigger</param>
+    /// <param name="fixedMode">the Fixed mode (<see cref="GameplayMode.Fixed"/>): with the pool full the trigger is dropped</param>
     // orig: trigger_insert exe 0xCD25
-    public void Insert(TriggerList list, TriggerRegistration trigger)
+    public void Insert(TriggerList list, TriggerRegistration trigger, bool fixedMode = false)
     {
         var at = Cell.Of(list);
         while (Get(at) != End && Key(Get(at)) < trigger.Key)
@@ -96,6 +99,11 @@ public sealed class TriggerTable
         // BUG: with the pool full nothing is linked, and the packet overwrites the node the walk stopped at (kept)
         if (Get(at) == End || Key(Get(at)) != trigger.Key)
         {
+            // FIX(trigger_insert-pool-full): with the pool full the trigger is not registered and no other node is overwritten
+            if (fixedMode && FreeHead == End)
+            {
+                return;
+            }
             Link(at);
         }
         // the packet of vm_build_trigger exe 0xC94A: entry, chunk, key, persistence at +6

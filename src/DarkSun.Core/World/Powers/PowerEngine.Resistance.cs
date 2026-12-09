@@ -197,7 +197,7 @@ public sealed partial class PowerEngine
         {
             found /= 2;
         }
-        if (!((mask & -647) != 0 || !conditions.Has(EffectKind.ProtEnergy)))
+        if (conditions.Has(EffectKind.ProtEnergy) && EnergyContainmentStops(mask, World.Fixed))
         {
             found = 0;
         }
@@ -207,6 +207,14 @@ public sealed partial class PowerEngine
         }
         return found;
     }
+
+    /// <summary>Whether Energy Containment (effect 0x25) takes all of a power with this damage mask: fire 2, cold 4, lightning 0x80 and 0x200 only.</summary>
+    // C: the Energy Containment step of PsychicPercent
+    // BUG: the test only asks that the mask has no other bit, so a power with no damage kind at all (a heal, a blessing) is stopped too
+    internal static bool EnergyContainmentStops(ushort mask, bool fixedMode) =>
+        (mask & -647) == 0
+        // FIX(energy-containment-blocks-all): the mask must also name one of the energies the power holds back
+        && (!fixedMode || (mask & 0x286) != 0);
 
     /// <summary>The psychic defence roll against a psionic mask: true when the target shrugs the power off. May spend the target's psionic points.</summary>
     // orig: sub_677E8 exe 0x5D718 (overlay 159; actor, mask), with the known level of overlay 159:0137 (exe 0x5C9E7) and sub_2D049 (exe 0x22449)

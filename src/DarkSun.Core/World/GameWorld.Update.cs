@@ -10,5 +10,8 @@ public sealed partial class GameWorld
     public IBitmapSizes BitmapSizes { get; set; } = NoBitmapSizes.Instance;
 
     /// <summary>Loads actors' sprite bitmaps (their slot, frame and frame size); pass it to the actor animation binding.</summary>
-    public ActorBitmaps Bitmaps => _bitmaps ??= new ActorBitmaps(Actors, () => BitmapSizes, () => Engine.Animations.Clock, () => Engine.Animations.ResourcesEnabled);
+    public ActorBitmaps Bitmaps => _bitmaps ??= new ActorBitmaps(Actors, () => BitmapSizes, () => Engine.Animations.Clock, () => Engine.Animations.ResourcesEnabled)
+    {
+        ModeSource = () => Mode,
+    };
 }

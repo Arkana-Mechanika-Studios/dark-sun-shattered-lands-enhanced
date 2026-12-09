@@ -19,6 +19,9 @@ public static class AttributeRecalculation
     private const int ItemBonusSmall = 0x10;
     private const int ItemBonusLarge = 0x20;
 
+    // the position bytes (+17) of the worn cells: the 14 cells of the body and the hands; the backpack's begin at 14
+    private const int WornPositions = 14;
+
     /// <summary>
     /// Recalculates the attributes of an actor that is a combatant with a character; any other actor is left alone.
     /// </summary>
@@ -33,6 +36,7 @@ public static class AttributeRecalculation
     /// </remarks>
     // C: the stores are bytes and the compares with 0x19 are signed bytes, so a negative stays; the item's byte +14 is an unsigned byte
     // in the range tests and a signed byte (cbw) in the sum, which agree below 0x10; the sums are words
+    // BUG: every item the actor holds is counted whatever its position, so an ability item in the backpack does as much as one worn
     public static void Run(GameWorld world, short actor)
     {
         ArgumentNullException.ThrowIfNull(world);
@@ -81,7 +85,7 @@ public static class AttributeRecalculation
             }
             var item = records.Item(held[entry].Index);
             var special = item[CombatRecords.ItemSpecial];
-            if ((uint)(special - BonusItemFirst) > Attributes - 1)
+            if ((uint)(special - BonusItemFirst) > Attributes - 1 || !ItemCounts(item[CombatRecords.ItemSlot], world.Fixed))
             {
                 continue;
             }
@@ -123,4 +127,10 @@ public static class AttributeRecalculation
             }
         }
     }
+
+    /// <summary>Whether an item at this position byte (+17) counts towards the attributes.</summary>
+    // C: the item step of Run (see its BUG): every item counts in the Classic mode
+    internal static bool ItemCounts(byte position, bool fixedMode) =>
+        // FIX(ability-items-count-when-carried): only an item worn on the body or held in a hand (positions 0 to 13) counts
+        !fixedMode || (uint)(sbyte)position < WornPositions;
 }

@@ -1,4 +1,5 @@
 using DarkSun.Core.Text;
+using DarkSun.Core.World.Combat;
 
 namespace DarkSun.Core.World.Inventory;
 
@@ -25,12 +26,12 @@ public static class DiceText
     // orig: sub_7B7A1 exe 0x72AB1 (matched; the formats DS:1D46, 1D57, 1D4B, 1D5C, the suffixes DS:1D54 and DS:1A89): sub_2D532 with a4 > 2 (signed): a4 >> 1,
     // the suffix of the low bit, a6, a8 and a10 when it is not 0; else a6, a8 and a10 when it is not 0; tests: DiceTextTests
     // C: the bonus is tested as a 16-bit int
-    public static string Format(PartsData data, int blows, int dice, int sides, int bonus)
+    public static string Format(PartsData data, int blows, int dice, int sides, int bonus, bool fixedMode = false)
     {
         ArgumentNullException.ThrowIfNull(data);
         blows = (short)blows;
         bonus = (short)bonus;
-        if (blows > 2)
+        if (ShowsBlowCount(blows, fixedMode))
         {
             var suffix = data.Text((blows & 1) != 0 ? HalfBlow : WholeBlow);
             return bonus != 0
@@ -40,5 +41,25 @@ public static class DiceText
         return bonus != 0
             ? PrintfFormatter.Format(data.Text(WithBonus), dice, sides, bonus)
             : PrintfFormatter.Format(data.Text(Plain), dice, sides);
+    }
+
+    /// <summary>Whether the text tells the count of blows (in half blows) before the dice.</summary>
+    // C: the count test of Format
+    // BUG: only a count above two is told, so a single half blow (a slowed character's one attack in two rounds) reads as a whole attack
+    internal static bool ShowsBlowCount(int blows, bool fixedMode) =>
+        // FIX(dam-line-ignores-haste-slow): a single half blow is told too, as "0.5"
+        fixedMode ? blows > 2 || blows == 1 : blows > 2;
+
+    /// <summary>The count of blows (in half blows) a DAM line tells for a character of a speed class.</summary>
+    // C: the attack doubles the blows of a hasted attacker and halves those of a slowed one (AttackResolver.PlanBlows, sub_62E5A)
+    // BUG: the DAM lines of the inventory and the statistics sheet tell the character's own count, whatever Haste or Slow does to it in a fight
+    internal static int ShownBlows(int blows, int speedClass, bool fixedMode)
+    {
+        // FIX(dam-line-ignores-haste-slow): the count is doubled under Haste and halved under Slow, as the attack counts it
+        if (!fixedMode)
+        {
+            return blows;
+        }
+        return speedClass == CombatStats.Hasted ? (short)(blows * 2) : speedClass == CombatStats.Slowed ? blows / 2 : blows;
     }
 }

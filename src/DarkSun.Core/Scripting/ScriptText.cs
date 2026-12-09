@@ -57,19 +57,23 @@ public static class ScriptText
 
     /// <summary>The per-byte decoder of byte text: a shift left by two (the rotate it means to be masks its carried bits away).</summary>
     // orig: sub_17D3B exe 0xD13B: a0 << 2 | (unsigned char)(a0 & 3) >> 6, the second term always 0
-    internal static byte Transform(byte value) => (byte)(value << 2 | (value & 3) >> 6);
+    // FIX(exe-D13B-decoder-shift): the byte is rotated left by two, as the decoder means
+    internal static byte Transform(byte value, bool fixedMode = false) => fixedMode ? (byte)(value << 2 | value >> 6) : (byte)(value << 2 | (value & 3) >> 6);
 
     /// <summary>Byte text: each byte through the decoder until a decoded 3.</summary>
     // orig: exe 0xC50B, decoder exe 0xD13B
     // BUG: the decoder means to rotate each byte left by two but masks the carried bits away, so it shifts instead; no
     // byte decodes to 3 and every such text runs to 299 characters. The installed scripts do not use this encoding.
-    public static void ReadBytes(IInstructionStream code, Span<byte> buffer)
+    /// <param name="code">the script's bytes</param>
+    /// <param name="buffer">the text, 300 bytes</param>
+    /// <param name="fixedMode">the Fixed mode (<see cref="GameplayMode.Fixed"/>): the decoder rotates</param>
+    public static void ReadBytes(IInstructionStream code, Span<byte> buffer, bool fixedMode = false)
     {
         ArgumentNullException.ThrowIfNull(code);
         var i = 0;
         while (i < MaxLength)
         {
-            var c = Transform(code.ReadByte());
+            var c = Transform(code.ReadByte(), fixedMode);
             buffer[i] = c;
             if (c == End)
             {

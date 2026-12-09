@@ -26,6 +26,25 @@ public sealed partial class PowerEngine
         return (race == 8, race != 8);
     }
 
+    /// <summary>Whether the target gate counts the target's Armor spell (effect 2) down: every power or blow that reaches the gate.</summary>
+    // C: the first step of PassesTargetGate; the damage itself counts the effect down again (PresentDamage)
+    // BUG: Armor loses a charge at the gate for every spell or blow that lands, and another for the damage, so a damaging hit costs two
+    internal static bool GateCountsArmorDown(bool fixedMode) =>
+        // FIX(armor-charge-any-hit): only the damage counts Armor down, one charge per damaging hit
+        !fixedMode;
+
+    /// <summary>Whether the target's mirror images may stop (75 in 100) what reaches the gate.</summary>
+    // C: the mirror-image step of PassesTargetGate: <paramref name="spellInReach"/> is a power (not a blow) of reach at most 8 outside 0x8A..0xAB
+    // BUG: the images never stop a weapon blow, and they swallow a single-target power whoever casts it, the target's own side included
+    internal static bool MirrorImagesMayStop(bool spellInReach, bool weaponBlow, bool friendlySource, bool fixedMode) =>
+        // FIX(mirror-image-rules): the images stop weapon blows, and a power cast by the target's own side reaches the target
+        fixedMode ? weaponBlow || (spellInReach && !friendlySource) : spellInReach;
+
+    /// <summary>Whether both handles are combatants of the same side (allegiance).</summary>
+    private bool SameSide(short first, short second) =>
+        TryCombatant(first, out var a, out _) && TryCombatant(second, out var b, out _)
+        && (World.CombatRecords.Combatant(a)[CombatRecords.Allegiance] & 7) == (World.CombatRecords.Combatant(b)[CombatRecords.Allegiance] & 7);
+
     /// <summary>The further condition, distance and targeting gate; true when the power goes on.</summary>
     // orig: sub_82929 exe 0x7A539 (target, source, far target conditions, far source conditions, descriptor, the damage MASK (word 3 of the hit, stack
     // +14, tested against 0x100), the damage word (stack +16, unused), distance (unused), core byte 10, level, allegiance (unused)); zero AL rejects
@@ -35,7 +54,7 @@ public sealed partial class PowerEngine
     {
         var result = true;
         var attackSlot = 0;
-        if (targetConditions.Has(EffectKind.ImprovedAC))
+        if (targetConditions.Has(EffectKind.ImprovedAC) && GateCountsArmorDown(World.Fixed))
         {
             World.CombatEffects.RemoveEffect(target, (int)EffectKind.ImprovedAC);
         }
@@ -45,14 +64,17 @@ public sealed partial class PowerEngine
             EnqueueCast(source, target, ReflectedDescriptor, GateLevel);
             World.CombatEffects.RemoveEffect(target, (int)EffectKind.CloakOfFear);
         }
-        if (descriptor != -1 && ReachAtLevelOne(descriptor) <= 8 && !(descriptor >= 0x8A && descriptor < 0xAC))
+        var spellInReach = descriptor != -1 && ReachAtLevelOne(descriptor) <= 8 && !(descriptor >= 0x8A && descriptor < 0xAC);
+        if (targetConditions.Has(EffectKind.MirrorImages)
+            && MirrorImagesMayStop(spellInReach, descriptor == WeaponBlow, World.Fixed && SameSide(source, target), World.Fixed)
+            && Dice.Roll(World.Random.Next, 1, 100) <= DeflectChance)
         {
-            if (targetConditions.Has(EffectKind.MirrorImages) && Dice.Roll(World.Random.Next, 1, 100) <= DeflectChance)
-            {
-                World.CombatEffects.RemoveEffect(target, (byte)EffectKind.MirrorImages);
-                QueueSelfCast(target);
-                return false;
-            }
+            World.CombatEffects.RemoveEffect(target, (byte)EffectKind.MirrorImages);
+            QueueSelfCast(target);
+            return false;
+        }
+        if (spellInReach)
+        {
             var reflect = targetConditions.Has(EffectKind.GazeReflection) && FlagsBit7(descriptor) && ReachAtLevelOne(descriptor) <= 8;
             if (!reflect && targetConditions.Has(EffectKind.SpellTurning) && GroupOneToThree(descriptor) && Descriptor(descriptor).EffectVisual == -1)
             {
@@ -109,7 +131,7 @@ public sealed partial class PowerEngine
         if (targetConditions.Has(42) && (mask & 0x100) != 0 && IsRace(source, 9))
         {
             World.CombatEffects.RemoveEffect(target, 42);
-            if (Save(target, source, 0x27, GateLevel))
+            if (Save(target, source, 0x27, GateLevel, saveAsked: true))
             {
                 var allegiance2 = (byte)(World.CombatRecords.CombatantOf(target)[CombatRecords.Allegiance] & 7);
                 var roll = Dice.Roll(World.Random.Next, 2, 6);

@@ -38,6 +38,22 @@ public sealed class HostSettingsTests : IDisposable
     }
 
     [Fact]
+    public void NewGamesAreClassicUnlessTheFileOrTheCommandLineSaysFixed()
+    {
+        Assert.Equal(Core.GameplayMode.Classic, new HostSettings().NewGames);
+        Assert.Contains("\"newGames\": \"classic\"", new HostSettings().ToJson());
+        var warnings = new List<string>();
+        var settings = HostSettings.Load(File_("""{ "newGames": "fixed" }"""), warnings);
+        Assert.Empty(warnings);
+        Assert.Equal(Core.GameplayMode.Fixed, settings.NewGames);
+        Assert.Contains("\"newGames\": \"fixed\"", settings.ToJson());
+        Assert.Equal(Core.GameplayMode.Classic, settings.Clone().ApplyArguments(["--classic"]).NewGames);
+        Assert.Equal(Core.GameplayMode.Fixed, new HostSettings().ApplyArguments(["--fixed"]).NewGames);
+        HostSettings.Load(File_("""{ "newGames": "patched" }"""), warnings);
+        Assert.Contains(warnings, w => w.StartsWith("newGames", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void AMissingFileIsTheDefaultsWithoutWarnings()
     {
         var warnings = new List<string>();
@@ -214,5 +230,41 @@ public sealed class HostSettingsTests : IDisposable
 
         Assert.True(again.Effective.Fullscreen);
         Assert.False(again.Effective.Sound);
+    }
+
+    [Fact]
+    public void ModsAreOffByDefaultAndTheCommandLineListReplacesTheFiles()
+    {
+        Assert.Empty(new HostSettings().Mods);
+        Assert.Null(new HostSettings().ModsFolder);
+
+        var warnings = new List<string>();
+        var stored = HostSettings.Load(File_("""{ "mods": ["Sprites", "Text"], "modsFolder": "my mods" }"""), warnings);
+        Assert.Empty(warnings);
+        Assert.Equal(["Sprites", "Text"], stored.Mods);
+        Assert.Equal("my mods", stored.EffectiveModsFolder);
+
+        Assert.Equal(["One", "Two"], stored.Clone().ApplyArguments(["--mod", "One", "--mod", "Two"]).Mods);
+        Assert.Empty(stored.Clone().ApplyArguments(["--no-mods"]).Mods);
+        Assert.Equal(["Three"], stored.Clone().ApplyArguments(["--no-mods", "--mod", "Three"]).Mods);
+        Assert.Equal("other mods", stored.Clone().ApplyArguments(["--mods-folder", "other mods"]).ModsFolder);
+        Assert.Equal(["Sprites", "Text"], stored.Mods);
+    }
+
+    [Fact]
+    public void TheModListIsSavedAndABadOneIsNoted()
+    {
+        var settings = new HostSettings { Mods = ["B", "A"], ModsFolder = "mods folder" };
+        var path = Path.Combine(_folder, "mods.json");
+        Assert.True(settings.Save(path, out var error), error);
+
+        var loaded = HostSettings.Load(path, []);
+        Assert.Equal(["B", "A"], loaded.Mods);
+        Assert.Equal(settings.ToJson(), loaded.ToJson());
+
+        var warnings = new List<string>();
+        var bad = HostSettings.Load(File_("""{ "mods": "Sprites" }"""), warnings);
+        Assert.Empty(bad.Mods);
+        Assert.Contains(warnings, w => w.StartsWith("mods:", StringComparison.Ordinal));
     }
 }

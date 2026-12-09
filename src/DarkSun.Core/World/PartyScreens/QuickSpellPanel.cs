@@ -121,7 +121,7 @@ public sealed partial class QuickSpellPanel(GameWorld world)
             {
                 icon = power + FirstPsionicIcon - FirstPsionic;
                 // BUG: the icon is already added when the permission is asked for (see above)
-                usable = PsionicUsable((ushort)(icon - FirstPsionic));
+                usable = PsionicUsable(PermissionIndex(power, World.Fixed));
             }
             else
             {
@@ -147,6 +147,11 @@ public sealed partial class QuickSpellPanel(GameWorld world)
         }
         return MayAct();
     }
+
+    // C: the original step of Redraw (see its BUG): the index 0xB2E + the power in the Classic mode
+    internal static int PermissionIndex(int power, bool fixedMode) =>
+        // FIX(sub_6088F-psionic-permission-index): the permission is asked for the psionic power itself (the entry less 0x8A), as the window's Open asks it
+        fixedMode ? power - FirstPsionic : (ushort)(power + FirstPsionicIcon - FirstPsionic - FirstPsionic);
 
     private bool PsionicUsable(int power) => World.Psionics.CanStart(Member, power) && MayAct();
 

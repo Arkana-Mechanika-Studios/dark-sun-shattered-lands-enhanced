@@ -78,6 +78,11 @@ internal sealed partial class WorldWindow : IDisposable, IReplaySeam<ITextWindow
         _ownsGui = gui is null;
         _gui = gui ?? new GuiSession(PlayCommand.Folder, visible);
         _text = new TextWindowHost(art, () => Session.View.Palette, _gui, DrawWorld, visible);
+        // the window manager, the text engine and the text window follow the attached game's mode (Classic until a game is attached)
+        Func<Core.GameplayMode> mode = () => _session?.World.Mode ?? Core.GameplayMode.Classic;
+        _gui.Stack.Manager.ModeSource = mode;
+        _gui.Stack.Engine.ModeSource = mode;
+        _text.Window.ModeSource = mode;
         _timerPeriod = visible ? HighResolutionTimer.Begin() : null;
     }
 

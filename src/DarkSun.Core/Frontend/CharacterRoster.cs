@@ -195,7 +195,9 @@ public sealed class CharacterRoster(GameWorld world, IRosterScreen? screen = nul
     {
         var found = -1;
         _file.Open();
-        var entry = (uint)Selected < Capacity ? Entries[Selected] : RosterEntry.Empty;
+        // FIX(sub_5F5D1-roster-delete-scroll): the entry is the one at the selected row of the scrolled list, and the file is closed again when no chunk holds its id
+        var index = world.Fixed ? Selected + Top : Selected;
+        var entry = (uint)index < Capacity ? Entries[index] : RosterEntry.Empty;
         var target = Mode != 0
             ? entry.Id
             : BinaryPrimitives.ReadInt16LittleEndian(world.CombatRecords.Combatant(entry.Resource)[CombatRecords.ExternalId..]);
@@ -208,6 +210,10 @@ public sealed class CharacterRoster(GameWorld world, IRosterScreen? screen = nul
         }
         if (found == -1)
         {
+            if (world.Fixed)
+            {
+                _file.Close();
+            }
             return;
         }
         if (_file.Select())

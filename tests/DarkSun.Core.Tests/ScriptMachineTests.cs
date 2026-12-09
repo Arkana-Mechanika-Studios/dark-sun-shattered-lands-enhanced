@@ -60,6 +60,7 @@ public sealed class ScriptMachineTests
 
     internal sealed class World : IScriptWorld
     {
+        public bool Fixed { get; set; }
         public List<string> Calls { get; } = [];
         public List<byte> Traced { get; } = [];
         public void TraceOpcode(byte opcode) => Traced.Add(opcode);
@@ -121,7 +122,7 @@ public sealed class ScriptMachineTests
         }
     }
 
-    private static ScriptMachine Run(Library library, Action<ScriptMachine>? setUp, Objects? objects = null, TextWindow? text = null,
+    internal static ScriptMachine Run(Library library, Action<ScriptMachine>? setUp, Objects? objects = null, TextWindow? text = null,
         World? world = null)
     {
         var machine = new ScriptMachine(library,
@@ -284,7 +285,7 @@ public sealed class ScriptMachineTests
     }
 
     /// <summary>Packs text as the scripts store it: 7-bit characters, most significant bit first.</summary>
-    private static byte[] Pack(string text)
+    internal static byte[] Pack(string text)
     {
         var bits = text.SelectMany(c => Enumerable.Range(0, 7).Select(b => ((c >> (6 - b)) & 1) != 0)).ToList();
         while (bits.Count % 8 != 0)

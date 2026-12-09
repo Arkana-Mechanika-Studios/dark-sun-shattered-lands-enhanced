@@ -165,21 +165,10 @@ public sealed class AreaCollectors(GameWorld world)
 
     /// <summary>The creatures inside a rectangle of pixels, in sight of its centre, by distance from the centre.</summary>
     // orig: sub_63F89 exe 0x59969 (args: x1, y1, x2, y2, sight, mask, buffer)
-    // BUG: the swap that orders the corners is wrong: when x1 is above x2 the first test leaves x1 in both x slots and puts x2 in the
-    // register that holds the top edge (y1), so the rectangle becomes the column x1 and a top edge of x2; the second test swaps the top and
-    // bottom edges through that register. Reproduced as the original runs it (it is DS-free, so no flag is needed)
     public List<(int Handle, int Distance)> Rectangle(int x1, int y1, int x2, int y2, bool sight, int mask)
     {
         var found = new List<(int Handle, int Distance)>();
-        int left = (short)x1, top = (short)y1, right = (short)x2, bottom = (short)y2;
-        if (left > right)
-        {
-            (top, right) = (right, left);
-        }
-        if (top > bottom)
-        {
-            (top, bottom) = (bottom, top);
-        }
+        var (left, top, right, bottom) = OrderCorners((short)x1, (short)y1, (short)x2, (short)y2, world.Fixed);
         var centreX = (short)(left + right) / 2;
         var centreY = (short)(top + bottom) / 2;
         for (var handle = 0; handle < Handles; handle++)
@@ -201,6 +190,32 @@ public sealed class AreaCollectors(GameWorld world)
             Insert(found, handle, PixelDistance(centreX, centreY, px, py));
         }
         return found;
+    }
+
+    /// <summary>The rectangle's edges (left, top, right, bottom) from two corners, as the collector orders them.</summary>
+    // BUG: the swap that orders the corners is wrong: when x1 is above x2 the first test leaves x1 in both x slots and puts x2 in the
+    // register that holds the top edge (y1), so the rectangle becomes the column x1 and a top edge of x2; the second test swaps the top and
+    // bottom edges through that register. Reproduced as the original runs it (it is DS-free, so no flag is needed)
+    internal static (int Left, int Top, int Right, int Bottom) OrderCorners(int x1, int y1, int x2, int y2, bool fixedMode)
+    {
+        int left = x1, top = y1, right = x2, bottom = y2;
+        if (left > right)
+        {
+            if (fixedMode)
+            {
+                // FIX(sub_63F89-rectangle-corner-swap): the two x edges are exchanged, and the top edge keeps y1
+                (left, right) = (right, left);
+            }
+            else
+            {
+                (top, right) = (right, left);
+            }
+        }
+        if (top > bottom)
+        {
+            (top, bottom) = (bottom, top);
+        }
+        return (left, top, right, bottom);
     }
 
     // a combatant (catalog kind 2) whose allegiance byte, as a signed byte, shares a bit with the mask

@@ -126,8 +126,8 @@ public sealed partial class SecondaryOwnerCells
             var quantity = (Records.Template(CombatRecords.Word(item, CombatRecords.ItemType))[CombatRecords.TypeFlags2] & ItemTemplateFlags.Quantity) != 0
                 ? item[CombatRecords.ItemCount]
                 : 1;
-            var cost = (ushort)(short)(value * quantity);
-            if (cost > (int)State.Currency)
+            var cost = PurchaseCost((ushort)value, quantity, World.Fixed);
+            if (cost > (long)(int)State.Currency)
             {
                 World.Inventory.Presentation.Message(Data.Text(NotEnough));
             }
@@ -146,7 +146,7 @@ public sealed partial class SecondaryOwnerCells
     }
 
     /// <summary>
-    /// The SELL button. With no value on the held item ([CannotSell]) nothing is sold; otherwise the offer (its value, times the quantity for a stack, is shown
+    /// The SELL button. With no value on the held item ([CannotSell]) nothing is sold; otherwise the offer (the value of one item, even for a stack: see OfferShown; shown
     /// as "I'll give you n$") is put to the player and, when taken, the item is destroyed and its price added to the party's money. The cursor is set again either way.
     /// </summary>
     // orig: sub_8B630 exe 0x83C70 (mechanical asm)
@@ -177,14 +177,14 @@ public sealed partial class SecondaryOwnerCells
         }
         else
         {
-            var offer = PrintfFormatter.Format(Data.Text(OfferFormat), (int)value);
+            var count = (ushort)CombatRecords.Word(item, CombatRecords.ItemCount);
+            var counted = (Records.Template(CombatRecords.Word(item, CombatRecords.ItemType))[CombatRecords.TypeFlags2] & ItemTemplateFlags.Quantity) != 0;
+            var offer = PrintfFormatter.Format(Data.Text(OfferFormat), (long)OfferShown((ushort)value, count, counted, World.Fixed));
             if (World.AskButtons(offer, [Data.Text(TakeIt), Data.Text(LeaveIt)]) == TakenAnswer)
             {
                 World.ItemUse.Presentation.SetPrompt(GuiCursorResource.Default, 1);
                 World.CellFrames.ResetFrames();
-                var count = (ushort)CombatRecords.Word(item, CombatRecords.ItemCount);
-                var counted = (Records.Template(CombatRecords.Word(item, CombatRecords.ItemType))[CombatRecords.TypeFlags2] & ItemTemplateFlags.Quantity) != 0;
-                State.Currency = unchecked(State.Currency + (counted ? (uint)value * count : (uint)value));
+                State.Currency = unchecked(State.Currency + SalePrice((ushort)value, count, counted));
                 World.Contents.Graphs.Free(State.HeldOwner);
                 State.HeldNode = -1;
                 Money?.Draw(Hud);
@@ -195,6 +195,23 @@ public sealed partial class SecondaryOwnerCells
         RefreshCursor();
         Hud.Refresh();
     }
+
+    /// <summary>What selling pays: the value, times the quantity for a counted (stacked) item, as a 32-bit product.</summary>
+    internal static uint SalePrice(ushort value, ushort count, bool counted) => counted ? (uint)value * count : value;
+
+    /// <summary>What buying an item of a cell costs: its value, times the quantity for a stack.</summary>
+    // C: the price step of PressCell
+    // BUG: the product is kept in 16 bits, so a stack worth more than 65,535 costs only what is left over 65,536
+    internal static uint PurchaseCost(ushort value, int quantity, bool fixedMode) =>
+        // FIX(shop-stack-buy-16bit): the product is a 32-bit one, as the sale's is (a price past 32767 is still printed as the price format prints a word)
+        fixedMode ? (uint)value * (uint)quantity : (ushort)(value * quantity);
+
+    /// <summary>The amount the offer shows.</summary>
+    // C: the offer step of Sell
+    // BUG: the offer shows the value of one item, while taking it pays for the whole stack
+    internal static uint OfferShown(ushort value, ushort count, bool counted, bool fixedMode) =>
+        // FIX(shop-stack-sell-offer): the offer shows what taking it pays (a total past 32767 is printed as the offer's format prints a word)
+        fixedMode ? SalePrice(value, count, counted) : value;
 
     // the cursor after a trade: with an item held its icon is the cursor (stored in the item when it still has the unknown icon), the input control mode 3 is applied and the
     // cells that would take it are marked; with nothing held the default cursor is set and the frames are plain

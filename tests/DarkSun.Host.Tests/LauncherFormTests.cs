@@ -335,4 +335,67 @@ public sealed class LauncherFormTests
             Assert.True(line.Y >= LauncherForm.LeftCard.Y && line.Y < LauncherForm.LeftCard.Bottom - 8, line.Text);
         }
     }
+
+    [Fact]
+    public void TheModsPageTurnsModsOnInOrderAndPagesThroughTheFolder()
+    {
+        var mods = Path.Combine(AppContext.BaseDirectory, "launcher-mods-tests", Guid.NewGuid().ToString("N"));
+        try
+        {
+            foreach (var name in new[] { "Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot" })
+            {
+                Directory.CreateDirectory(Path.Combine(mods, name));
+            }
+            var settings = new HostSettings { ModsFolder = mods, Mods = ["Gone"] };
+            var opened = new List<string>();
+            var form = NewForm(settings, new LauncherContext { Open = path => { opened.Add(path); return true; } });
+            form.SelectTab(LauncherTab.Mods);
+
+            // the mod turned on comes first (even when its folder is gone), then the folder's others; five rows a page
+            Assert.Equal(["Gone", "Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"], form.ModList);
+            Assert.Equal("1. Gone (not found)", form.Items.Single(i => i.Id == "mod-0").Label());
+            Assert.Equal("off", form.Items.Single(i => i.Id == "mod-1").Value());
+            Assert.Contains(form.Items, i => i.Id == "mods-next");
+
+            ClickItem(form, "mod-0");                      // Gone off
+            ClickItem(form, "mod-2");                      // Charlie on (the list is now Charlie, then the others)
+            Assert.Equal(["Charlie"], settings.Mods);
+            Assert.Equal("Charlie", form.ModList[0]);
+            ClickItem(form, "mod-1");                      // Alpha on, after Charlie
+            Assert.Equal(["Charlie", "Alpha"], settings.Mods);
+            Assert.False(form.Items.Single(i => i.Id == "mod-0-up").Enabled());
+            Assert.False(form.Items.Single(i => i.Id == "mod-2-up").Enabled());  // a mod that is off has no place in the order
+            ClickItem(form, "mod-1-up");
+            Assert.Equal(["Alpha", "Charlie"], settings.Mods);
+            ClickItem(form, "mod-0-down");
+            Assert.Equal(["Charlie", "Alpha"], settings.Mods);
+
+            ClickItem(form, "mods-next");
+            Assert.Equal("Foxtrot", form.Items.Single(i => i.Id == "mod-0").Label());
+            Assert.DoesNotContain(form.Items, i => i.Id == "mod-1");
+            ClickItem(form, "mods-previous");
+
+            Directory.CreateDirectory(Path.Combine(mods, "Golf"));
+            ClickItem(form, "mods-rescan");
+            Assert.Contains("Golf", form.ModList);
+            ClickItem(form, "mods-open");
+            Assert.Equal([mods], opened);
+            Assert.Contains("\"mods\": [", settings.ToJson(), StringComparison.Ordinal);
+        }
+        finally
+        {
+            Directory.Delete(mods, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void AnEmptyModsFolderShowsNoRows()
+    {
+        var form = NewForm(new HostSettings { ModsFolder = Path.Combine(AppContext.BaseDirectory, "no-such-mods-folder") });
+        form.SelectTab(LauncherTab.Mods);
+
+        Assert.Empty(form.ModList);
+        Assert.DoesNotContain(form.Items, i => i.Id.StartsWith("mod-", StringComparison.Ordinal));
+        Assert.Contains(form.Items, i => i.Id == "mods-open");
+    }
 }

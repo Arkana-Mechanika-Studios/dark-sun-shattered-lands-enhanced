@@ -209,7 +209,7 @@ internal sealed class SdlSound : IDisposable
     public static SdlSound Create(GameWorld world, string folder, SdlSoundOutputs outputs, Action<string> log, bool audioThread = true, Func<ISoundDevice, ISoundDevice>? wrap = null)
     {
         var data = SoundTableLoader.FromExecutable(GameFiles.ReadExecutable(folder));
-        var deviceId = GameFiles.TryReadFile(Path.Combine(folder, "SOUND.CFG")) is { } config ? SoundConfig.DeviceId(config) : SoundConfig.DefaultDeviceId;
+        var deviceId = GameFiles.TryRead(folder, "SOUND.CFG") is { } config ? SoundConfig.DeviceId(config) : SoundConfig.DefaultDeviceId;
         return new SdlSound(world, data, outputs, deviceId, log, audioThread, wrap);
     }
 

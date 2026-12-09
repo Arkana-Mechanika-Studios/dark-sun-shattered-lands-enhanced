@@ -26,6 +26,15 @@ public sealed class ExperienceLine(CreationTables tables)
     private const int ClassRow = 0x28;
     private const int ThresholdScale = 100;
 
+    /// <summary>Whether the line keeps the label's last character (<see cref="GameplayMode.Fixed"/>; see <see cref="CreationSheet.Labelled"/>).</summary>
+    // C: the host sets it from the game's mode; Classic by default
+    public GameplayMode Mode { get => ModeSource?.Invoke() ?? _mode; set => _mode = value; }
+
+    /// <summary>Where <see cref="Mode"/> comes from when set: the running game's mode (the host sets it); otherwise the value set last.</summary>
+    public Func<GameplayMode>? ModeSource { get; set; }
+
+    private GameplayMode _mode;
+
     private readonly CreationTables _tables = tables ?? throw new ArgumentNullException(nameof(tables));
 
     /// <summary>Draws the line in a window.</summary>
@@ -57,7 +66,7 @@ public sealed class ExperienceLine(CreationTables tables)
     // CharacterCreation.SetStartingLevels (the threshold of level 3 is the word 0x280, the level 2 index 0x27E)
     public string Text(ReadOnlySpan<byte> character)
     {
-        var text = CreationSheet.Labelled(Label, BinaryPrimitives.ReadInt32LittleEndian(character));
+        var text = CreationSheet.Labelled(Label, BinaryPrimitives.ReadInt32LittleEndian(character), Mode == GameplayMode.Fixed);
         var next = NextLevel(character);
         if (next != 0)
         {

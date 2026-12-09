@@ -113,6 +113,15 @@ public sealed partial class CombatAi
         while (moved);
     }
 
+    /// <summary>The support pass of <see cref="SupportPowers"/> run for a creature before the fight's first round, with no weapon chosen.</summary>
+    // FIX(npc-gear-unworn-until-action): the pass the creature's first turn makes is made before the first round (TurnOrder.EquipsBeforeFirstRound)
+    internal void EquipBeforeFirstRound(int actor)
+    {
+        var list = new byte[ObjectGraphs.BufferSize];
+        var count = world.Contents.Gather(actor, list).Count;
+        SupportPowers(actor, -1, count, list);
+    }
+
     /// <summary>Casts the best known power at the best tile; true when something was cast.</summary>
     // orig: ai_cast_spell sub_64660 exe 0x5A320 (matched): the tile is the centre of the chosen tile, the level argument is 0
     public bool CastBest(int actor, int count, short[] powers)

@@ -269,7 +269,7 @@ public sealed partial class ScriptMachine : IScriptEvaluation, IInstructionStrea
                 break;
             case 2:
                 Ip++;
-                ScriptText.ReadBytes(this, buffer);
+                ScriptText.ReadBytes(this, buffer, _world.Fixed);
                 break;
             case 5:
                 Ip++;

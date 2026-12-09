@@ -231,6 +231,11 @@ public sealed partial class TextEngine
             {
                 break;
             }
+            // FIX(sub_1FB9B-justify-past-text): the first word ends at the text's terminating zero too
+            if (character == 0 && Mode == Core.GameplayMode.Fixed)
+            {
+                break;
+            }
             sink.Draw(character);
             _lineWidth = (ushort)(_lineWidth - GlyphWidth(character));
             _lineStart++;

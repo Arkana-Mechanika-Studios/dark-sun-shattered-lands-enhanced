@@ -67,6 +67,31 @@ public sealed class BitmapTests
         Assert.Throws<InvalidDataException>(() => BitmapFrame.Read(wide));
     }
 
+    [Fact]
+    public void AResourceWithAnUndecodableFrameKeepsItEmptyAndSaysSo()
+    {
+        var bad = (byte[])Frame.Clone();
+        bad[7] = 4;                                     // the first span declares 4 pixels but encodes 3 (a wrongly packed sprite)
+        var resource = new byte[10 + bad.Length];
+        BinaryPrimitives.WriteUInt16LittleEndian(resource.AsSpan(4), 1);
+        BinaryPrimitives.WriteUInt32LittleEndian(resource.AsSpan(6), 10);
+        bad.CopyTo(resource, 10);
+        var told = new List<string>();
+        var before = Bitmap.Damaged;
+        Bitmap.Damaged = told.Add;
+        try
+        {
+            var frame = Bitmap.Read(resource).Frames[0];
+            Assert.Empty(frame.Spans);
+            Assert.Equal((BitmapFrame.Read(Frame).Width, BitmapFrame.Read(Frame).Height), (frame.Width, frame.Height));
+            Assert.Single(told);
+        }
+        finally
+        {
+            Bitmap.Damaged = before;
+        }
+    }
+
     /// <summary>
     /// Every image chunk of the player's installed archives (only read): every frame decodes and its spans fit the
     /// frame (some frames are empty: fully transparent), and region tiles are 16x16.

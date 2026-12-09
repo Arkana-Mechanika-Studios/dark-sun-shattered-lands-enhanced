@@ -126,7 +126,10 @@ public sealed partial class PowerEngine
                     Effects().RemoveKind(frame.Target, (byte)EffectKind.Diseased);
                     frame.Result |= PowerResult.Effect;
                 }
-                AddStrengthBonus(ref frame);
+                if (AbsorbDiseaseAddsStrength(World.Fixed))
+                {
+                    AddStrengthBonus(ref frame);
+                }
                 break;
             case PowerId.DispelByChance26:
             case PowerId.DispelByChance98:
@@ -270,6 +273,12 @@ public sealed partial class PowerEngine
     private Span<byte> SourceCombat(in DispatchFrame frame) => Records.CombatantOf(frame.Source);
 
     private Span<byte> TargetCharacter(in DispatchFrame frame) => Records.CharacterOf(frame.Target);
+
+    /// <summary>Whether Absorb Disease (147) goes on into the strength bonus of descriptor 23 after taking the disease.</summary>
+    // BUG: the branch of 147 runs on into the branch of 23, so Absorb Disease also gives a strength bonus, with or without a disease to take
+    internal static bool AbsorbDiseaseAddsStrength(bool fixedMode) =>
+        // FIX(absorb-disease-gives-str): Absorb Disease only takes the disease
+        !fixedMode;
 
     // 0x2EA: condition 67 (66 for descriptor 148), a strength modifier, with duration d and auxiliary 1d6; recalculate the target
     private void AddStrengthBonus(ref DispatchFrame frame)

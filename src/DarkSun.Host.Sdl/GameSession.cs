@@ -197,7 +197,16 @@ internal sealed class GameSession : IRegionSwitch, IRegionHost
         Action<string> log)
     {
         var save = SaveGame.Read(GffArchive.Parse(File.ReadAllBytes(savePath)));
-        return Create(folder, save.Banks[0], save, text, viewFactory, log, newGame: false);
+        var session = Create(folder, save.Banks[0], save, text, viewFactory, log, newGame: false);
+        session.UseMode(SavedGameplayMode.Read(savePath));
+        return session;
+    }
+
+    /// <summary>Puts the game in a mode (a new game: the player's choice; a loaded one: the mode stored beside its save) and says so in the log.</summary>
+    public void UseMode(GameplayMode mode)
+    {
+        World.Mode = mode;
+        _log(mode == GameplayMode.Fixed ? $"Gameplay: Fixed ({OriginalFixes.All.Count} of the original's bugs corrected)" : "Gameplay: Classic (the original's bugs kept)");
     }
 
     /// <summary>
@@ -205,8 +214,14 @@ internal sealed class GameSession : IRegionSwitch, IRegionHost
     /// The title's Start opens the scene and makes the preset party (<see cref="StartGame"/>).
     /// </summary>
     // orig: `_main` (the DS:116A restart branch and the first boot): vm_run_gpl(MAS 99, entry 0, type 2); NewGameBank
-    public static GameSession NewGame(string folder, IScriptText text, Func<GffArchive, GffArchive, GffArchive, IWorldView> viewFactory, Action<string> log) =>
-        Create(folder, NewGameBank.Create(), NewGameBank.WorkingSave(), text, viewFactory, log, newGame: true);
+    /// <param name="mode">the mode the new game plays in (the player's choice for new games)</param>
+    public static GameSession NewGame(string folder, IScriptText text, Func<GffArchive, GffArchive, GffArchive, IWorldView> viewFactory, Action<string> log,
+        GameplayMode mode = GameplayMode.Classic)
+    {
+        var session = Create(folder, NewGameBank.Create(), NewGameBank.WorkingSave(), text, viewFactory, log, newGame: true);
+        session.UseMode(mode);
+        return session;
+    }
 
     private static GameSession Create(string folder, SaveBank bank, SaveGame save, IScriptText text,
         Func<GffArchive, GffArchive, GffArchive, IWorldView> viewFactory, Action<string> log, bool newGame)
@@ -344,6 +359,11 @@ internal sealed class GameSession : IRegionSwitch, IRegionHost
             }
             World.Regions.Scene(World.Region, 0, 0, 0);
         });
+        if (done)
+        {
+            // the loaded game plays in its own mode, not the one of the game it replaces
+            UseMode(SavedGameplayMode.Read(savePath));
+        }
         // the clock is not saved: it goes on from where it is, so the wall time counts from here
         _firstTick = World.Engine.Animations.Clock;
         return done;

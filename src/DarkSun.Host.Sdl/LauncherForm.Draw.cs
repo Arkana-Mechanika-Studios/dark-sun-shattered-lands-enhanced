@@ -180,6 +180,10 @@ internal sealed partial class LauncherForm
             small.Draw(canvas, small.Fit(folder, well.Width - 24, middle: true), well.X + 12, well.Y + (well.Height - small.LineHeight) / 2, FolderValid ? LauncherPalette.Ink : LauncherPalette.InkDim);
             DrawStatus(canvas);
             Section(canvas, "DISPLAY", 302);
+            Section(canvas, "GAMEPLAY", GameplayRowY - 28);
+            var fixes = Core.OriginalFixes.All.Count;
+            caption.Draw(canvas, caption.Fit($"Classic keeps the original's bugs; Fixed corrects {fixes} of them. A saved game keeps its own.", ContentWidth),
+                ContentX, GameplayRowY + RowHeight + 8, LauncherPalette.InkDim);
         }
         else if (CurrentTab == LauncherTab.Sound)
         {
@@ -198,6 +202,10 @@ internal sealed partial class LauncherForm
                 caption.Draw(canvas, line, ContentX, y, LauncherPalette.InkDim);
                 y += caption.LineHeight;
             }
+        }
+        else if (CurrentTab == LauncherTab.Mods)
+        {
+            DrawModsPage(canvas);
         }
         else
         {

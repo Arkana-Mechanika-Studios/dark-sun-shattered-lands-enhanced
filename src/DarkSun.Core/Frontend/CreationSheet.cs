@@ -28,11 +28,13 @@ public static class CreationSheet
     // (_mechanic_item_49e63f) but the terminator is written at 3931:004A + length (_mechanic_item_e17f53), one byte early, so it replaces the label's last character
     // (a label of one character becomes empty); kept, as the original shows it (differential oracle, contracts/differential/inventory-creation-v1-23,
     // 4,080 cases; the unpublished C reconstruction's symbol tables)
-    public static string Labelled(string label, int value)
+    /// <param name="fixedMode">the Fixed mode (<see cref="GameplayMode.Fixed"/>): the label keeps its last character</param>
+    public static string Labelled(string label, int value, bool fixedMode = false)
     {
         ArgumentNullException.ThrowIfNull(label);
         var copied = Math.Min(label.Length, TextLimit);
-        var text = copied > 0 ? label[..(copied - 1)] : string.Empty;
+        // FIX(sub_6EC37-label-terminator): the terminator is written after the label, which keeps its last character
+        var text = fixedMode ? label[..copied] : copied > 0 ? label[..(copied - 1)] : string.Empty;
         if ((uint)value < 10)
         {
             text = Append(text, Pad);

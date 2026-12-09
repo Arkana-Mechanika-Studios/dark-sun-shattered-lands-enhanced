@@ -107,7 +107,7 @@ public sealed partial class PowerEngine
         short duration = 0;
         if (!blow)
         {
-            condition = Descriptor(descriptor).Condition;
+            condition = PowerCondition(descriptor, Descriptor(descriptor).Condition, World.Fixed);
             // orig: DS:5402 selects the unlimited duration, else the duration helper 428F:0075 (sub_7F403)
             duration = PassivePower ? UnlimitedDuration : Duration(descriptor, hit.Level);
         }
@@ -172,6 +172,12 @@ public sealed partial class PowerEngine
         }
         return Finish(hit, result);
     }
+
+    /// <summary>The condition a power gives an unsaved target, as the core reads it from the record (byte +25).</summary>
+    // BUG: the preserver's Dispel Magic (record 26) gives condition 50 (no spell use), so everyone in its area, the caster's party too, is barred from casting
+    internal static short PowerCondition(short descriptor, sbyte condition, bool fixedMode) =>
+        // FIX(preserver-dispel-no-spell-use): the preserver's Dispel Magic gives no condition, as the priest's (record 98) gives none
+        fixedMode && descriptor == (short)PowerId.DispelByChance26 ? (short)0 : condition;
 
     // orig: the tail at exe 0x78FAB (label 0391), reached by the gates' rejections too: a blow's sound, 5 for a miss, else the target's
     // character sound word +0x42 (4 when zero)

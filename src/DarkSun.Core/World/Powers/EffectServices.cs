@@ -27,6 +27,9 @@ public sealed class EffectServices(GameWorld world) : IEffectServices
     public int Clock => World.Time.Clock;
 
     /// <inheritdoc />
+    public bool Fixed => World.Fixed;
+
+    /// <inheritdoc />
     public sbyte ClockDivisor => World.Time.Divisor;
 
     /// <inheritdoc />
@@ -208,12 +211,13 @@ public sealed class EffectServices(GameWorld world) : IEffectServices
         {
             return;
         }
+        if (SideRestoredOnEnd(kind, conditions, World.Fixed))
+        {
+            var records = World.CombatRecords;
+            records.CombatantOf(actor)[CombatRecords.Allegiance] = records.CharacterOf(actor)[CombatRecords.CharacterAllegiance];
+        }
         switch ((int)kind)
         {
-            case (int)EffectKind.Charmed:
-                var records = World.CombatRecords;
-                records.CombatantOf(actor)[CombatRecords.Allegiance] = records.CharacterOf(actor)[CombatRecords.CharacterAllegiance];
-                break;
             case (int)EffectKind.StrengthLent:
                 ReleaseChain(actor);
                 break;
@@ -245,6 +249,22 @@ public sealed class EffectServices(GameWorld world) : IEffectServices
                 record[CombatRecords.Flags] |= ConditionFlags;
             }
         }
+    }
+
+    /// <summary>Whether the end of an effect kind gives the creature back its character's allegiance (+0x3C).</summary>
+    // C: the Charmed case of BeforeRemove; a berserk or confused creature's turn writes a random side into its allegiance (TurnConditions.AiMode)
+    // BUG: only the end of a charm gives the side back, so a berserk or confused party member keeps the random side its last turn rolled after the condition ends
+    internal static bool SideRestoredOnEnd(int kind, ActorConditions conditions, bool fixedMode)
+    {
+        if (kind == (int)EffectKind.Charmed)
+        {
+            return true;
+        }
+        // FIX(side-not-restored-berserk-confused): the end of a berserk or confused state gives the side back too, unless another of the
+        // side-changing conditions (charm, berserk, confusion) still holds
+        return fixedMode && kind is (int)EffectKind.Berserk or (int)EffectKind.Confused && !conditions.Has(EffectKind.Charmed)
+            && (kind == (int)EffectKind.Berserk || !conditions.Has(EffectKind.Berserk))
+            && (kind == (int)EffectKind.Confused || !conditions.Has(EffectKind.Confused));
     }
 
     // orig: sub_80BCF case 0x41: the first effect of kind 0x40 whose source is the actor goes, by its own owner and serial

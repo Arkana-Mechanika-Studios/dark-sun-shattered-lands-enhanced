@@ -185,7 +185,7 @@ public sealed class CombatEntry(GameWorld world)
         var (_, index) = world.Objects.Entry(handle);
         var pool = world.Objects.Pool(ObjectKind.Combatant)!;
         var template = BinaryPrimitives.ReadInt16LittleEndian(pool.AsSpan(index * world.Objects.Layout.Stride(ObjectKind.Combatant) + CombatRecords.ExternalId));
-        music.Driver.SelectTrack(music.CombatTable.TrackFor((short)-template));
+        music.Driver.SelectTrack(music.CombatTable.TrackFor((short)-template, world.Fixed));
     }
 
     private byte CombatByte(int index, int offset) =>

@@ -108,15 +108,18 @@ internal static class AppCommand
                 {
                     // `_main`'s boot and its restart after a game over: the world as the new game leaves it, then the title
                     var text = new ForwardingText();
-                    var session = GameSession.NewGame(folder, text, PlayCommand.MakeView, Console.WriteLine);
+                    var settings = HostSettings.ForRun(args);
+                    var session = GameSession.NewGame(folder, text, PlayCommand.MakeView, Console.WriteLine, settings.NewGames);
                     // one SDL window for the whole game: the GUI session's. The title runs through it and, on Start, the world window draws on its page
                     using var guiSession = new GuiSession(folder, visible: output is null);
+                    // the title's windows and texts follow the new game's mode (the roster and creation are part of it)
+                    guiSession.Stack.Manager.ModeSource = () => session.World.Mode;
+                    guiSession.Stack.Engine.ModeSource = () => session.World.Mode;
                     // the story scenes of this game (a hidden window plays none); the program's start-up plays the opening cinematic once, before the title
                     // orig: sub_6AA78 exe 0x60CF8: with DS:1162 and DS:1160 set, sub_2932F, sub_60FBE(0), sub_2932F; the title call 42A0:0020 of `_main` follows
                     // the session's sound first, so the scenes' music and sound cues play on its engine
                     using var titleSound = session.ConnectSound(PlayCommand.SoundOutputs(folder, output));
                     var movies = session.ConnectMovies(guiSession);
-                    var settings = HostSettings.ForRun(args);
                     movies.IntroEnabled = !settings.NoIntro;
                     movies.Enabled &= !args.Contains("--no-cinematics");
                     movies.Host.QuickSkip = settings.QuickSkip;

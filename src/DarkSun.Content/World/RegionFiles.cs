@@ -10,12 +10,8 @@ namespace DarkSun.Content.World;
 // orig: sub_6BDE8 exe 0x62298 (mapped by the gap audit: this reproduces it)
 public sealed class RegionFiles(Func<int, GffArchive?> archives) : IRegionSource
 {
-    /// <summary>The source over a game folder.</summary>
-    public static RegionFiles In(string folder) => new(region =>
-    {
-        var path = Path.Combine(folder, GameFiles.RegionFileName(region));
-        return File.Exists(path) ? GffArchive.Parse(File.ReadAllBytes(path)) : null;
-    });
+    /// <summary>The source over a game folder (with the active mods, <see cref="GameMods"/>).</summary>
+    public static RegionFiles In(string folder) => new(region => GameFiles.TryOpenRegion(folder, region));
 
     public RegionGrid? Grid(int region) => archives(region) is { } archive && archive.ReadChunk(RegionMap.GridType, region) is { } grid
         && grid.Length == RegionGrid.Cells ? new RegionGrid(grid.ToArray()) : null;

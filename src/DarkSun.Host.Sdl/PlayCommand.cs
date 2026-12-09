@@ -92,7 +92,7 @@ internal static class PlayCommand
         }
         if (world.Encounters is null && resource.ReadChunk(GffTag.Parse("MONR"), 1) is { } table)
         {
-            world.Encounters = new DarkSun.Core.World.MonsterEncounters(world.Objects, table, () => world.Random.Next()) { RegionSource = () => world.Region };
+            world.Encounters = new DarkSun.Core.World.MonsterEncounters(world.Objects, table, () => world.Random.Next()) { RegionSource = () => world.Region, ModeSource = () => world.Mode };
         }
     }
 

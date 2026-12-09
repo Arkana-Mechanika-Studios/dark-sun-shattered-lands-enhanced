@@ -417,7 +417,7 @@ public sealed class CombatCommands(GameWorld world)
                 SetModeWord(InputMode.Look);
                 break;
             case InputMode.Target:
-                world.Targeting.Cancel();
+                world.Targeting.Cancel(Targeting.RightCancelCommits(world.Targeting.State.Scratch, world.Fixed) ? 1 : 0);
                 SetModeWord(InputMode.Walk);
                 break;
             default:

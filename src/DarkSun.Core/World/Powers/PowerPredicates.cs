@@ -109,9 +109,14 @@ public sealed partial class PowerEngine
             return 0;
         }
         var allegiance = (sbyte)World.CombatRecords.Combatant(combat)[CombatRecords.Allegiance];
-        var x = (short)World.Actors.CachedPosition(handle).X;
-        return World.Areas.Ring(x, x, 0x1C, 3 - allegiance, true).Count;
+        var (x, y) = RingCentre(World.Actors.CachedPosition(handle), World.Fixed);
+        return World.Areas.Ring(x, y, 0x1C, 3 - allegiance, true).Count;
     }
+
+    // C: the original step of NearbyOthers (see its BUG): the point (x, x) in the Classic mode
+    internal static (short X, short Y) RingCentre((ushort X, ushort Y) cached, bool fixedMode) =>
+        // FIX(sub_8342D-ring-x-twice): the ring is centred on the actor's own position (x, y)
+        ((short)cached.X, fixedMode ? (short)cached.Y : (short)cached.X);
 
     // orig: sub_832AD exe 0x7AEBD: the footprint distance (sub_2CC45) is at most 1
     private bool Adjacent(short first, short second) => World.PathService.FootprintDistance(first, second) <= 1;

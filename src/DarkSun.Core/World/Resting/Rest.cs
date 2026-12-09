@@ -151,11 +151,19 @@ public sealed class Rest(GameWorld world)
             }
         }
         // orig: effect 35 in the earlier snapshot (byte 4 bit 8) still kills, though the effect was just removed
-        if (ActorConditions.Test(conditions, EffectKind.Poisoned))
+        if (PoisonKills(conditions, World.ConditionsOf(actor), World.Fixed))
         {
             World.Attacks.ApplyDamage(actor, LethalDamage);
         }
     }
+
+    /// <summary>Whether the rest kills a poisoned member: from the conditions read before the rest's cures, or from those after them.</summary>
+    // C: the last step of Recover
+    // BUG: the poison test reads the conditions copied before the cures, so a member whose poison a 7th-level druid's free Neutralize Poison (or a
+    // revival) just removed dies anyway
+    internal static bool PoisonKills(ActorConditions beforeCures, ActorConditions afterCures, bool fixedMode) =>
+        // FIX(rest-poison-before-cure): only a member still poisoned after the rest's cures dies
+        ActorConditions.Test(fixedMode ? afterCures : beforeCures, EffectKind.Poisoned);
 
     // orig: the cast of a recovery spell: sub_885E2 (descriptor, target, caster, ability byte) via a local call
     private void CastAll(int target, int caster, int ability, int[] spells)

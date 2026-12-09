@@ -37,6 +37,9 @@ public interface IEffectServices
 
     /// <summary>Repoints the queued events that name an actor handle to another handle.</summary>
     void RewriteTimedOwners(short oldHandle, short newHandle);
+
+    /// <summary>Whether the game corrects the original's faults (<see cref="GameplayMode.Fixed"/>); services with no world play the original's.</summary>
+    bool Fixed => false;
 }
 
 /// <summary>The effect services of a world that has none: everything the effects need from them is refused.</summary>

@@ -32,6 +32,11 @@ public sealed partial class ScriptMachine
         // BUG: the original has this fault too: a menu with no enabled item is asked forever, as no answer is one of its items. The
         // crash run reaches it only by entering GPL 69:1 and 72:1 (the endgame talk) out of their story state; the original's empty
         // menu, polled with no key, was recorded there (recorded-session stages cr16-gpl069-e1-fatal and cr16-gpl072-e1-fatal, 2026-11-22).
+        // FIX(ShowMenu-no-enabled-item): a menu with no enabled item is not asked; the script goes on after it
+        if (_world.Fixed && count == 0)
+        {
+            return;
+        }
         int choice;
         do
         {

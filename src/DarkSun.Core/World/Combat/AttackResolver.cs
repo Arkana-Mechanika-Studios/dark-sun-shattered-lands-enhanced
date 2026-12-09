@@ -454,7 +454,7 @@ public sealed class AttackResolver(GameWorld world)
         var total = 0;
         var damage = 0;
         var used = (sbyte)state.BlowsUsed[attackerCombat];
-        var (blows, diceCount, sides, bonus) = PlanBlows(list, attackerCharacter, item, type, distance, attacker, swing);
+        var (blows, diceCount, sides, bonus) = PlanBlows(list, attackerCharacter, item, type, distance, attacker, swing, used);
         var pass = used;
         while (pass < blows && total == 0)
         {
@@ -518,7 +518,8 @@ public sealed class AttackResolver(GameWorld world)
 
     // how many blows the attack may make and the dice it rolls: the weapon's (or the creature's own) dice, the speed class doubling or halving the
     // blows, the halving with the rounding that alternates with the parity of the game time in minutes, and the ammunition limiting them
-    private (int Blows, int DiceCount, int Sides, int Bonus) PlanBlows(AttackList list, int attackerCharacter, int item, int type, int distance, int attacker, int swing)
+    private (int Blows, int DiceCount, int Sides, int Bonus) PlanBlows(AttackList list, int attackerCharacter, int item, int type, int distance, int attacker, int swing,
+        int used)
     {
         var state = State;
         var records = Records;
@@ -557,9 +558,10 @@ public sealed class AttackResolver(GameWorld world)
         blows = (short)((blows + (int)((world.Registers.Time / 60) & 1)) / 2);
         var ammunition = list.Ammunition(world, item, type, false);
         bonus += (sbyte)state.AmmunitionEnchant;
-        if (blows > ammunition)
+        var limit = AmmunitionLimit(used, ammunition, world.Fixed);
+        if (blows > limit)
         {
-            blows = ammunition;
+            blows = limit;
             if (ammunition == 0)
             {
                 world.Notice(OriginalText.Get(OriginalMessage.OutOfAmmo));
@@ -567,6 +569,14 @@ public sealed class AttackResolver(GameWorld world)
         }
         return (blows, diceCount, sides, bonus);
     }
+
+    /// <summary>The most blows an attack may count to with the ammunition left: the blows of the round already made are counted in the blows.</summary>
+    // C: the ammunition limit of PlanBlows
+    // BUG: the round's blow count (which includes the shots already made) is cut to the arrows still left, so an archer with no more arrows than
+    // shots who kills with an early shot cannot shoot its remaining arrows: the count is reached and its attacks for the round are over
+    internal static int AmmunitionLimit(int used, int ammunition, bool fixedMode) =>
+        // FIX(quiver-empty-ends-turn): the shots already made are added to the arrows left, so each arrow left can still be shot
+        fixedMode ? used + ammunition : ammunition;
 
     // the attack shown: the direction the attacker faces, the swing or the item that flies, the melee sound (sub_89730, AttackAnimation)
     private void Swing(int attacker, int distance, int item)

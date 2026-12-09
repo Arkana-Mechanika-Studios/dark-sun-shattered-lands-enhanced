@@ -142,7 +142,9 @@ public sealed class ActorEffects(EffectTable table, IEffectServices services) : 
     {
         Span<byte> saved = stackalloc byte[EffectTable.RecordSize];
         int index;
-        while ((index = Table.LowerBound(oldHandle)) < Table.Count)
+        // FIX(actor_rewrite_effect_references-overmatch): only the records whose owner is the old handle are renamed
+        var fixedMode = Services.Fixed;
+        while ((index = Table.LowerBound(oldHandle)) < Table.Count && (!fixedMode || (oldHandle != newHandle && Table.Owner(index) == oldHandle)))
         {
             Table.Record(index).CopyTo(saved);
             Table.RemoveAt(index);

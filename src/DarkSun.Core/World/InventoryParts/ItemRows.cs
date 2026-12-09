@@ -76,7 +76,11 @@ public sealed class ItemRows(GameWorld world)
             blows = (sbyte)type[CombatRecords.TypeRate];
         }
         bonus = (short)(bonus + CombatStats.DamageSizeModifier(World.Objects, item, template));
-        window.DrawText(DiceText.Format(Data, blows, (sbyte)type[CombatRecords.TypeDice], (sbyte)type[CombatRecords.TypeSides], bonus), x, y, foreground,
+        if (hasCombat && World.Fixed)
+        {
+            blows = DiceText.ShownBlows(blows, CombatStats.SpeedClass(World, actor), true);
+        }
+        window.DrawText(DiceText.Format(Data, blows, (sbyte)type[CombatRecords.TypeDice], (sbyte)type[CombatRecords.TypeSides], bonus, World.Fixed), x, y, foreground,
             background);
         return rows + 1;
     }

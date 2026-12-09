@@ -3,6 +3,9 @@ namespace DarkSun.Core.Scripting;
 /// <summary>The game services scripts call that are neither objects nor the text window.</summary>
 public interface IScriptWorld
 {
+    /// <summary>Whether the game corrects the original's faults (<see cref="GameplayMode.Fixed"/>); a world with no mode plays the original's.</summary>
+    bool Fixed => false;
+
     /// <summary>A request to the game; its low word becomes the accumulator.</summary>
     // orig: far 42E0:0061 (Request's four parameters, the first two as words)
     // UNCERTAIN: the request kinds are not traced yet

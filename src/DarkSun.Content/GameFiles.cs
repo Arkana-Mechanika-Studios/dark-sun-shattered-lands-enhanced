@@ -3,7 +3,7 @@ using DarkSun.Content.Gff;
 namespace DarkSun.Content;
 
 /// <summary>
-/// The one reader of the player's game folder: file names, the region files' name, and the bytes of the files (read only, opened so that another process that holds a
+/// The one reader of the player's game folder (and of the active mods over it, <see cref="GameMods"/>): file names, the region files' name, and the bytes of the files (read only, opened so that another process that holds a
 /// file, such as an emulator running the game from the same folder, cannot fail the read). Everything that needs a file of the game goes through here.
 /// </summary>
 public static class GameFiles
@@ -26,11 +26,14 @@ public static class GameFiles
     /// <summary>The bytes of a file, or null when it does not exist.</summary>
     public static byte[]? TryReadFile(string path) => File.Exists(path) ? ReadFile(path) : null;
 
-    /// <summary>The bytes of a file of the game folder.</summary>
-    public static byte[] Read(string folder, string name) => ReadFile(Path.Combine(folder, name));
+    /// <summary>The bytes of a file of the game folder, as the active mods (<see cref="GameMods"/>) change it.</summary>
+    public static byte[] Read(string folder, string name) => GameMods.Read(folder, name);
 
-    /// <summary>Whether the game folder has the file.</summary>
-    public static bool Exists(string folder, string name) => File.Exists(Path.Combine(folder, name));
+    /// <summary>The bytes of a file of the game folder (with the active mods), or null when neither the folder nor a mod has it.</summary>
+    public static byte[]? TryRead(string folder, string name) => Exists(folder, name) ? Read(folder, name) : null;
+
+    /// <summary>Whether the game folder or an active mod has the file.</summary>
+    public static bool Exists(string folder, string name) => GameMods.Exists(folder, name);
 
     /// <summary>A GFF archive of the game folder (the file must exist).</summary>
     public static GffArchive Open(string folder, string name) => GffArchive.Parse(Read(folder, name));
@@ -53,7 +56,7 @@ public static class GameFiles
     /// <summary>The same as <see cref="ReadExecutable"/>, or null when the folder has no DSUN.EXE.</summary>
     public static byte[]? TryReadExecutable(string folder)
     {
-        var path = Path.GetFullPath(Path.Combine(folder, ExecutableName));
+        var path = Path.GetFullPath(GameMods.PathOf(folder, ExecutableName));
         var info = new FileInfo(path);
         if (!info.Exists)
         {

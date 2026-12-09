@@ -44,22 +44,37 @@ public sealed class SkillChecks(GameWorld world)
         {
             return Roll(actor, skill, bonus);
         }
-        ushort best = 0;
-        var chosen = 0;
+        var scores = new List<(int Member, ushort Score)>();
         var member = world.NextPartyMember(ObjectStore.NoObject);
         while (member != ObjectStore.NoObject)
         {
             var copy = bonus;
             var chance = Chance(member, skill, ref copy);
-            var score = (ushort)(chance + (ushort)copy);
-            if (best > score)
-            {
-                best = score;
-                chosen = member;
-            }
+            scores.Add((member, (ushort)(chance + (ushort)copy)));
             member = world.NextPartyMember(member);
         }
+        var chosen = Choose(scores, world.Fixed);
         return Roll(chosen, skill, bonus);
+    }
+
+    /// <summary>The member who rolls for the whole party, from each member's chance plus bonus in party order (0 for an empty party).</summary>
+    // C: the original step of Check (see its BUG): the answer is always 0 in the Classic mode
+    internal static int Choose(IReadOnlyList<(int Member, ushort Score)> scores, bool fixedMode)
+    {
+        ushort best = 0;
+        short? fixedBest = null;
+        var chosen = 0;
+        foreach (var (member, score) in scores)
+        {
+            // FIX(sub_87DFD-party-check-actor-0): the member with the best chance rolls (the first of equal ones)
+            if (fixedMode ? fixedBest is null || (short)score > fixedBest : best > score)
+            {
+                best = score;
+                fixedBest = (short)score;
+                chosen = member;
+            }
+        }
+        return chosen;
     }
 
     /// <summary>One roll against the chance plus the (adjusted) bonus.</summary>
@@ -91,7 +106,7 @@ public sealed class SkillChecks(GameWorld world)
         }
         var records = world.CombatRecords;
         var combatant = records.CombatantOf(actor);
-        if (combatant[CombatRecords.Status] != (byte)Combat.CombatStatus.Okay)
+        if (!CanUseSkills(combatant[CombatRecords.Status], world.Fixed))
         {
             return 0;
         }
@@ -120,6 +135,13 @@ public sealed class SkillChecks(GameWorld world)
         AdjustBonus(actor, conditions, (short)skill, ref bonus);
         return score;
     }
+
+    /// <summary>Whether a combat status lets a thief use the skills (the chance is 0 otherwise).</summary>
+    // C: the status test of Chance
+    // BUG: only Okay passes, so a member whose status is still New (0) has a chance of 0 in every thief skill
+    internal static bool CanUseSkills(byte status, bool fixedMode) =>
+        // FIX(new-status-thief-skills-zero): New passes as Okay does
+        status == (byte)Combat.CombatStatus.Okay || (fixedMode && status == (byte)Combat.CombatStatus.New);
 
     /// <summary>Adds or scales the bonus by the actor's conditions, and by the equipment test.</summary>
     // orig: sub_88065 exe 0x80425 (complete behaviour: the maintainers' notes (not published))
@@ -153,7 +175,8 @@ public sealed class SkillChecks(GameWorld world)
         }
         T.SetWord(SkillTables.ScratchId, 0x7D5);
         T.SetWord(SkillTables.ScratchSlot, 6);
-        if (HasEquipment(actor, SkillTables.ScratchId, SkillTables.ScratchSlot))
+        var (slots, ids) = EquipmentLists(world.Fixed);
+        if (HasEquipment(actor, slots, ids))
         {
             if (skill == 3)
             {
@@ -171,6 +194,11 @@ public sealed class SkillChecks(GameWorld world)
             bonus = unchecked(bonus + Lucky);
         }
     }
+
+    // C: the original step of AdjustBonus (see its BUG): the slot list at the id word and the id list at the slot word in the Classic mode
+    internal static (int Slots, int Ids) EquipmentLists(bool fixedMode) =>
+        // FIX(sub_88065-equipment-words-order): the slot list is the slot word (6) and the id list the id word (0x7D5), as they were written
+        fixedMode ? (SkillTables.ScratchSlot, SkillTables.ScratchId) : (SkillTables.ScratchId, SkillTables.ScratchSlot);
 
     /// <summary>
     /// Whether one of the actor's carried items (the graph sub_2BACD collects) has a slot in the first list (read while below 13) and, when a second

@@ -146,10 +146,18 @@ public sealed class CombatEnd(GameWorld world)
         {
             if (table.Parameter(index) == parameter && table.Source(index) == member)
             {
-                effects.RemoveSerial((short)member, table.Serial(index));
+                effects.RemoveSerial(ForgottenEffectOwner(member, table.Owner(index), world.Fixed), table.Serial(index));
             }
         }
     }
+
+    /// <summary>The actor whose effect list a forgotten power's effect is removed from (the effect's serial is its carrier's).</summary>
+    // C: the removal step of ForgetPower
+    // BUG: the effect is removed from the caster's own list with the carrier's serial, so an effect on another (Share Strength) stays and an
+    // unrelated effect of the caster with the same serial may go instead
+    internal static short ForgottenEffectOwner(int member, short carrier, bool fixedMode) =>
+        // FIX(maintained-power-end-wrong-owner): the effect is removed from the actor that carries it
+        fixedMode ? carrier : (short)member;
 
     /// <summary>The exploration music comes back once.</summary>
     // orig: sub_6CB54 exe 0x63004 matched: byte DS:0D9A becomes 1 and, with sound on, track 1 is selected: Request 16's cache (MusicState.Request)

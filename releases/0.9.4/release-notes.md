@@ -1,6 +1,6 @@
-# Dark Sun Shattered Lands Enhanced 0.9.3
+# Dark Sun Shattered Lands Enhanced 0.9.4
 
-Dark Sun Shattered Lands Enhanced 0.9.3 is a test version: Dark Sun: Shattered Lands in a new program, running
+Dark Sun Shattered Lands Enhanced 0.9.4 is a test version: Dark Sun: Shattered Lands in a new program, running
 natively on today's Windows and Linux, with no DOSBox needed. It plays the whole game, and every part of it
 has been compared with the original, but it has not yet been played through to the end. Please play it and tell us what
 you find.
@@ -9,6 +9,19 @@ you find.
 files). Nothing from the game is included: the program reads your installation and never changes it.
 Dark Sun: Shattered Lands (c) 1993 SSI / TSR. This is an unofficial fan project, not affiliated with, endorsed or supported
 by the game's rights holders.
+
+## New in 0.9.4
+
+* Mods: a `mods` folder beside the program. Each mod is a folder of game files (edited with the community's GFF tools:
+  pictures, text, scripts) that the game reads instead of your installed ones, which are never changed. A `.GFF` file in a
+  mod replaces only the parts it holds; a later mod wins over an earlier one. The launcher's new **Mods** page turns them
+  on and off and sets their order (also `--mod NAME` and `--no-mods`); the log and the problem report list the mods in use.
+  With no mod turned on, nothing changes.
+* Classic or Fixed: the launcher's **New games** choice (also `--classic` and `--fixed`). Classic, the default, plays the
+  original exactly. Fixed corrects 46 of the original's confirmed bugs, such as saving throws that were never
+  allowed and an item bonus that never applied. Each game keeps the mode it was started in; saves keep the original's format.
+* A picture in a mod that cannot be decoded is left out and named in the log, instead of stopping the game.
+* Cancelling a target with the right mouse button no longer uses up the spell or item, as in the original.
 
 ## New in 0.9.3
 
@@ -83,9 +96,9 @@ The full list is `docs/ROADMAP.md` in the repository.
 
 ## Getting started
 
-1. Download `DarkSunShatteredLandsEnhanced-0.9.3-win-x64.zip` (Windows) or `DarkSunShatteredLandsEnhanced-0.9.3-linux-x64.tar.gz`
+1. Download `DarkSunShatteredLandsEnhanced-0.9.4-win-x64.zip` (Windows) or `DarkSunShatteredLandsEnhanced-0.9.4-linux-x64.tar.gz`
    (Linux, experimental) and unpack it into a folder of its own. On Linux, unpack with
-   `tar xzf DarkSunShatteredLandsEnhanced-0.9.3-linux-x64.tar.gz` so that `DarkSun` stays executable.
+   `tar xzf DarkSunShatteredLandsEnhanced-0.9.4-linux-x64.tar.gz` so that `DarkSun` stays executable.
 2. Start `DarkSun Launcher.exe` (`./DarkSun-Launcher` on Linux). The launcher asks for your game folder (the one with
    `DSUN.EXE`), the display and sound settings and, on its Sound page, the folder of your MT-32 ROM files if you have them
    (no ROM comes with the program; `MT32_ROMS/README.txt` says which files); press Play. The settings are kept for the next start, and `DarkSun.exe`
@@ -112,8 +125,8 @@ one zip and says where it is. Nothing is sent by itself; attach the zip to an is
 
 | File | |
 |---|---|
-| `DarkSunShatteredLandsEnhanced-0.9.3-win-x64.zip` | Windows x64: `DarkSun Launcher.exe`, `DarkSun.exe` (one file: the .NET runtime is inside) and `SDL3.dll`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `docs/SETTINGS.md`, `docs/problems.md`, these notes |
-| `DarkSunShatteredLandsEnhanced-0.9.3-linux-x64.tar.gz` | Linux x64 (experimental): `DarkSun-Launcher`, `install-desktop-entries`, `DarkSun`, the SDL 3 library when the build carries it, the same documents |
+| `DarkSunShatteredLandsEnhanced-0.9.4-win-x64.zip` | Windows x64: `DarkSun Launcher.exe`, `DarkSun.exe` (one file: the .NET runtime is inside) and `SDL3.dll`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `docs/SETTINGS.md`, `docs/problems.md`, these notes |
+| `DarkSunShatteredLandsEnhanced-0.9.4-linux-x64.tar.gz` | Linux x64 (experimental): `DarkSun-Launcher`, `install-desktop-entries`, `DarkSun`, the SDL 3 library when the build carries it, the same documents |
 | `*.sha256` | the SHA-256 checksum of each package |
 
 The program is free software under the GPL-3.0-or-later (`LICENSE`); the components it carries and their licences are in

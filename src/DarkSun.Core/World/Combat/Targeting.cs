@@ -193,15 +193,22 @@ public sealed class Targeting(GameWorld world)
     // The descriptor words stay as they were (the wand case's checkpoint 34 still holds the clicked cell)
     // C: a targeting begun with no item or spell context (the finalize then does nothing in the original) returns to mode 1 here; its caller (CombatCommands) sets the walk
     // mode right after, so the result is the same
-    public void Cancel()
+    public void Cancel(int commit = 1)
     {
         Active = false;
-        world.ItemUse.Finalize(1);
+        world.ItemUse.Finalize(commit);
         if (world.Engine.Input.UpdateMode == 5)
         {
             world.Engine.Input.Set(1);
         }
     }
+
+    /// <summary>Whether the right button's cancel of a targeting commits the use (spends the memorised spell, the item's charge and the action).</summary>
+    // orig: sub_25A37 exe 0x1AE37, mode 5: sub_7ADE4(0), not the targeting's own cancel sub_8BD65 (which commits)
+    // BUG: the cancel never commits, so a power of several shots (Hold Person among them) stopped after its first shot keeps its memorised slot
+    internal static bool RightCancelCommits(byte shotsMade, bool fixedMode) =>
+        // FIX(multishot-cancel-free): once a shot has been made (the repeat counter above 0) the cancel spends the use as the last shot would
+        fixedMode && shotsMade > 0;
 
     /// <summary>The power's range in pixels: the whole view for -2, touch for -1, else (base + step * level) * 4.</summary>
     // orig: sub_8C6F3 exe 0x84EC3 (matched)

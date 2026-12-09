@@ -33,13 +33,16 @@ recordings is listed here:
 
 ### Optional fixes
 
-The original's own bugs are kept, so the game plays as it did (`docs/ORIGINAL_BUGS.md`). 1.0 adds a switch, off by
-default, that fixes the confirmed ones.
+The switch is in place (0.9.4, [SETTINGS.md](SETTINGS.md#classic-and-fixed)): **Classic**, the default, keeps the
+original's bugs; **Fixed** corrects the confirmed ones that have a clear intended behaviour (the list is at the end of
+`docs/ORIGINAL_BUGS.md`). Left for 1.0: the bugs in the game's scripts (quests and dialogue), which need a way to correct
+a script in the Fixed mode only.
 
 ### Mods
 
-A mods folder: game files edited with the community's tools (pictures, text, scripts) placed there are used instead
-of the installed ones, without touching the installation.
+The mods folder is in place (0.9.4, [SETTINGS.md](SETTINGS.md#mods)): game files edited with the community's tools
+(pictures, text, scripts) are used instead of the installed ones, without touching the installation. Left for 1.0:
+checking against the original the code paths only a mod can reach (scene and script operations no shipped file uses).
 
 ### Sound and music
 

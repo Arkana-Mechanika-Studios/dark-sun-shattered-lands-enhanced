@@ -50,6 +50,12 @@ public sealed class ActorBitmaps(ActorTable actors, Func<IBitmapSizes> sizes, Fu
 
     private readonly int[] _bitmap = Enumerable.Repeat(-1, Slots).ToArray();
 
+    // the slots the region's wall art holds (LoadRegionWalls); the Fixed mode never gives them up
+    private readonly bool[] _wall = new bool[Slots];
+
+    /// <summary>The game's mode, read when the cache is full (none: <see cref="GameplayMode.Classic"/>).</summary>
+    public Func<GameplayMode>? ModeSource { get; set; }
+
     /// <summary>The bitmap resource a slot holds, or -1.</summary>
     public int BitmapOf(int slot) => (uint)slot < Slots ? _bitmap[slot] : -1;
 
@@ -117,6 +123,10 @@ public sealed class ActorBitmaps(ActorTable actors, Func<IBitmapSizes> sizes, Fu
         var free = Array.IndexOf(_bitmap, NoResource);
         if (free < 0)
         {
+            free = UnusedSlot(ModeSource?.Invoke() == GameplayMode.Fixed);
+        }
+        if (free < 0)
+        {
             return -1;
         }
         if (wall ? sizes().WallSize(bitmap) is not { } size || size > LargestResource
@@ -125,12 +135,46 @@ public sealed class ActorBitmaps(ActorTable actors, Func<IBitmapSizes> sizes, Fu
             return -1;
         }
         _bitmap[free] = bitmap;
+        _wall[free] = wall;
         return free;
+    }
+
+    /// <summary>When every slot is taken: a slot to give up, or -1.</summary>
+    // C: the full cache's step of Slot
+    // BUG: the 300 slots are given back only when a region is entered, so once a visit has used them all no new picture is drawn
+    internal int UnusedSlot(bool fixedMode)
+    {
+        // FIX(picture-cache-300): a full cache gives up the first slot that no actor's sprite holds and that is not the region's wall art
+        if (!fixedMode)
+        {
+            return -1;
+        }
+        var held = new bool[Slots];
+        for (var actor = 0; actor < ActorTable.Capacity; actor++)
+        {
+            if (actors.BitmapSlot(actor) is var slot and >= 0 and < Slots)
+            {
+                held[slot] = true;
+            }
+        }
+        for (var slot = 0; slot < Slots; slot++)
+        {
+            if (!held[slot] && !_wall[slot])
+            {
+                _bitmap[slot] = NoResource;
+                return slot;
+            }
+        }
+        return -1;
     }
 
     /// <summary>Gives every slot up (the scene's bitmaps are forgotten).</summary>
     // orig: sub_2E28E exe 0x2368E: each slot's id word becomes -1 and the used count DS:1F84 0
-    public void Clear() => Array.Fill(_bitmap, NoResource);
+    public void Clear()
+    {
+        Array.Fill(_bitmap, NoResource);
+        Array.Clear(_wall);
+    }
 
     /// <summary>
     /// Loads the region's wall art into the first slots: the WALL resources 100 * region and on, until one is missing (at most 31).

@@ -71,7 +71,9 @@ public sealed class AttackLines(GameWorld world)
                 continue;
             }
             var (blows, dice, sides, bonus) = World.Rules.WeaponDice(actor, slot);
-            var text = DiceText.Format(Data, blows, dice, sides, (short)(bonus + CombatStats.StrengthDamage(World.Objects, actor)));
+            var shown = World.Fixed ? DiceText.ShownBlows(blows, CombatStats.SpeedClass(World, actor), true) : blows;
+            var text = DiceText.Format(Data, shown, dice, sides,
+                (short)(bonus + CombatStats.StrengthDamage(World.Objects, actor)), World.Fixed);
             window.DrawText($"<{text}>", x, y, foreground, background);
             y += RowHeight;
             lines++;

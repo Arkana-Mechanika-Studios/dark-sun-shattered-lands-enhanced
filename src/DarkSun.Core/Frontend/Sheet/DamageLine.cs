@@ -61,11 +61,17 @@ public sealed class DamageLine(GameWorld world)
         else
         {
             var item = Records.Item(list.Index(found));
-            var template = Records.Template(CombatRecords.Word(item, CombatRecords.ItemType));
+            var type = CombatRecords.Word(item, CombatRecords.ItemType);
+            var template = Records.Template(type);
             blows = (sbyte)Records.Character(actor)[CombatRecords.Blows];
             dice = (sbyte)template[TemplateDice];
             sides = (sbyte)template[TemplateSides];
-            bonus = (sbyte)template[TemplateBonus] + (sbyte)item[CombatRecords.ItemEnchant];
+            bonus = (sbyte)template[TemplateBonus] + (sbyte)item[CombatRecords.ItemEnchant]
+                + MaterialPenalty(CombatStats.DamageSizeModifier(World.Objects, list.Index(found), type), World.Fixed);
+        }
+        if (World.Fixed)
+        {
+            blows = DiceText.ShownBlows(blows, CombatStats.SpeedClass(World, actor), true);
         }
         var part = Number(blows / 2);
         if ((blows & 1) == 1)
@@ -78,6 +84,12 @@ public sealed class DamageLine(GameWorld world)
         line = BoundedText.Append(line, Number(CombatStats.StrengthDamage(World.Objects, actor) + bonus), LineLimit);
         window.FormatText(x, y, Data.Text(Format), 0, GuiColor.Transparent, GuiColor.Font, window.TextColor, GuiColor.FontShade, window.ShadeColor, line);
     }
+
+    /// <summary>The part of the weapon's material (the damage adjustment of an unenchanted weapon of a weak class, sub_68B09) the line adds to the bonus.</summary>
+    // BUG: the line leaves out the damage adjustment of a weapon of a weak material, which the attack and the inventory line both apply
+    internal static int MaterialPenalty(int adjustment, bool fixedMode) =>
+        // FIX(view-character-dam-material): the adjustment is added, as the attack adds it
+        fixedMode ? adjustment : 0;
 
     // _itoa (value, buffer, 10) of a 16-bit int
     private static string Number(int value) => ((short)value).ToString(System.Globalization.CultureInfo.InvariantCulture);

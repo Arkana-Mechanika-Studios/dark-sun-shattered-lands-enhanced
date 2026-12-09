@@ -341,7 +341,7 @@ public sealed class GuiCharacterScreens
         // the lower row's pressed button is the selected member 3781:0369 (World.Registers.SelectedActor; sweeps/fights/gpl154-ai-x4 shows member 3's pressed on its statistics screen)
         var draw = new StatisticsDraw(world, new StatisticsDrawParts(new PartyPanel(world, new PortraitBox(pieces)), new StatisticsLines(world, pieces) { Window = canvas },
             new SheetClasses(world.InterfaceData ?? throw new InvalidOperationException("The interface data is not loaded (LoadExecutableTables).")), new DamageLine(world),
-            new ExperienceLine(_tables), creation.LoadScratch, () => creation.Scratch, () => world.Registers.SelectedActor, kit.DrawPicture));
+            new ExperienceLine(_tables) { ModeSource = () => world.Mode }, creation.LoadScratch, () => creation.Scratch, () => world.Registers.SelectedActor, kit.DrawPicture));
         window.AfterControlsCallback = shown => draw.Draw(kit.Canvas(shown));
         window.BeforeControlsCallback = shown => pieces.DrawWindowBackground(shown.X, shown.Y);
         foreach (var (control, state) in new[] { (0x2C2B, 0), (0x2C29, 0), (0x2C2A, 0), (CharacterScreens.StatisticsButton, GuiButtonState.Press), (0x2C37, GuiButtonState.Disable), (0x2C38, GuiButtonState.Disable) })

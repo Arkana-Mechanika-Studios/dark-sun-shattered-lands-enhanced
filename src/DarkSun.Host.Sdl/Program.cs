@@ -12,6 +12,7 @@ using static DarkSun.Host.Sdl.SdlNative;
 // DarkSun --version: prints the version (also the first line of each session in the log). Ctrl-F12 in any window writes a problem report zip (ProblemReport, docs/REPORTING.md).
 // DarkSun [--game FOLDER] [--saves FOLDER]: the player's game folder (else DSUN_GAME, else the "game" key of dsun.local.json) is only read; saves go to --saves
 // (else DSUN_SAVES, else %LOCALAPPDATA%/DarkSunRewrite/saves) and the log (the console output, appended) to the "logs" folder next to the saves.
+// DarkSun [--mod NAME ...] [--no-mods] [--mods-folder FOLDER]: play with the mods (folders of game files in "mods" beside the program, Content.GameMods) instead of the settings' list.
 // DarkSun --launcher [--snapshot OUT.png]: the launcher window first (game folder, display, switches; saved to the settings file), then the game. Without --game, a known game folder or
 // settings, the launcher also opens by itself. Settings: settings.json beside the program (--settings FILE, DSUN_SETTINGS; HostSettings.DefaultPath); the command line overrides the file (HostSettings).
 ParentConsole.Attach();
@@ -82,6 +83,32 @@ if (GameFolder.Missing(folder) is { Count: > 0 } missing)
 }
 // the folder this run plays from is the one every reader of the game finds (the creation screen, the game's interface text): a player has no DSUN_GAME or dsun.local.json
 GameDirectory.Chosen = Path.GetFullPath(folder);
+// the mods the settings or the command line turn on (GameMods: read instead of the installed files, which stay untouched); none = the installed game as it is
+GameMods.Activate(folder, resolved.Effective.EffectiveModsFolder, resolved.Effective.Mods, out var modProblems);
+foreach (var problem in modProblems)
+{
+    Console.Error.WriteLine($"Mods: {problem}");
+}
+var modLines = GameMods.Describe();
+// a picture that cannot be decoded (a wrongly packed sprite in a mod) is left out and named once in the log, instead of stopping the game
+var damagedPictures = new HashSet<string>();
+DarkSun.Content.Graphics.Bitmap.Damaged = message =>
+{
+    lock (damagedPictures)
+    {
+        if (damagedPictures.Add(message))
+        {
+            Console.Error.WriteLine($"Picture: {message}" + (GameMods.Active.Count > 0 ? " (a mod's file may be packed wrongly)" : ""));
+        }
+    }
+};
+if (GameMods.Active.Count > 0 && args.Contains("--snapshot"))
+{
+    foreach (var line in modLines)
+    {
+        Console.WriteLine(line);
+    }
+}
 GameText.Install();
 // the display, the world's feel (--frame-ticks N, --no-smooth), the cursor and the sound start come from the settings
 resolved.Effective.Activate();
@@ -95,7 +122,8 @@ if (!args.Contains("--snapshot"))
         log.WriteLine($"--- {DateTime.Now:s} {string.Join(' ', args)}");
         log.WriteLine($"{ProblemReport.Title}; {ProblemReport.SystemText}");
         // which DSUN.EXE the session reads: another build than the supported one plays wrongly, and a report must say so
-        ProblemReport.GameText = GameFolder.ExecutableLine(folder);
+        // and which mods it plays with (a report about a modded game must say so)
+        ProblemReport.GameText = string.Join(Environment.NewLine, [GameFolder.ExecutableLine(folder), .. modProblems.Select(p => "Mods: " + p), .. modLines]);
         log.WriteLine(ProblemReport.GameText);
         Console.SetOut(new TeeWriter(Console.Out, log));
         Console.SetError(new TeeWriter(Console.Error, log));

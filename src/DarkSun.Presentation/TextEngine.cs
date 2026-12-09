@@ -27,6 +27,15 @@ public sealed partial class TextEngine(GraphicsSurfaces surfaces, SurfaceCanvase
 {
     private readonly SurfaceScroll _scroll = new(surfaces, canvases);
 
+    /// <summary>Whether the text routines correct the original's faults (<see cref="Core.GameplayMode.Fixed"/>; see <see cref="Core.OriginalFixes"/>).</summary>
+    // C: the host sets it from the game's mode; Classic by default
+    public Core.GameplayMode Mode { get => ModeSource?.Invoke() ?? _mode; set => _mode = value; }
+
+    /// <summary>Where <see cref="Mode"/> comes from when set: the running game's mode (the host sets it); otherwise the value set last.</summary>
+    public Func<Core.GameplayMode>? ModeSource { get; set; }
+
+    private Core.GameplayMode _mode;
+
     /// <summary>
     /// The active text context. Reading it answers the context the text routines draw with (the far pointer in the code segment); setting it makes another active.
     /// </summary>

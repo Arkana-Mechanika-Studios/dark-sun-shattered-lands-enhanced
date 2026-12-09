@@ -80,6 +80,12 @@ public sealed class LauncherRenderTests : IDisposable
         Assert.NotEqual(general, advanced);
         found.SelectTab(LauncherTab.Sound);
         var sound = Render(found, "launcher-sound");
+        var mods = Path.Combine(_folder, "mods");
+        Directory.CreateDirectory(Path.Combine(mods, "Better portraits"));
+        Directory.CreateDirectory(Path.Combine(mods, "New font"));
+        var withMods = new LauncherForm(new HostSettings { ModsFolder = mods, Mods = ["New font"] }, "settings.json", () => null, () => null, MakeGame(), Context());
+        withMods.SelectTab(LauncherTab.Mods);
+        Assert.NotEqual(sound, Render(withMods, "launcher-mods"));
         Assert.NotEqual(general, sound);
         Assert.NotEqual(advanced, sound);
 

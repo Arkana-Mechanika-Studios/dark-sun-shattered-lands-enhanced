@@ -330,15 +330,17 @@ public sealed class CharacterRules(GameWorld world, CreationTables tables)
         var points = 0;
         if ((sbyte)combat[ConstitutionScore] >= 0xF)
         {
-            points += tables.SByte(CreationTables.Creation, 0x11C + (sbyte)combat[ConstitutionScore]);
+            points += PsionicBonus(ConstitutionBonuses, (sbyte)combat[ConstitutionScore]);
         }
         if ((sbyte)combat[IntelligenceScore] >= 0xF)
         {
-            points += tables.SByte(CreationTables.Creation, 0x124 + (sbyte)combat[IntelligenceScore]);
+            points += PsionicBonus(IntelligenceBonuses, (sbyte)combat[IntelligenceScore]);
         }
         if ((sbyte)combat[WisdomScore] >= 0xF)
         {
-            points += tables.SByte(CreationTables.Creation, 0x12C + (sbyte)activeCombat[WisdomScore]);
+            // FIX(sub_8E922-psionic-wisdom-record): the wisdom byte is read from the member's own record
+            var wisdom = world.Fixed ? (sbyte)combat[WisdomScore] : (sbyte)activeCombat[WisdomScore];
+            points += PsionicBonus(WisdomBonuses, wisdom);
         }
         var level = CombatStats.SkillLevel(world.Objects, slot, (int)CharacterClass.Psionicist);
         if (level > 0)
@@ -346,7 +348,7 @@ public sealed class CharacterRules(GameWorld world, CreationTables tables)
             points += (level - 1) * 10;
             if ((sbyte)combat[WisdomScore] >= 0xF)
             {
-                points += (short)(tables.SByte(CreationTables.Creation, 0x134 + (sbyte)combat[WisdomScore]) * (level - 1));
+                points += (short)(PsionicBonus(WisdomLevelBonuses, (sbyte)combat[WisdomScore]) * (level - 1));
             }
         }
         else
@@ -362,4 +364,31 @@ public sealed class CharacterRules(GameWorld world, CreationTables tables)
             BinaryPrimitives.WriteInt16LittleEndian(character[MaximumPoints..], (short)points);
         }
     }
+    // the four psionic bonus tables of the creation segment, each read at its base + the score
+    internal const int ConstitutionBonuses = 0x11C;
+    internal const int IntelligenceBonuses = 0x124;
+    internal const int WisdomBonuses = 0x12C;
+    internal const int WisdomLevelBonuses = 0x134;
+
+    // the byte of a psionic bonus table for a score; in the Fixed mode a score past the table's own entries takes the value of PsionicBonusPastTable
+    private int PsionicBonus(int table, int score) =>
+        world.Fixed && PsionicBonusPastTable(table, score) is { } value ? value : tables.SByte(CreationTables.Creation, table + score);
+
+    /// <summary>The bonus the Fixed mode gives a score the executable's table does not hold (null: the table's own byte is read).</summary>
+    // C: the table reads of RaisePsionicPoints. The tables lie eight bytes apart but are read at base + score from 15 on, so each holds eight scores
+    // (constitution 15-22, intelligence 15-21 and a 0 for 22, wisdom 15-22, the wisdom-per-level bytes 15-23) and a higher score reads the next table
+    // BUG: the psionic bonus tables stop short of the highest scores: intelligence 22 gives nothing, intelligence 23-25 and the other scores past
+    // their table read the next table's bytes
+    internal static int? PsionicBonusPastTable(int table, int score) =>
+        // FIX(psp-score-tables-short): the missing entries continue the tables' own progressions, which are those of the AD&D 2nd edition Complete
+        // Psionics Handbook's psionicist PSP table: constitution and intelligence add one point for each point above 15, wisdom gives 20 at 15 and two
+        // more for each point above it, and the per-level wisdom bonus is one for each point above 15
+        table switch
+        {
+            ConstitutionBonuses when score > 22 => score - 15,
+            IntelligenceBonuses when score > 21 => score - 15,
+            WisdomBonuses when score > 22 => 2 * score - 10,
+            WisdomLevelBonuses when score > 23 => score - 15,
+            _ => null,
+        };
 }

@@ -97,6 +97,14 @@ public sealed class ActorUpdatePass(GameWorld world, ScriptEvents events, IWorld
         return (kind == ObjectKind.Combatant && CombatByte(index, CombatRecords.Status) == 1) || kind == ObjectKind.Item;
     }
 
+    // C: the original step of Work (see its BUG): the tile (Y, Y) of the target's cached position in the Classic mode
+    internal static (short X, short Y) TargetTile((ushort X, ushort Y) cached, bool fixedMode)
+    {
+        var row = (short)(cached.Y >> 4);
+        // FIX(actor-update-target-y-twice): the column is the target's X, so the distance is measured to the target's own tile
+        return (fixedMode ? (short)(cached.X >> 4) : row, row);
+    }
+
     private void SetMark(int slot, bool rolling) => Orders.SetFlags(slot, (byte)(rolling ? Orders.Flags(slot) & ~ProcessingMark : Orders.Flags(slot) | ProcessingMark));
 
     // orig: exe 0x206D6..0x20D37 for one slot: the order, then idle, then visibility
@@ -122,7 +130,7 @@ public sealed class ActorUpdatePass(GameWorld world, ScriptEvents events, IWorld
         {
             // BUG: both coordinates are read from the target's Y (cached word +11 at DS:669F), never its X; the distance below
             // is therefore measured to the tile (Y, Y) for orders on a target. Kept as the original has it
-            destY = destX = (short)(world.Actors.CachedPosition(target).Y >> 4);
+            (destX, destY) = TargetTile(world.Actors.CachedPosition(target), world.Fixed);
         }
         var distance = FootprintToTile(slot, destX, destY);
         if (distance > 0x18 && Paths.Direction(slot) != NoPath && slot >= PartyRoster.FirstNonPartyHandle)

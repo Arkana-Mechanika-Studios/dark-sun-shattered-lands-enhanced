@@ -15,10 +15,14 @@ public sealed partial class PowerEngine
     // orig: sub_81E61 exe 0x79A71 (with the adjustment sub_8212C exe 0x79D3C): byte +31 bit 0 enables it, bits 5..7 the category (6 skips);
     // a target with condition byte 4 bit 4 or status 3 does not save; 1d20, 1 fails, 20 saves, the roll doubles for mask bits 0x86, adds the
     // adjustment and the signed modifier (bits 1..4) as bytes and compares unsigned with the character's save byte
-    public bool Save(short target, short source, short descriptor, byte level)
+    public bool Save(short target, short source, short descriptor, byte level) => Save(target, source, descriptor, level, saveAsked: false);
+
+    // C: saveAsked is the negative-plane protection's own save (PassesTargetGate), made against descriptor 0x27's record
+    private bool Save(short target, short source, short descriptor, byte level, bool saveAsked)
     {
         var record = Descriptor(descriptor);
-        var flags = record.SaveFlags;
+        var flags = ScareSaveFlags(descriptor, record.SaveFlags, World.Fixed);
+        flags = AskedSaveFlags(flags, saveAsked && World.Fixed);
         if ((flags & 1) == 0)
         {
             return false;
@@ -51,8 +55,36 @@ public sealed partial class PowerEngine
         {
             roll = (byte)(roll << 1);
         }
-        roll = (byte)(roll + (byte)SaveAdjustment(target, source, targetConditions, sourceConditions, (short)category, descriptor, level));
-        roll = (byte)(roll + SignedModifier(flags));
+        var adjustment = SaveAdjustment(target, source, targetConditions, sourceConditions, (short)category, descriptor, level);
+        return SavePasses(roll, adjustment, SignedModifier(flags), threshold, World.Fixed);
+    }
+
+    /// <summary>The save byte of Scare's record (descriptor 21) as the save reads it.</summary>
+    // C: the first read of Save; SaveAdjustment's own rule for descriptor 21 (+100 from level 6, else -100) is reached only through it
+    // BUG: Scare's record has the save bit clear, so no creature saves and the level-6 immunity of the adjustment never comes into play
+    internal static byte ScareSaveFlags(short descriptor, byte flags, bool fixedMode) =>
+        // FIX(scare-no-save): Scare's save is made (with the record's own category), so the adjustment's level rule decides it
+        fixedMode && descriptor == 0x15 ? (byte)(flags | 1) : flags;
+
+    /// <summary>The save byte for the save the negative-plane protection asks for (made against descriptor 0x27's record).</summary>
+    // BUG: the protection's save is made against the record of descriptor 0x27, whose save bit is clear, so it always fails and the
+    // protection never stops an undead's draining blow nor hurts the undead
+    internal static byte AskedSaveFlags(byte flags, bool fixedAsked) =>
+        // FIX(negative-plane-protection-no-save): the save the protection asks for is made (with the record's own category)
+        fixedAsked ? (byte)(flags | 1) : flags;
+
+    /// <summary>Whether a (doubled) roll with the adjustment and the modifier reaches the save byte.</summary>
+    // C: the last step of Save, the original's byte arithmetic in the Classic mode
+    internal static bool SavePasses(byte roll, short adjustment, int modifier, byte threshold, bool fixedMode)
+    {
+        // FIX(save-unsigned-compare): the sum is signed, so a "cannot save" adjustment of -100 fails the save
+        if (fixedMode)
+        {
+            return roll + adjustment + modifier >= threshold;
+        }
+        // BUG: the sum is kept in a byte and compared unsigned, so a -100 adjustment wraps to a large number and the target always saves
+        roll = (byte)(roll + (byte)adjustment);
+        roll = (byte)(roll + modifier);
         return roll >= threshold;
     }
 
@@ -78,7 +110,7 @@ public sealed partial class PowerEngine
         var highest = CombatStats.HighestLevel(objects, target);
         var record = Descriptor(descriptor);
         int mask = record.DamageMask;
-        var flags = record.Flags;
+        var flags = FearFlags(record.Flags, record.Condition, World.Fixed);
         unchecked
         {
             ushort sum = 0;
@@ -174,9 +206,7 @@ public sealed partial class PowerEngine
                 {
                     return 100;
                 }
-                // orig: sub_8440D <= 0 || race != 3 || race != 4: the last two always hold together
-                var race = character[CombatRecords.Race];
-                if (StatMaxAll(target) <= 0 || race != 3 || race != 4)
+                if (ScareDeniesSave(StatMaxAll(target), character[CombatRecords.Race], World.Fixed))
                 {
                     return -100;
                 }
@@ -184,6 +214,19 @@ public sealed partial class PowerEngine
             return (short)sum;
         }
     }
+
+    /// <summary>The flags word of a power as the save adjustment reads it: bit 0x100 marks a fear power, which Cloak of Bravery (effect 9) helps against.</summary>
+    // BUG: no power's record carries the fear bit 0x100, so Cloak of Bravery's +4 never applies and its effect is never used up
+    internal static ushort FearFlags(ushort flags, sbyte condition, bool fixedMode) =>
+        // FIX(cloak-of-bravery-dead): a power that makes its target afraid (condition 0x11) counts as a fear power
+        fixedMode && condition == (sbyte)EffectKind.Afraid ? (ushort)(flags | 0x100) : flags;
+
+    /// <summary>Whether Scare (descriptor 21) leaves a target below level 6 with no save at all (-100).</summary>
+    // orig: sub_8440D <= 0 || race != 3 || race != 4
+    // BUG: the race test is two unequal comparisons joined by "or", so it always holds and no elf or half-elf of the classes the test names keeps a save
+    internal static bool ScareDeniesSave(int classLevel, byte race, bool fixedMode) =>
+        // FIX(scare-no-save): an elf (3) or a half-elf (4) of those classes keeps the ordinary save
+        fixedMode ? classLevel <= 0 || (race != 3 && race != 4) : classLevel <= 0 || race != 3 || race != 4;
 
     private int ClassMax(short actor, int first, int second, int third, int fourth)
     {

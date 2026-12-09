@@ -76,6 +76,15 @@ public sealed class TextWindow(ITextWindowInput input) : IScriptText
 
     private readonly ITextWindowInput _input = input ?? throw new ArgumentNullException(nameof(input));
     private readonly List<byte> _buffer = [];
+
+    /// <summary>Whether the window corrects the original's faults (<see cref="Core.GameplayMode.Fixed"/>; see <see cref="Core.OriginalFixes"/>).</summary>
+    // C: the host sets it from the game's mode; Classic by default
+    public Core.GameplayMode Mode { get => ModeSource?.Invoke() ?? _mode; set => _mode = value; }
+
+    /// <summary>Where <see cref="Mode"/> comes from when set: the running game's mode (the host sets it); otherwise the value set last.</summary>
+    public Func<Core.GameplayMode>? ModeSource { get; set; }
+
+    private Core.GameplayMode _mode;
     private readonly List<byte[]> _items = [];
     private bool _nextLineIsTitle = true;
 
@@ -232,6 +241,11 @@ public sealed class TextWindow(ITextWindowInput input) : IScriptText
         ShowText();
         MenuVisible = true;
         MenuTop = 0;
+        // FIX(sub_84F23-paging-not-reset): the paging position starts again at the first page with each menu
+        if (Mode == Core.GameplayMode.Fixed)
+        {
+            MenuPage = 0;
+        }
         var chosen = _input.ChooseItem(this);
         _buffer.Clear();
         _items.Clear();

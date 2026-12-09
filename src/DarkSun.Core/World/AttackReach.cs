@@ -7,6 +7,7 @@ public sealed class AttackReach(GameWorld world)
 {
     private const int FromTheStart = -2;
     private const int MinimumAmmunition = 0;
+    private const int AllAttacksMade = 0x63;
 
     /// <summary>
     /// 1 when the combatant has a ranged weapon (found among its things for a distance of 2) that has ammunition and whose range is at least the
@@ -44,12 +45,20 @@ public sealed class AttackReach(GameWorld world)
         var type = CombatRecords.Word(records.Item(item), CombatRecords.ItemType);
         if (list.Ammunition(world, item, type, false) > MinimumAmmunition
             && (sbyte)records.Template(type)[CombatRecords.TypeRange] >= (short)distance
-            && (!world.Registers.InCombat || (Swings(reference) == 0 && Counter(reference) == 0)))
+            && (!world.Registers.InCombat || (Swings(reference) == 0 && ShotsLeft(Counter(reference), world.Fixed))))
         {
             return 1;
         }
         return 0;
     }
+
+    /// <summary>Whether the round's attack count of the combatant leaves it a shot (the attack code makes the count 99 once all are made).</summary>
+    // C: the count test of Reaches
+    // BUG: only a count of 0 passes, so after a first shot (one that killed, leaving the pointer on the field) the pointer says the archer
+    // cannot shoot although shots remain
+    internal static bool ShotsLeft(int count, bool fixedMode) =>
+        // FIX(archer-pointer-cant-shoot): any count under 99 leaves a shot, as the attack code itself has it
+        fixedMode ? (sbyte)count < AllAttacksMade : count == 0;
 
     private int Swings(int reference) => (uint)reference < CombatState.Pool ? world.CombatState.Swings[reference] : 0;
 

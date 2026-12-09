@@ -16,6 +16,7 @@ internal enum LauncherTab
     General,
     Sound,
     Advanced,
+    Mods,
 }
 
 /// <summary>How an item of the form looks and behaves.</summary>
@@ -38,7 +39,7 @@ internal enum LauncherKind
 }
 
 /// <summary>
-/// The launcher's form: a 1280 x 720 picture with the title, a card of news and notices, and the settings card with its General, Sound and Advanced pages. It edits a
+/// The launcher's form: a 1280 x 720 picture with the title, a card of news and notices, and the settings card with its General, Sound, Advanced and Mods pages. It edits a
 /// <see cref="HostSettings"/> (the file's level); the window loop is <see cref="Launcher"/>, the drawing is in <c>LauncherForm.Draw.cs</c>. No SDL here, so the tests drive it.
 /// </summary>
 // DIVERGENCE: not in the original (the DOS game had no launcher; SOUND.CFG and the command line were set by hand); the layout is adapted from the same studio's earlier launcher (GPL-3.0)
@@ -69,8 +70,11 @@ internal sealed partial class LauncherForm
     private Item? _pressed;
     private bool _busy;
 
-    /// <summary>A clickable rectangle of the form (<see cref="Tab"/>: the page of the settings card it lives on, null for every page).</summary>
-    internal sealed record Item(string Id, int X, int Y, int W, int H, LauncherKind Kind, LauncherTab? Tab, Func<string> Label, Func<string?> Value, Action Click, Func<bool> Enabled)
+    /// <summary>
+    /// A clickable rectangle of the form (<see cref="Tab"/>: the page of the settings card it lives on, null for every page; <see cref="Shown"/>: whether it is there now, null = always).
+    /// </summary>
+    internal sealed record Item(string Id, int X, int Y, int W, int H, LauncherKind Kind, LauncherTab? Tab, Func<string> Label, Func<string?> Value, Action Click, Func<bool> Enabled,
+        Func<bool>? Shown = null)
     {
         public bool Contains(int x, int y) => x >= X && x < X + W && y >= Y && y < Y + H;
 
@@ -134,7 +138,7 @@ internal sealed partial class LauncherForm
     /// <summary>Every item of every page.</summary>
     public IReadOnlyList<Item> AllItems => _items;
 
-    private bool Visible(Item item) => item.Tab is null || item.Tab == CurrentTab;
+    private bool Visible(Item item) => (item.Tab is null || item.Tab == CurrentTab) && (item.Shown?.Invoke() ?? true);
 
     /// <summary>Takes a folder; the setting is only changed for a folder that holds the game.</summary>
     public void SetFolder(string? text)
@@ -321,6 +325,7 @@ internal sealed partial class LauncherForm
         _items.Add(new Item("tab-general", ContentX, tabY, 124, 40, LauncherKind.Tab, null, () => "General", () => null, () => SelectTab(LauncherTab.General), () => true));
         _items.Add(new Item("tab-sound", ContentX + 132, tabY, 124, 40, LauncherKind.Tab, null, () => "Sound", () => null, () => SelectTab(LauncherTab.Sound), () => true));
         _items.Add(new Item("tab-advanced", ContentX + 264, tabY, 124, 40, LauncherKind.Tab, null, () => "Advanced", () => null, () => SelectTab(LauncherTab.Advanced), () => true));
+        _items.Add(new Item("tab-mods", ContentX + 396, tabY, 124, 40, LauncherKind.Tab, null, () => "Mods", () => null, () => SelectTab(LauncherTab.Mods), () => true));
 
         // General: the game installation and the display
         const int fieldY = 208;
@@ -331,6 +336,9 @@ internal sealed partial class LauncherForm
         Toggle(LauncherTab.General, "fullscreen", SecondColumnX, y, "Fullscreen", () => Settings.Fullscreen, v => Settings.Fullscreen = v);
         y += RowHeight + 6;
         Cycle(LauncherTab.General, "filter", ContentX, y, "Picture filter", () => Settings.Linear ? "Smooth" : "Sharp pixels", () => Settings.Linear = !Settings.Linear);
+        // Classic keeps the original's bugs, Fixed corrects them; a saved game keeps the mode it was started in
+        Cycle(LauncherTab.General, "mode", ContentX, GameplayRowY, "New games", () => Settings.NewGames == Core.GameplayMode.Fixed ? "Fixed" : "Classic",
+            () => Settings.NewGames = Settings.NewGames == Core.GameplayMode.Fixed ? Core.GameplayMode.Classic : Core.GameplayMode.Fixed);
 
         // Sound: sound and music, and the MT-32 ROM folder
         y = 208;
@@ -355,7 +363,13 @@ internal sealed partial class LauncherForm
         Toggle(LauncherTab.Advanced, "integer", SecondColumnX, y, "Integer scaling", () => Settings.IntegerScaling, v => Settings.IntegerScaling = v);
         y += RowHeight + 6;
         Toggle(LauncherTab.Advanced, "aspect", ContentX, y, "4:3 pixel aspect", () => Settings.AspectCorrect, v => Settings.AspectCorrect = v);
+
+        // Mods: the folders of the mods folder (LauncherForm.Mods.cs)
+        BuildModsPage();
     }
+
+    /// <summary>The y of the General page's gameplay row (the mode of new games).</summary>
+    internal const int GameplayRowY = 460;
 
     /// <summary>The y of the ROM folder's well and buttons on the Sound page.</summary>
     internal const int RomFieldY = 208 + 2 * (RowHeight + 6) + 44;

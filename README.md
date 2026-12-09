@@ -140,6 +140,22 @@ The game's own sound rules decide what plays and when, as the original's sound c
 `--no-sound` and `--no-music` (or the launcher's switches) silence either; `--music-volume N` (0 to 127) sets
 the volume the game starts with, and the game's own options change it from there.
 
+## Classic or Fixed
+
+**Classic** (the default) plays the original exactly, bugs included. **Fixed** corrects the original's confirmed bugs that
+have a clear intended behaviour, such as spells that never allowed their saving throw or an item bonus that never applied.
+Choose it in the launcher's General page (**New games**) or with `--fixed`. Each game keeps the mode it was started in;
+saves keep the original's format. The details are in [docs/SETTINGS.md](docs/SETTINGS.md#classic-and-fixed).
+
+## Mods
+
+Game files edited with the community's GFF tools (pictures, text and translations, scripts) can be played without
+touching your installation: put each mod in its own folder inside `mods` beside `DarkSun.exe` (for example
+`mods/My sprites/RESOURCE.GFF`) and turn it on in the launcher's **Mods** page, or with `--mod "My sprites"`. A `.GFF`
+file in a mod replaces only the parts it holds, so a mod may be a whole edited file or just the parts it changes; a later
+mod wins over an earlier one. Saves keep the original's format. The details are in
+[docs/SETTINGS.md](docs/SETTINGS.md#mods).
+
 ## Settings
 
 The launcher writes `settings.json`; every key can also be set on the command line, which wins for that run.
@@ -153,6 +169,8 @@ The launcher writes `settings.json`; every key can also be set on the command li
 | `frameTicks`, `smooth` | the pace of the world; smooth movement between the world's frames |
 | `sound`, `music`, `musicVolume` | the sound effects; the music; its starting volume |
 | `musicDevice`, `mt32Roms` | what plays the music (`auto`, `mt32`, `midi`, `fm`); where your MT-32 ROMs are, if not in `MT32_ROMS` |
+| `mods` | the mods the game plays with, in order (the launcher's **Mods** page; see [Mods](#mods)) |
+| `newGames` | `classic` (the original's bugs kept) or `fixed` (the confirmed ones corrected) for the games you start; see [Classic or Fixed](#classic-or-fixed) |
 
 Everything else, with the command-line forms and the switches for testing, is in
 [docs/SETTINGS.md](docs/SETTINGS.md).

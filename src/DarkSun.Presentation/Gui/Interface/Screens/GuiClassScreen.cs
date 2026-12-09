@@ -40,7 +40,7 @@ public sealed class GuiClassScreen
         var tables = characters.Tables;
         var rules = new PartyClassRules(new CharacterRules(world, tables), tables);
         Creation = new CharacterCreation(world, tables) { SphereFlags = world.Spells.Spheres };
-        _services = new ClassWindowServices(services, poll, rules.CanTake, new SheetNames(data), new SheetNumbers(data), new SheetClasses(data), new ExperienceLine(tables),
+        _services = new ClassWindowServices(services, poll, rules.CanTake, new SheetNames(data), new SheetNumbers(data), new SheetClasses(data), new ExperienceLine(tables) { ModeSource = () => world.Mode },
             new PortraitBox(kit.Pieces), new StatisticsLines(world, kit.Pieces), Creation, spells, effects, statistics, inventory);
         world.ClassWindow.ClassAdder = characters.ClassAdder;
         world.ClassWindow.Dispatcher = stack.Dispatcher;

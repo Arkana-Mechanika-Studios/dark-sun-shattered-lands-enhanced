@@ -116,12 +116,17 @@ public sealed class EffectTrail(GameWorld world, AnimationStepping stepping, IHo
     {
         var tileX = pointX / RegionGrid.TileSize;
         var tileY = pointY / RegionGrid.TileSize;
-        if (RegionGrid.GetFlag40(_world.Map, tileX, tileY) != 0 && RegionGrid.GetFlag20(_world.Map, tileX, tileY) != 1)
+        if (RegionGrid.GetFlag40(_world.Map, tileX, tileY) != 0 && !OccupiedPasses(RegionGrid.GetFlag20(_world.Map, tileX, tileY), _world.Fixed))
         {
             return false;
         }
         return !_world.Obstructed(x / RegionGrid.TileSize, y / RegionGrid.TileSize, tileX, tileY);
     }
+
+    // C: the original step of Reachable (see its BUG): the occupied flag (0 or 0x20) compared with 1, never equal, in the Classic mode
+    internal static bool OccupiedPasses(int occupiedFlag, bool fixedMode) =>
+        // FIX(sub_7DFBA-occupied-exception-never): a blocked cell that is occupied (its flag 0x20 set) lets the trail through, as the test means
+        fixedMode ? occupiedFlag != 0 : occupiedFlag == 1;
 
     // the cells of the object's visible records get flag 80
     private void MarkRecords(short handle)

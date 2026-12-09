@@ -136,7 +136,13 @@ public sealed class SaveMenuDisk(SaveSlots slots, GameWorld? world, RegionBanks?
         }
         // the transfer chunks of the region changes (the party's actor records and graphs) live in the working archive the original copies to the file
         var saved = banks.Working.WithOthers(world.Regions.Archive.Saved().Select(c => new SaveChunk(new GffTag(c.Tag), c.Id, c.Bytes)));
-        return slots.Write(path, saved.ToArchive().ToBytes());
+        if (!slots.Write(path, saved.ToArchive().ToBytes()))
+        {
+            return false;
+        }
+        // the game's mode goes beside the save (SavedGameplayMode); the save itself stays the original's format
+        SavedGameplayMode.Write(slots.Resolve(path), world.Mode);
+        return true;
     }
 
     /// <inheritdoc />

@@ -28,6 +28,9 @@ public sealed class MonsterEncounters(ObjectStore objects, ReadOnlyMemory<byte> 
     /// <summary>Where the current region is read from at each request, when it is not <see cref="Region"/> (the world's region word follows travel).</summary>
     public Func<short>? RegionSource { get; set; }
 
+    /// <summary>The game's mode, read at each request (none: <see cref="GameplayMode.Classic"/>).</summary>
+    public Func<GameplayMode>? ModeSource { get; set; }
+
     /// <summary>The last monster id picked, which a later "how many" request looks for.</summary>
     // orig: 3FAA:00B0, no individual save binding
     public short LastId { get; set; }
@@ -49,6 +52,8 @@ public sealed class MonsterEncounters(ObjectStore objects, ReadOnlyMemory<byte> 
         short result = 0;
         short best = NoChoice;
         var found = -1;
+        var foundAt = 0;
+        var fixedMode = ModeSource?.Invoke() == GameplayMode.Fixed;
         for (var row = 0; row < rows; row++)
         {
             var at = row * RowSize;
@@ -65,6 +70,7 @@ public sealed class MonsterEncounters(ObjectStore objects, ReadOnlyMemory<byte> 
                     if (Word(at + 2 + index * PairSize) == LastId)
                     {
                         found = index;
+                        foundAt = at;
                     }
                 }
                 if (found < 0)
@@ -73,7 +79,7 @@ public sealed class MonsterEncounters(ObjectStore objects, ReadOnlyMemory<byte> 
                     continue;
                 }
                 // orig: index is one past the match when this row found it, 0 when an earlier row did
-                var quotient = Divide((short)(2 * budget), Word(at + 4 + index * PairSize));
+                var quotient = Divide((short)(2 * budget), Word(CountWeightAt(at, index, foundAt, found, fixedMode)));
                 result = (short)Math.Clamp(quotient, 1, MaxCount);
             }
             else
@@ -133,6 +139,14 @@ public sealed class MonsterEncounters(ObjectStore objects, ReadOnlyMemory<byte> 
         }
         return (short)budget;
     }
+
+    /// <summary>Where the weight that divides the budget is read: the row's pair at the scan index (Classic) or the found pair (Fixed).</summary>
+    // C: the divisor step of Select
+    // BUG: the scan index is one past the match, so the count is worked out from the weight of the next pair of the row (and from a later row's
+    // first pair when an earlier row held the monster)
+    internal static int CountWeightAt(int rowAt, int scanIndex, int foundRowAt, int found, bool fixedMode) =>
+        // FIX(random-monster-count-next-slot): the count is worked out from the weight of the monster that was picked
+        fixedMode ? foundRowAt + 4 + found * PairSize : rowAt + 4 + scanIndex * PairSize;
 
     private short Word(int at) => at + 2 <= table.Length ? BinaryPrimitives.ReadInt16LittleEndian(table.Span[at..])
         : throw new ScriptFatalException("The monster table is read past its end.");

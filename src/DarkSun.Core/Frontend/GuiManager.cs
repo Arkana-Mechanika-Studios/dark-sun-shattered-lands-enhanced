@@ -44,6 +44,15 @@ public sealed partial class GuiManager(GuiManagerServices services)
     private const ushort ShownStateMask = 0xFFE0;
     private const ushort ShownState = GuiControls.ShownWindowState;
 
+    /// <summary>Whether the window manager corrects the original's faults (<see cref="GameplayMode.Fixed"/>; see <see cref="OriginalFixes"/>).</summary>
+    // C: the host sets it from the game's mode; Classic by default
+    public GameplayMode Mode { get => ModeSource?.Invoke() ?? _mode; set => _mode = value; }
+
+    /// <summary>Where <see cref="Mode"/> comes from when set: the running game's mode (the host sets it); otherwise the value set last.</summary>
+    public Func<GameplayMode>? ModeSource { get; set; }
+
+    private GameplayMode _mode;
+
     private GuiManagerServices Services { get; } = services ?? throw new ArgumentNullException(nameof(services));
 
     private GuiDrawServices Draw => Services.Draw;

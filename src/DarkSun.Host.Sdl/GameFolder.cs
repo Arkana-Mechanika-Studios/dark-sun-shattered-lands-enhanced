@@ -45,7 +45,8 @@ internal static class GameFolder
         {
             return null;
         }
-        var path = Path.GetFullPath(Path.Combine(folder, Content.GameFiles.ExecutableName));
+        // a mod's DSUN.EXE is the one the session reads (Content.GameMods), so it is the one checked
+        var path = Path.GetFullPath(Content.GameMods.PathOf(folder, Content.GameFiles.ExecutableName));
         try
         {
             var info = new FileInfo(path);
@@ -88,13 +89,14 @@ internal static class GameFolder
     /// <summary>One line for the log and the problem report: the folder's DSUN.EXE, its size and hash, and whether it is the build this program reads.</summary>
     public static string ExecutableLine(string? folder)
     {
-        var path = string.IsNullOrWhiteSpace(folder) ? null : Path.Combine(folder, Content.GameFiles.ExecutableName);
+        var path = string.IsNullOrWhiteSpace(folder) ? null : Content.GameMods.PathOf(folder, Content.GameFiles.ExecutableName);
         if (path is null || !File.Exists(path) || ExecutableSha256(folder) is not { } sha)
         {
             return "Game: no readable DSUN.EXE";
         }
         var verdict = Core.Text.OriginalText.DescribeBuild(sha) is { } build ? "a supported build, " + build : "NOT a build this program reads";
-        return $"Game: DSUN.EXE {new FileInfo(path).Length} bytes, SHA-256 {sha} ({verdict})";
+        var from = Content.GameMods.Sources(folder!, Content.GameFiles.ExecutableName) is { Count: > 0 } ? " from a mod" : "";
+        return $"Game: DSUN.EXE{from} {new FileInfo(path).Length} bytes, SHA-256 {sha} ({verdict})";
     }
 }
 

@@ -88,6 +88,18 @@ public sealed partial class PowerEngine
         return true;
     }
 
+    /// <summary>Whether acid destroys a piece of armour, from its special-power byte (+15) and its enchantment (+20); <paramref name="roll"/> rolls 1d20.</summary>
+    internal static bool ArmorCorrodes(sbyte special, sbyte enchantment, Func<int> roll, bool fixedMode)
+    {
+        // FIX(acid-armour-reads-power-byte): the armour saves on its enchantment, as a weapon and a worn item do: destroyed on 1d20 < 10 - its plus
+        if (fixedMode)
+        {
+            return roll() < 10 - enchantment;
+        }
+        // BUG: the armour's test reads its special-power byte where the weapon's and the wear's read the enchantment: armour with no power always goes, armour with one nearly never
+        return special == 0 || roll() < 10 - special;
+    }
+
     /// <summary>The corrosion of the actor's armour: the first item entry of slot 0, 6 or 9 may be destroyed. True when one was.</summary>
     // orig: sub_82FB4 exe 0x7ABC4: an item with a special byte (+15) of 0 always goes; otherwise it goes on 1d20 < 10 - the byte; the
     // scan goes on after a failed roll
@@ -107,8 +119,7 @@ public sealed partial class PowerEngine
             {
                 continue;
             }
-            var special = (sbyte)item[CombatRecords.ItemSpecial];
-            if (special == 0 || Dice.Roll(World.Random.Next, 1, 20) < 10 - special)
+            if (ArmorCorrodes((sbyte)item[CombatRecords.ItemSpecial], (sbyte)item[CombatRecords.ItemEnchant], () => Dice.Roll(World.Random.Next, 1, 20), World.Fixed))
             {
                 World.Notice((OriginalText.Get(OriginalMessage.ArmorCorroded) + "\n"));
                 World.Contents.Graphs.Release(list.Bytes, entry);

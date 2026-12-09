@@ -50,7 +50,7 @@ public static class ActorCreationServices
         // orig: Request 8's table, MONR/1 (sub_88824 exe 0x80BE4); the region word is the world's DS:117C, the generator the world's
         if (world.Encounters is null && resources.Read(ResourceKind.Encounters, 1) is { } monsters)
         {
-            world.Encounters = new MonsterEncounters(world.Objects, monsters, () => world.Random.Next()) { RegionSource = () => world.Region };
+            world.Encounters = new MonsterEncounters(world.Objects, monsters, () => world.Random.Next()) { RegionSource = () => world.Region, ModeSource = () => world.Mode };
         }
         return factory;
     }

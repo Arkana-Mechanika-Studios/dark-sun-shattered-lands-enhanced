@@ -67,13 +67,18 @@ public sealed class ItemScripts(GameWorld world, ScriptEvents events, SpellMemor
             {
                 return true;
             }
-            if (node == useWithHead && BitConverter.ToInt16(bytes[6..8]) == id)
+            if (ComparesSecondKey(list, node, useWithHead, world.Fixed) && BitConverter.ToInt16(bytes[6..8]) == id)
             {
                 return true;
             }
         }
         return false;
     }
+
+    // C: the original step of Walk (see its BUG): only the use-with list's head in the Classic mode
+    internal static bool ComparesSecondKey(TriggerList list, int node, int useWithHead, bool fixedMode) =>
+        // FIX(sub_14320-use-with-second-key): the second key is compared for every node of the use-with list
+        fixedMode ? list == TriggerList.UseWith : node == useWithHead;
 
     /// <summary>Runs the use-with script of one object on another.</summary>
     // orig: sub_13D0F exe 0x910F (events.UseWith: 377B:0005 and 427C are the two ids, 3781:0367 / 0365 / 0363 the actor and both objects, then the matcher)

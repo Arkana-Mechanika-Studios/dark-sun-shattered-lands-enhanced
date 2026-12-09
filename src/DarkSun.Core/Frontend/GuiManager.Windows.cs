@@ -143,6 +143,7 @@ public sealed partial class GuiManager
     // BUG: the active window is the bottom window after the chain, not the one that was active before; the original does not restore it.
     public int RedrawWindows()
     {
+        var active = Services.Windows.Active;
         Interaction.Flags |= GuiInteraction.ChainRedrawFlag;
         for (var index = 0; index < Services.Windows.Windows.Count; index++)
         {
@@ -153,6 +154,11 @@ public sealed partial class GuiManager
             }
         }
         Interaction.Flags &= unchecked((ushort)~GuiInteraction.ChainRedrawFlag);
+        // FIX(sub_36F13-active-window-lost): the window that was active before the chain is the active one again (when it is still in the list)
+        if (Mode == GameplayMode.Fixed && active is not null && Services.Windows.Windows.Contains(active))
+        {
+            Services.Windows.Active = active;
+        }
         return 0;
     }
 

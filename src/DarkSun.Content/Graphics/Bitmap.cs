@@ -55,9 +55,31 @@ public sealed class Bitmap
             {
                 throw new InvalidDataException($"Frame {f} starts outside the resource.");
             }
-            frames[f] = BitmapFrame.Read(resource[(int)offset..]);
+            frames[f] = ReadFrame(resource[(int)offset..], f);
         }
         return new Bitmap(BinaryPrimitives.ReadUInt32LittleEndian(resource), frames);
+    }
+
+    /// <summary>
+    /// Told of a frame that cannot be decoded (a damaged or wrongly packed picture, as a mod may bring); the frame is then empty, so the picture is not
+    /// drawn and the game goes on. Null: nobody is told. The installed game's pictures all decode.
+    /// </summary>
+    // DIVERGENCE: the original draws whatever a damaged span stream makes of the screen (noise, or a write past the surface); this program draws nothing
+    public static Action<string>? Damaged { get; set; }
+
+    private static BitmapFrame ReadFrame(ReadOnlySpan<byte> frame, int index)
+    {
+        try
+        {
+            return BitmapFrame.Read(frame);
+        }
+        catch (InvalidDataException e)
+        {
+            var width = frame.Length >= 4 ? BinaryPrimitives.ReadUInt16LittleEndian(frame) : 0;
+            var height = frame.Length >= 4 ? BinaryPrimitives.ReadUInt16LittleEndian(frame[2..]) : 0;
+            Damaged?.Invoke($"a {width}x{height} picture (frame {index}) cannot be decoded and is not drawn: {e.Message}");
+            return new BitmapFrame(width, height, []);
+        }
     }
 
     /// <summary>The frame with this index, or null where the original's dimension readers answer FFFF.</summary>

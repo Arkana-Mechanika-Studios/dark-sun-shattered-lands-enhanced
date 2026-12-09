@@ -64,6 +64,7 @@ public sealed class TurnOrder(GameWorld world)
     {
         var state = State;
         var conditions = world.Flow.Conditions;
+        var firstRound = state.FirstRound;
         if (state.FirstRound)
         {
             state.FirstRound = false;
@@ -88,6 +89,10 @@ public sealed class TurnOrder(GameWorld world)
             }
             if (Participates(handle, pool))
             {
+                if (EquipsBeforeFirstRound(handle, firstRound, world.Fixed))
+                {
+                    world.CombatAi.EquipBeforeFirstRound(handle);
+                }
                 Links.Visibility(handle);
                 var roll = (int)((long)state.Random.Next() * 10 / BorlandRandom.Range);
                 state.Initiative[pool] = (short)(roll + CombatStats.DexterityReaction(world.Objects, handle) + conditions.InitiativeModifier(handle) + InitiativeBase);
@@ -126,6 +131,15 @@ public sealed class TurnOrder(GameWorld world)
         state.CycleCursor = CombatState.NoActor;
         return world.Combat.CanStart();
     }
+
+    /// <summary>Whether a combatant's weapons and armour are put in their places before the fight's first round.</summary>
+    // C: the original has no such step: a creature's items go to their places only in the support pass of its own turn (CombatAi.SupportPowers, sub_64EB4,
+    // which runs once the turn has a target)
+    // BUG: so a creature of the game whose weapons and armour are carried in its pack defends without its armour, at its base armour class (10 for most),
+    // until its first turn with a target; the party members (handles 0 to 4) wear what the player put on them
+    internal static bool EquipsBeforeFirstRound(int handle, bool firstRound, bool fixedMode) =>
+        // FIX(npc-gear-unworn-until-action): in the first round every creature other than the party makes that pass before anyone acts
+        fixedMode && firstRound && handle >= PartyRoster.FirstOtherHandle;
 
     // orig: the three tests of sub_61A34: status 1 (alive), a party-allegiance creature within 24 tiles for handles from 5 (sub_612E0 with
     // mask 1, no sight test), and allegiance bits 1 or 2

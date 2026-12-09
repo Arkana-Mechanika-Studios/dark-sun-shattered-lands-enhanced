@@ -17,7 +17,8 @@ is optional, a key the program does not know is ignored, and a value that makes 
 ```json
 { "game": "C:/Games/Dark Sun", "fullscreen": false, "scale": "fit", "integerScaling": false, "filter": "nearest",
   "aspectCorrect": false, "frameTicks": 4, "smooth": true, "quickSkip": false, "noIntro": false,
-  "systemCursor": false, "sound": true, "music": true, "musicDevice": "auto", "musicVolume": 100 }
+  "systemCursor": false, "sound": true, "music": true, "musicDevice": "auto", "musicVolume": 100, "mods": [],
+  "newGames": "classic" }
 ```
 
 ## Keys and switches
@@ -42,6 +43,9 @@ Each switch that sets something has its opposite, so one run can undo what the f
 | `musicDevice` | `"auto"` | `--music-device auto`, `--music-device mt32`, `--music-device midi`, `--music-device fm` | what plays the music: `mt32` is an emulated Roland MT-32 (mt32emu) playing the game's MT-32 music, which needs your own MT-32 or CM-32L ROM files (see `mt32Roms`); `midi` is Windows' General MIDI synthesizer; `fm` is the program's own FM (OPL2) synthesizer with the game's FM timbres from `STDPATCH.AD`, which works on every system; `auto` is `mt32` when the ROMs are found, else `midi` on Windows (`fm` when Windows has no MIDI device) and `fm` on Linux. `mt32` without the ROMs plays as `auto` and says why |
 | `mt32Roms` | none | `--mt32-roms FOLDER` | the folder of your MT-32 ROM files (the launcher's Sound page chooses it: Change..., or Default): any `.rom` file with `ctrl` or `control` in its name is a control ROM, `pcm` a PCM ROM, `cm32l` a CM-32L file; straight in the folder or in a subfolder `MT32` or `CM32L`, an MT-32 pair first. Without it: the `DSUN_MT32_ROMS` environment variable, else `MT32_ROMS` beside the program |
 | `musicVolume` | 100 | `--music-volume N` | the music volume the game starts with, 0 to 127; the game's own options change it from there |
+| `mods` | `[]` | `--mod NAME` (once per mod, in order), `--no-mods` | the mods the game plays with, first to last (a later one wins); the names of folders in the mods folder (below). The command line's list replaces the file's for that run |
+| `modsFolder` | none | `--mods-folder FOLDER` | where the mods are; without it, the `mods` folder beside the program |
+| `newGames` | `"classic"` | `--classic`, `--fixed` | the mode a new game starts in (the launcher's General page, **New games**): `classic` keeps the original's bugs, `fixed` corrects them; a saved game keeps its own mode (see Classic and Fixed, below) |
 
 Options of the command line only:
 
@@ -65,6 +69,48 @@ plays; with another version the launcher says so and every start shows a warning
 When none is known and the game would start from its beginning, the launcher opens by itself. Its **Change...**
 button opens the Windows folder picker; elsewhere paste the path (**Paste path** or Ctrl+V; a path in quotes
 is fine).
+
+### Classic and Fixed
+
+The original has bugs: spells that never allow the saving throw they should, items whose bonus never applies, numbers
+that come out wrong. **Classic** (the default) keeps every one of them, exactly as the original plays. **Fixed** corrects
+the confirmed ones that have a clear intended behaviour; the list, with what each fix changes, is at the end of
+[ORIGINAL_BUGS.md](ORIGINAL_BUGS.md#corrected-in-the-fixed-mode).
+
+* The choice is made per game: the launcher's **New games** (or `--classic` / `--fixed`) sets the mode of the games you
+  start from then on. A game keeps the mode it was started in, whatever the setting says later.
+* A Fixed game's save gets a small file beside it (`SAVE01.SAV` and `SAVE01.MODE`). The save itself keeps the original's
+  format. A save without that file, including every save the original made, plays Classic.
+* The log (`playtest.log`) says which mode a game plays in.
+
+### Mods
+
+A mod is a folder of game files, inside the `mods` folder beside the program (`DarkSun.exe`). The files keep the game's
+own names (any letter case), for example `mods/Better portraits/RESOURCE.GFF`. The game reads them instead of your
+installed files; your game folder is never changed, and neither is the mods folder.
+
+* A `.GFF` file in a mod replaces only the parts (chunks) it holds: every part it lacks still comes from your installed
+  file. A whole `.GFF` file edited with the community's GFF tools therefore works as it is, and a mod can also hold only
+  the parts it changes (a new sprite, a new text), which is smaller and carries nothing else of the game.
+* Any other file (`DSUN.EXE`, `STDPATCH.AD`, ...) replaces the installed one whole. A mod's `DSUN.EXE` goes through the
+  same version check as the installed one.
+* A mod may add a file the game folder lacks.
+* With several mods, a later one wins where two hold the same part. The launcher's **Mods** page lists the mods folder's
+  folders: click one to turn it on (it goes to the end of the order) or off, **Up** and **Down** change the order,
+  **Open folder** opens the mods folder (made if missing) and **Rescan** reads it again. A new folder is off until you turn
+  it on. On the command line, `--mod NAME` (repeated, in order) or `--no-mods` sets the list for one run.
+* Saved games keep the original's format and go to the same saves folder; nothing in them says which mods were on, so
+  they still load in the original game. Things the game copies into a save (a region's data, for example) come from the
+  files it read, modded or not.
+* The log (`playtest.log`) and the problem report (Ctrl+F12) list the mods that were on, with each file's size and SHA-256
+  and, for a `.GFF` file, how many parts it changed or added. A mod or a file that cannot be used (a folder that is gone,
+  a `.GFF` file that is not a GFF archive) is left out and named there and on the console.
+
+* A picture in a mod that cannot be decoded (for example a sprite wider than 255 pixels packed as one span per row: the
+  format counts a span's pixels in one byte) is left out and named once in the log, and the game goes on. The original
+  would draw such a picture as noise.
+
+With no mod turned on (the default), the program reads exactly your installed files.
 
 ### The pace of the world
 

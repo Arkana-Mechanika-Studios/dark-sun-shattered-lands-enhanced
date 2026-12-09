@@ -35,6 +35,12 @@ public sealed partial class GameWorld(ObjectStore objects, ActorTable actors, Wo
     public WorldRegisters Registers { get; } = registers ?? throw new ArgumentNullException(nameof(registers));
     public TriggerTable Triggers { get; } = triggers ?? throw new ArgumentNullException(nameof(triggers));
 
+    /// <summary>Whether this game plays the original's bugs (<see cref="GameplayMode.Classic"/>, the default) or corrects them (<see cref="GameplayMode.Fixed"/>).</summary>
+    public GameplayMode Mode { get; set; }
+
+    /// <summary>Whether the corrections of <see cref="OriginalFixes"/> apply (<see cref="Mode"/> is <see cref="GameplayMode.Fixed"/>).</summary>
+    public bool Fixed => Mode == GameplayMode.Fixed;
+
     /// <summary>The current region's live map (GMAP flags as play changes them), or null when none is loaded.</summary>
     // orig: the far pointer DS:0556 (128 x 98 bytes)
     public RegionGrid? Map { get; set; }
@@ -338,7 +344,7 @@ public sealed partial class GameWorld(ObjectStore objects, ActorTable actors, Wo
                 Triggers.InsertTwoKey(list, trigger);
                 break;
             default:
-                Triggers.Insert(list, trigger);
+                Triggers.Insert(list, trigger, Fixed);
                 break;
         }
     }

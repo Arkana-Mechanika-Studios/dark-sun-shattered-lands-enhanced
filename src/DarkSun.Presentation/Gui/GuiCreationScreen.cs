@@ -111,7 +111,7 @@ public sealed class GuiCreationScreen : ICreationScreen
         _names = new SheetNames(data);
         _numbers = new SheetNumbers(data);
         _classes = new SheetClasses(data);
-        _experience = new ExperienceLine(tables);
+        _experience = new ExperienceLine(tables) { ModeSource = () => world.Mode };
         _damage = new DamageLine(world);
     }
 

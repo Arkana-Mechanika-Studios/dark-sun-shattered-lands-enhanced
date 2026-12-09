@@ -46,7 +46,10 @@ Further markers, each on its own line where it applies:
   division, integer promotion, argument evaluation order (the order of random draws), aliasing, side
   effects inside expressions, uninitialised locals or stale globals the original reads.
 * `// BUG: …` an original bug, reproduced as the original has it. Original bugs are kept by default for faithfulness
-  (project decision, 2026-11-24); a switch that offers fixes as an option is planned, not built.
+  (project decision, 2026-11-24): the Classic mode, the default, plays them.
+* `// FIX(id): …` over the branch that corrects the bug `id` in the Fixed mode (`GameplayMode.Fixed`, chosen per saved game,
+  project decision 2026-12-09); the Classic branch beside it is the original's step. Every FIX id is a register entry and a row of
+  `OriginalFixes.All`, and the fix is tested in both modes (`OriginalFixesTests`).
 * `// BUG (changed): …` an original bug the C# deliberately does not reproduce; the text says what the original does and
   what the C# does instead. Every `BUG` marker has an entry in `verification/original-bugs.json` (id, routine, effect,
   whether play can show it); `python a tool of the maintainers (not published)` checks the two agree and `--md` writes

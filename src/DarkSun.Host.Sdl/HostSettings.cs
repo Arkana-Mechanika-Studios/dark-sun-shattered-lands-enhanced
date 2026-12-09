@@ -86,6 +86,22 @@ internal sealed class HostSettings
     /// <summary>The music volume the game starts with (the options screen changes it from there).</summary>
     public int MusicVolume { get; set; } = SdlSound.InitialMusicVolume;
 
+    /// <summary>The mods the game plays with, first to last (a later one wins): names of folders in <see cref="ModsFolder"/>. Empty (the default): none, the installed game as it is.</summary>
+    // a new list is assigned on every change: Clone copies the reference
+    public IReadOnlyList<string> Mods { get; set; } = [];
+
+    /// <summary>
+    /// The mode a new game starts in (<c>--classic</c>, <c>--fixed</c>): Classic (the default) keeps the original's bugs, Fixed corrects the confirmed ones
+    /// (<see cref="Core.OriginalFixes"/>). A saved game keeps the mode it was started in, whatever this says.
+    /// </summary>
+    public Core.GameplayMode NewGames { get; set; }
+
+    /// <summary>The folder of the mods (<c>--mods-folder FOLDER</c>); null = <c>mods</c> beside the program (<see cref="Content.GameMods.DefaultFolder"/>).</summary>
+    public string? ModsFolder { get; set; }
+
+    /// <summary>The mods folder this run reads.</summary>
+    public string EffectiveModsFolder => ModsFolder is { Length: > 0 } folder ? folder : Content.GameMods.DefaultFolder;
+
     private static int ClampVolume(int volume) => Math.Clamp(volume, 0, SdlSound.MaxMusicVolume);
 
     /// <summary>The display part as the display takes it.</summary>
@@ -250,6 +266,36 @@ internal sealed class HostSettings
                         warnings.Add("mt32Roms: expected a folder");
                     }
                     break;
+                case "mods":
+                    if (value.ValueKind == JsonValueKind.Array && value.EnumerateArray().All(m => m.ValueKind == JsonValueKind.String))
+                    {
+                        Mods = [.. value.EnumerateArray().Select(m => m.GetString()!).Where(m => m.Length > 0)];
+                    }
+                    else
+                    {
+                        warnings.Add("mods: expected a list of mod folder names, e.g. [\"MyMod\"]");
+                    }
+                    break;
+                case "modsfolder":
+                    if (value.ValueKind == JsonValueKind.String)
+                    {
+                        ModsFolder = value.GetString() is { Length: > 0 } mods ? mods : null;
+                    }
+                    else if (value.ValueKind != JsonValueKind.Null)
+                    {
+                        warnings.Add("modsFolder: expected a folder");
+                    }
+                    break;
+                case "newgames":
+                    if (value.ValueKind == JsonValueKind.String && TryMode(value.GetString(), out var mode))
+                    {
+                        NewGames = mode;
+                    }
+                    else
+                    {
+                        warnings.Add("newGames: expected \"classic\" or \"fixed\"");
+                    }
+                    break;
                 case "musicvolume":
                     if (value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out var volume))
                     {
@@ -264,6 +310,17 @@ internal sealed class HostSettings
                     break;
             }
         }
+    }
+
+    private static bool TryMode(string? text, out Core.GameplayMode mode)
+    {
+        mode = Core.GameplayMode.Classic;
+        if (string.Equals(text, "fixed", StringComparison.OrdinalIgnoreCase))
+        {
+            mode = Core.GameplayMode.Fixed;
+            return true;
+        }
+        return string.Equals(text, "classic", StringComparison.OrdinalIgnoreCase);
     }
 
     private static void Set(JsonElement value, string name, List<string> warnings, Action<bool> set)
@@ -340,10 +397,13 @@ internal sealed class HostSettings
     /// Applies the command line. The switches that existed before the settings file keep their meaning (<c>--frame-ticks N</c>, <c>--no-smooth</c>, <c>--quick-skip</c>, <c>--no-intro</c>,
     /// <c>--system-cursor</c>); each has an opposite so a run can undo the file (<c>--smooth</c>, <c>--no-quick-skip</c>, <c>--intro</c>, <c>--no-system-cursor</c>). Display:
     /// <c>--fullscreen</c> / <c>--windowed</c>, <c>--scale fit|N</c>, <c>--integer-scale</c> / <c>--no-integer-scale</c>, <c>--filter nearest|linear</c>, <c>--aspect-correct</c> /
-    /// <c>--square-pixels</c>. Sound: <c>--no-sound</c> / <c>--with-sound</c>, <c>--no-music</c> / <c>--with-music</c>, <c>--music-volume N</c>, <c>--music-device auto|mt32|midi|fm</c>, <c>--mt32-roms FOLDER</c>. Later switches win.
+    /// <c>--square-pixels</c>. Sound: <c>--no-sound</c> / <c>--with-sound</c>, <c>--no-music</c> / <c>--with-music</c>, <c>--music-volume N</c>, <c>--music-device auto|mt32|midi|fm</c>, <c>--mt32-roms FOLDER</c>. Mods: <c>--mod NAME</c> (again for each
+    /// mod, in order; the command line's list replaces the file's), <c>--no-mods</c>, <c>--mods-folder FOLDER</c>. Later switches win.
     /// </summary>
     public HostSettings ApplyArguments(string[] args)
     {
+        // the first --mod of the command line replaces the file's list; the next ones add to it
+        var modsGiven = false;
         for (var i = 0; i < args.Length; i++)
         {
             var next = i + 1 < args.Length ? args[i + 1] : null;
@@ -372,6 +432,11 @@ internal sealed class HostSettings
                 case "--with-music": Music = true; break;
                 case "--music-device" when TryMusicDevice(next, out var musicDevice): MusicDevice = musicDevice; break;
                 case "--mt32-roms" when next is { Length: > 0 }: Mt32Roms = next; break;
+                case "--mod" when next is { Length: > 0 }: Mods = modsGiven ? [.. Mods, next] : [next]; modsGiven = true; break;
+                case "--no-mods": Mods = []; modsGiven = true; break;
+                case "--mods-folder" when next is { Length: > 0 }: ModsFolder = next; break;
+                case "--classic": NewGames = Core.GameplayMode.Classic; break;
+                case "--fixed": NewGames = Core.GameplayMode.Fixed; break;
                 case "--music-volume" when int.TryParse(next, NumberStyles.Integer, CultureInfo.InvariantCulture, out var volume): MusicVolume = ClampVolume(volume); break;
                 default: break;
             }
@@ -415,6 +480,17 @@ internal sealed class HostSettings
                 writer.WriteString("mt32Roms", Mt32Roms);
             }
             writer.WriteNumber("musicVolume", MusicVolume);
+            writer.WriteString("newGames", NewGames == Core.GameplayMode.Fixed ? "fixed" : "classic");
+            writer.WriteStartArray("mods");
+            foreach (var mod in Mods)
+            {
+                writer.WriteStringValue(mod);
+            }
+            writer.WriteEndArray();
+            if (ModsFolder is { Length: > 0 })
+            {
+                writer.WriteString("modsFolder", ModsFolder);
+            }
             writer.WriteEndObject();
         }
         return System.Text.Encoding.UTF8.GetString(stream.ToArray()) + Environment.NewLine;

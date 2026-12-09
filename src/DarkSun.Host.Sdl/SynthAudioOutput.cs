@@ -1,3 +1,4 @@
+using DarkSun.Content;
 using DarkSun.Core.Audio.Fm;
 
 namespace DarkSun.Host.Sdl;
@@ -13,11 +14,13 @@ internal static class FmTimbres
     public static AilTimbreBank? Open(string folder)
     {
         var path = Directory.EnumerateFiles(folder).FirstOrDefault(f => Path.GetFileName(f).Equals(FileName, StringComparison.OrdinalIgnoreCase));
-        if (path is null)
+        // a mod's file of that name wins (GameMods); else the folder's, found in any letter case
+        var bytes = GameMods.Sources(folder, FileName) is { Count: > 0 } mods ? Content.GameFiles.ReadFile(mods[^1]) : path is null ? null : File.ReadAllBytes(path);
+        if (bytes is null)
         {
             return null;
         }
-        var bank = AilTimbreBank.Parse(File.ReadAllBytes(path));
+        var bank = AilTimbreBank.Parse(bytes);
         return bank.Count > 0 ? bank : null;
     }
 }
