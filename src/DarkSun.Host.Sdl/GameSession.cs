@@ -197,8 +197,9 @@ internal sealed class GameSession : IRegionSwitch, IRegionHost
         Action<string> log)
     {
         var save = SaveGame.Read(GffArchive.Parse(File.ReadAllBytes(savePath)));
-        var session = Create(folder, save.Banks[0], save, text, viewFactory, log, newGame: false);
-        session.UseMode(SavedGameplayMode.Read(savePath));
+        var mode = SavedGameplayMode.Read(savePath);
+        var session = Create(folder, save.Banks[0], save, text, viewFactory, log, newGame: false, mode);
+        session.UseMode(mode);
         return session;
     }
 
@@ -218,19 +219,21 @@ internal sealed class GameSession : IRegionSwitch, IRegionHost
     public static GameSession NewGame(string folder, IScriptText text, Func<GffArchive, GffArchive, GffArchive, IWorldView> viewFactory, Action<string> log,
         GameplayMode mode = GameplayMode.Classic)
     {
-        var session = Create(folder, NewGameBank.Create(), NewGameBank.WorkingSave(), text, viewFactory, log, newGame: true);
+        var session = Create(folder, NewGameBank.Create(), NewGameBank.WorkingSave(), text, viewFactory, log, newGame: true, mode);
         session.UseMode(mode);
         return session;
     }
 
     private static GameSession Create(string folder, SaveBank bank, SaveGame save, IScriptText text,
-        Func<GffArchive, GffArchive, GffArchive, IWorldView> viewFactory, Action<string> log, bool newGame)
+        Func<GffArchive, GffArchive, GffArchive, IWorldView> viewFactory, Action<string> log, bool newGame, GameplayMode mode)
     {
         GameSession? session = null;
         var host = new SessionRegionHost(() => session!);
         var script = new LoggedScriptWorld(log);
         var game = GameSetup.Load(folder, bank, save, text, script, host);
         var world = game.World;
+        // the game's mode from the start, so the scripts the scene opening runs are already those of its mode (UseMode then says it in the log)
+        world.Mode = mode;
         var region = game.RegionArchive(world.Region)!;
         session = new GameSession(folder, game.Shared, game.Objects, world, game.Machine, game.Events, viewFactory(region, game.Shared, game.Objects),
             viewFactory, log, region)
@@ -350,6 +353,10 @@ internal sealed class GameSession : IRegionSwitch, IRegionHost
             _log($"Load {savePath}: region {region}, but the game folder has no {RegionFileName(region)}");
             return false;
         }
+        // the loaded game plays in its own mode, not the one of the game it replaces: already while its scene opens (the scripts it runs), back if the load fails
+        var mode = SavedGameplayMode.Read(savePath);
+        var before = World.Mode;
+        World.Mode = mode;
         var done = Guard("load", () =>
         {
             World.Regions.Scene(World.Region, 0, 1, 0);
@@ -361,8 +368,11 @@ internal sealed class GameSession : IRegionSwitch, IRegionHost
         });
         if (done)
         {
-            // the loaded game plays in its own mode, not the one of the game it replaces
-            UseMode(SavedGameplayMode.Read(savePath));
+            UseMode(mode);
+        }
+        else
+        {
+            World.Mode = before;
         }
         // the clock is not saved: it goes on from where it is, so the wall time counts from here
         _firstTick = World.Engine.Animations.Clock;

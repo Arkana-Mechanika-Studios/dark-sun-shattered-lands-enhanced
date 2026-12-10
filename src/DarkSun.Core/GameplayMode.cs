@@ -73,6 +73,7 @@ public static class OriginalFixes
         new("new-status-thief-skills-zero", "A thief whose status is still New uses the thief skills as one marked Okay does."),
         new("sub_63F89-rectangle-corner-swap", "A rectangular area given with its corners in the other order covers the same rectangle, not a single column (no area of the original game is given that way)."),
         new("npc-gear-unworn-until-action", "The game's creatures put on the weapons and armour they carry before a fight's first round, instead of defending without them until their first turn."),
+        new("lava-rifts-ranger-hermit", "Coming back to the Lava Rifts ranger after the ranger's scene runs the ranger's own script, not the hermit's."),
     ];
 
     /// <summary>The fix with this id, or null.</summary>

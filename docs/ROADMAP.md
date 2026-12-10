@@ -35,8 +35,9 @@ recordings is listed here:
 
 The switch is in place (0.9.4, [SETTINGS.md](SETTINGS.md#classic-and-fixed)): **Classic**, the default, keeps the
 original's bugs; **Fixed** corrects the confirmed ones that have a clear intended behaviour (the list is at the end of
-`docs/ORIGINAL_BUGS.md`). Left for 1.0: the bugs in the game's scripts (quests and dialogue), which need a way to correct
-a script in the Fixed mode only.
+`docs/ORIGINAL_BUGS.md`). The Fixed mode can also correct the game's own scripts
+(quests and dialogue), changing only scripts that are exactly the original's; one script bug is corrected so far. Left
+for 1.0: the other reported script bugs, each checked against the original before it is corrected.
 
 ### Mods
 

@@ -82,6 +82,9 @@ the confirmed ones that have a clear intended behaviour; the list, with what eac
 * A Fixed game's save gets a small file beside it (`SAVE01.SAV` and `SAVE01.MODE`). The save itself keeps the original's
   format. A save without that file, including every save the original made, plays Classic.
 * The log (`playtest.log`) says which mode a game plays in.
+* Some fixes correct the game's own scripts (quests and dialogue). They are made in memory, never in the game folder, and only to
+  a script that is exactly the original's: if a mod has changed that script, the mod's version is used as it is and the log
+  says so.
 
 ### Mods
 

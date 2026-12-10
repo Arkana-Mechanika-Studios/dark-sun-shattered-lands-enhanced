@@ -22,11 +22,11 @@ nearest harmless thing. Everything else the rewrite does differently on purpose 
 | Core/Audio | 3 |
 | Core/Characters | 2 |
 | Core/Frontend | 5 |
-| Core/Scripting | 3 |
+| Core/Scripting | 4 |
 | Core/Text | 3 |
 | Core/World | 48 |
 | Presentation | 4 |
-| total | 70 |
+| total | 71 |
 
 ## Content
 
@@ -66,6 +66,8 @@ nearest harmless thing. Everything else the rewrite does differently on purpose 
 
 ## Core/Scripting
 
+- `All`, [`DarkSun.Core/Scripting/ScriptFixes.cs:23`](../src/DarkSun.Core/Scripting/ScriptFixes.cs#L23)  
+  the Lava Rifts ranger's re-armed sight trigger names entry 86 of GPL 100, the hermit's handler, where the region script registers the ranger at entry 445 GPL 100 @0x684 (1668): ClearVisibility of the ranger (-21), then VisibleTrigger 86, 100, -21, 7. Entry 86 is written for the hermit (-81: it clears the hermit's sight trigger and gives the Iron Necklace), and the hermit's own re-arm at 0x68F names the same entry; MAS 27 registers the ranger at GPL 100 entry 445. The re-arm replaces that registration (one sight script per creature), so every later approach to the ranger plays the hermit's scene. FIX(lava-rifts-ranger-hermit): the re-arm names entry 445, the ranger's own handler (the entry operand is the 2-byte form 00 56 -> 01 BD).
 - `Menu`, [`DarkSun.Core/Scripting/ScriptMachine.Menu.cs:32`](../src/DarkSun.Core/Scripting/ScriptMachine.Menu.cs#L32), original: `exe 0xB265`, `exe 0xCB5B`  
   the original has this fault too: a menu with no enabled item is asked forever, as no answer is one of its items. The crash run reaches it only by entering GPL 69:1 and 72:1 (the endgame talk) out of their story state; the original's empty menu, polled with no key, was recorded there (recorded-session stages cr16-gpl069-e1-fatal and cr16-gpl072-e1-fatal, 2026-11-22). FIX(ShowMenu-no-enabled-item): a menu with no enabled item is not asked; the script goes on after it
 - `SetContext`, [`DarkSun.Core/Scripting/ScriptMachine.cs:423`](../src/DarkSun.Core/Scripting/ScriptMachine.cs#L423), original: `sub_15344`, `exe 0xA744`  
@@ -194,7 +196,7 @@ nearest harmless thing. Everything else the rewrite does differently on purpose 
 
 ## Corrected in the Fixed mode
 
-Each of these 46 bugs is corrected when a game plays in the Fixed mode; the Classic mode keeps it.
+Each of these 47 bugs is corrected when a game plays in the Fixed mode; the Classic mode keeps it.
 
 - `sub_8E922-psionic-wisdom-record`: The wisdom bonus to the psionic points gained at a new level is that of the member who goes up the level, not of the active party member.
 - `sub_5F5D1-roster-delete-scroll`: Deleting a saved character from a scrolled roster deletes the character shown on the selected row, not the one at that row before scrolling.
@@ -242,3 +244,4 @@ Each of these 46 bugs is corrected when a game plays in the Fixed mode; the Clas
 - `new-status-thief-skills-zero`: A thief whose status is still New uses the thief skills as one marked Okay does.
 - `sub_63F89-rectangle-corner-swap`: A rectangular area given with its corners in the other order covers the same rectangle, not a single column (no area of the original game is given that way).
 - `npc-gear-unworn-until-action`: The game's creatures put on the weapons and armour they carry before a fight's first round, instead of defending without them until their first turn.
+- `lava-rifts-ranger-hermit`: Coming back to the Lava Rifts ranger after the ranger's scene runs the ranger's own script, not the hermit's.

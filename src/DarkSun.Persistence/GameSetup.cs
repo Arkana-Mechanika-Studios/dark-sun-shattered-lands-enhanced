@@ -87,7 +87,8 @@ public static class GameSetup
         var resources = new RegionResources(new GameResources(objects, resource), () => game?.Region ?? number, RegionArchive);
         var world = SavedWorld.Restore(bank, shared, region, names, services, resources);
         game = world;
-        var machine = new ScriptMachine(new ScriptLibrary(shared),
+        // the Fixed mode's corrections of the game's own scripts (ScriptFixes); the world's mode is read at each load, as GameSession sets it after this
+        var machine = new ScriptMachine(new FixedScriptLibrary(new ScriptLibrary(shared), () => world.Mode, Console.Error.WriteLine),
             new ScriptHost(names, world.Objects, text, world, world.Random.Next), SavedScriptVariables.Read(bank))
         {
             InstructionLimit = InstructionLimit,
