@@ -145,8 +145,8 @@ internal static class AppCommand
                     var (started, loaded, status, last) = (title.Started, title.LoadedPath, title.Status, title.Capture());
                     if (loaded is not null)
                     {
-                        // the load selector chose a saved game: it replaces the new game's session (its own world and machine), and plays
-                        var saved = GameSession.Open(folder, loaded, text, PlayCommand.MakeView, Console.WriteLine);
+                        // the load selector chose a saved game: it replaces the new game's session (its own world and machine), and plays.
+                        var saved = OpenLoaded(titleSound, () => GameSession.Open(folder, loaded, text, PlayCommand.MakeView, Console.WriteLine));
                         var back = Play(folder, saved, text, textArt, gui, guiSession, output, remaining);
                         if (back is not null)
                         {
@@ -172,6 +172,16 @@ internal static class AppCommand
                     remaining = [];
                 }
         });
+    }
+
+    /// <summary>
+    /// The saved game the title's load selector chose, opened after the title's sound is released: the saved game connects its own sound when it
+    /// plays, and the title music would otherwise go on under the region's (issue #7).
+    /// </summary>
+    internal static GameSession OpenLoaded(SdlSound titleSound, Func<GameSession> open)
+    {
+        titleSound.Dispose();
+        return open();
     }
 
     // the steps up to and including the Start of the title; the rest are the world's

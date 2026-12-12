@@ -684,6 +684,29 @@ public sealed class SoundHostTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void LoadingASavedGameFromTheTitleReleasesTheTitlesSoundFirst()
+    {
+        // issue #7: the title's session kept its sound playing while the loaded game connected its own, so the title music went on under the region's
+        using var rig = Open();
+        if (rig is null)
+        {
+            return;
+        }
+        var title = rig.Sound;
+        var disposedWhenOpened = false;
+        var opened = AppCommand.OpenLoaded(title, () =>
+        {
+            disposedWhenOpened = title.Disposed;
+            return rig.Session;
+        });
+        Assert.Same(rig.Session, opened);
+        Assert.True(disposedWhenOpened);
+        // the title's owner releases it again at the end of the title loop: nothing happens the second time
+        title.Dispose();
+        Assert.True(title.Disposed);
+    }
+
+    [Fact]
     public void TheCinematicPlayersMusicRampsAreTheEnginesFadeAndItsScenesUseTheSessionsEngine()
     {
         using var rig = Open();

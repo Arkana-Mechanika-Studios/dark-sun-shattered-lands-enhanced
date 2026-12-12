@@ -150,6 +150,11 @@ internal sealed class SdlSound : IDisposable
     private readonly Thread? _thread;
     private volatile bool _stop;
 
+    private bool _disposed;
+
+    /// <summary>Whether the sound was released (<see cref="Dispose"/>).</summary>
+    internal bool Disposed => _disposed;
+
     /// <summary>Makes the sound of a session.</summary>
     /// <param name="world">the game whose music state and driver the sound rules share</param>
     /// <param name="data">the tables of the player's executable</param>
@@ -361,6 +366,12 @@ internal sealed class SdlSound : IDisposable
 
     public void Dispose()
     {
+        // a second call (the title's sound is released before a loaded game connects its own, then again by its owner) does nothing
+        if (_disposed)
+        {
+            return;
+        }
+        _disposed = true;
         _stop = true;
         _thread?.Join(200);
         _outputs.Pcm.Dispose();

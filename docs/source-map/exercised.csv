@@ -4151,6 +4151,8 @@ exe 0x6B5E5,sdl-cr15
 exe 0x6B5E5,sdl-playthrough
 exe 0x6B5E5,step7-playthrough
 exe 0x6B5E5,sweep-probe
+exe 0x6B65A,sdl-cr15
+exe 0x6B6F2,sdl-cr15
 exe 0x6B7BD,sdl-cr15
 exe 0x6B817,event-lockstep
 exe 0x6B817,party-arena
@@ -6002,6 +6004,10 @@ exe 0xA3E3,sdl-cr12
 exe 0xA3E3,sdl-cr14
 exe 0xA3E3,sdl-cr15
 exe 0xA3E3,sdl-playthrough
+exe 0xA436,sdl-cr15
+exe 0xA448,sdl-cr15
+exe 0xA45A,sdl-cr15
+exe 0xA536,sdl-cr15
 exe 0xA56C,event-lockstep
 exe 0xA56C,frames
 exe 0xA56C,party-arena
