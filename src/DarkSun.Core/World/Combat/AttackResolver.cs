@@ -344,12 +344,12 @@ public sealed class AttackResolver(GameWorld world)
     // orig: the loop test at exe 0x58479..0x584C0 (L_0467): another pass while swings are left, the attacker has an action permission word, the
     // target is still standing, a ranged attack only on its first swing, and the attack bit is set
     // C: the status read is the combat record at [bp-10h], the target's pool index, an item target's index too (the original reads the combat
-    // record of that number)
+    // record of that number, CombatRecords.StatusAt; a number past the pool, as many items have, makes no swing)
     private bool Continues(int attackerCombat, int targetIndex, int swing, int distance)
     {
         var state = State;
         return swing < MaxSwings && state.ActionWords[attackerCombat] != 0
-            && Records.Combatant(targetIndex)[CombatRecords.Status] == (byte)CombatStatus.Okay
+            && Records.StatusAt(targetIndex) == (byte)CombatStatus.Okay
             && (distance <= MeleeDistance || swing == 0) && (state.ActionWords[attackerCombat] & CombatState.CanAttack) != 0;
     }
 

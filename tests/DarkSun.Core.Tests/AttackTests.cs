@@ -173,6 +173,21 @@ public sealed class AttackTests
     }
 
     [Fact]
+    public void AnItemTargetsStatusIsReadFromTheCombatPoolAndPastItIsNotStanding()
+    {
+        // issue #5: the attack loop reads the status of the combat record numbered by an item target's pool index; an item numbered past the pool
+        // (a wheel in region 28, from a save of the original) threw instead of ending the attack
+        var f = new Fixture();
+        var records = new CombatRecords(f.World.Objects);
+        f.Combatant(5, 3, 10);
+        Assert.Equal((byte)CombatStatus.Okay, records.StatusAt(3));
+        Assert.Equal(0, records.StatusAt(4));
+        Assert.Equal(0, records.StatusAt(8));                                    // the fixture's pool holds 8 records
+        Assert.Equal(0, records.StatusAt(500));
+        Assert.Equal((byte)CombatStatus.Okay, records.StatusAt(3 + 65536 / 2));  // the offset is a 16-bit word: 58 * 32768 wraps to 0
+    }
+
+    [Fact]
     public void BrokenItemsAreResetToTheBrokenTemplate()
     {
         var f = new Fixture();

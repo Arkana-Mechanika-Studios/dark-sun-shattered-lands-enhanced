@@ -118,6 +118,19 @@ public sealed class CombatRecords(ObjectStore objects)
     /// <summary>The combat record of a pool index.</summary>
     public Span<byte> Combatant(int index) => Record(ObjectKind.Combatant, index);
 
+    /// <summary>
+    /// The status byte of the combat record numbered <paramref name="index"/>, read as the original reads it: at the 16-bit offset index * 58 + 28
+    /// of the pool, also for a number the pool does not hold (an item's pool index); a byte beyond the pool reads as 0, not standing.
+    /// </summary>
+    // DIVERGENCE: beyond the pool the original reads whatever memory follows it; 0 is a status other than Okay, as all but one value of
+    // such a byte would be (see GameWorld.StatRoll for the same rule on the ability scores)
+    public byte StatusAt(int index)
+    {
+        var pool = Objects.Pool(ObjectKind.Combatant) ?? throw new Scripting.ScriptUnsupportedException("The Combatant pool is not loaded.");
+        var at = (ushort)((ushort)(index * Objects.Layout.Stride(ObjectKind.Combatant)) + Status);
+        return at < pool.Length ? pool[at] : (byte)0;
+    }
+
     public Span<byte> Character(int index) => Record(ObjectKind.Character, index);
 
     public Span<byte> Item(int index) => Record(ObjectKind.Item, index);
