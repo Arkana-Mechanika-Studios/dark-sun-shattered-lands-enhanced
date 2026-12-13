@@ -216,6 +216,7 @@ internal static class DifferentialCommand
         (DifferentialGff.Supports, DifferentialGff.Invoke),
         (DifferentialSound.Supports, DifferentialSound.Invoke),
         (DifferentialObject.Supports, DifferentialObject.Invoke),
+        (DifferentialReach.Supports, DifferentialReach.Invoke),
         (DifferentialNext.Supports, DifferentialNext.Invoke),
         (DifferentialParty.Supports, DifferentialParty.Invoke),
         (DifferentialInventory.Supports, DifferentialInventory.Invoke),
@@ -231,6 +232,7 @@ internal static class DifferentialCommand
         (DifferentialPresent.Supports, DifferentialPresent.Invoke),
         (DifferentialGuiWave2.Supports, DifferentialGuiWave2.Invoke),
         (DifferentialCallbacks.Supports, DifferentialCallbacks.Invoke),
+        (DifferentialPortrait.Supports, DifferentialPortrait.Invoke),
         (DifferentialGui.Supports, DifferentialGui.Invoke),
     ];
 

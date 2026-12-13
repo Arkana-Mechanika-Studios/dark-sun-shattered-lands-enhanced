@@ -67,13 +67,15 @@ public sealed partial class HudCallbacks
     // 2 closes the window and opens the roster; any other answer restores the screen (the idle callback 4272:0057 and the input mode 4). A member: the menu (x, y, the combat record's name, cancel
     // allowed, the labels DS:1BA7 for a status other than 0 else DS:1BB1, none in the party mode else DS:1BB6, and DS:1BBB when the first class level (+0x24) is 2 or more and the race (+0x18) is 1
     // else DS:1B7F): 1 with a status of 0 closes the window and opens the editing (422E:0048), else puts the name in the box 0xFA3 (sub_3D896) and gives it the keyboard (2D87:0004) and exchanges
-    // the display; 2 clears DS:1A59, and for the member that is the selected leader (3781:489D64) selects another member that has a character (sub_28850, DS:4979), then the leader still
+    // the display; 2 clears DS:1A59, and for the member that is the selected leader (3781:0369) selects another member that has a character (sub_28850, DS:4979), then the leader still
     // being the member shows the menu (DS:1BC0, the label DS:1BD5, no others) and restores the screen, else asks (DS:1BDA, the labels DS:1BEF, DS:1BF3 and DS:1B7F) and a 1 removes the member
     // (41AE:0025 with 0), restores the screen and shows the active window; 3 with the class condition closes the window and opens the class selection (430A:0039), else restores the screen; any
     // other answer restores the screen; every path but the notice ends with sub_284FD(1)
     // C: the status is a signed byte; the class level is compared as a signed byte
-    // UNCERTAIN: the cell 3781:489D64 the leader test reads is taken to be the selected actor 3781:0369 (the party strip's callback reads that one); a rename of a member with a status other than 0
-    // exchanges the display twice (once by the call, once by the tail)
+    // the cell the leader test reads is the selected actor 3781:0369 (its FBOV fixup resolved); a rename of a member with a status other than 0 exchanges the display twice (once by the
+    // call, once by the tail)
+    // Verified against generated original calls (differential portrait-v1, 544 cases: the menus with their titles and three labels, every opener, the notice, the name box, the member
+    // selection, the screen restore and the exchanges answered at the boundary and compared in order).
     // DIVERGENCE: the hold counter and the redraw sub_7BA9D after the closer are the host's; the original's records for the editing are the slot's
     public int Portrait(GuiMessage message, Action? close)
     {
@@ -105,6 +107,15 @@ public sealed partial class HudCallbacks
         }
         return Member(member, x, y, close);
     }
+
+    // the differential check's seams (portrait-v1): the routines the original calls at these places (sub_3D896, sub_3D874, sub_364D8, sub_28850) answered at the call
+    internal Action<GuiOpenWindow, int, byte[]>? SetEditTextAnswer { get; set; }
+
+    internal Action<GuiOpenWindow, int>? FocusEditAnswer { get; set; }
+
+    internal Action<GuiOpenWindow>? ShowWindowAnswer { get; set; }
+
+    internal Action<int>? SelectMemberAnswer { get; set; }
 
     // the menu of an empty slot
     private int EmptySlot(short member, int x, int y, Action? close)
@@ -162,8 +173,23 @@ public sealed partial class HudCallbacks
                 {
                     if (_services.Active() is { } window)
                     {
-                        _services.Screen.Gui.SetEditText(window, NameControl, System.Text.Encoding.Latin1.GetBytes(NameOf(combat)));
-                        _services.Screen.Gui.FocusEdit(window, NameControl);
+                        var name = System.Text.Encoding.Latin1.GetBytes(NameOf(combat));
+                        if (SetEditTextAnswer is { } setText)
+                        {
+                            setText(window, NameControl, name);
+                        }
+                        else
+                        {
+                            _services.Screen.Gui.SetEditText(window, NameControl, name);
+                        }
+                        if (FocusEditAnswer is { } focus)
+                        {
+                            focus(window, NameControl);
+                        }
+                        else
+                        {
+                            _services.Screen.Gui.FocusEdit(window, NameControl);
+                        }
                     }
                     Present();
                 }
@@ -195,7 +221,14 @@ public sealed partial class HudCallbacks
                 if (member != other && CombatRecords.Word(records.Character(other), CombatRecords.CharacterExternalId) != 0)
                 {
                     _world.Engine.Input.CursorSource = (short)other;
-                    _world.Flow.End.SelectMember(other, false);
+                    if (SelectMemberAnswer is { } select)
+                    {
+                        select(other);
+                    }
+                    else
+                    {
+                        _world.Flow.End.SelectMember(other, false);
+                    }
                     _world.Engine.Input.CursorSource = _world.Registers.SelectedActor;
                     break;
                 }
@@ -214,7 +247,14 @@ public sealed partial class HudCallbacks
             RestoreScreen();
             if (_services.Active() is { } window)
             {
-                _services.Screen.Gui.ShowWindow(window);
+                if (ShowWindowAnswer is { } show)
+                {
+                    show(window);
+                }
+                else
+                {
+                    _services.Screen.Gui.ShowWindow(window);
+                }
             }
         }
         Present();

@@ -118,6 +118,8 @@ internal sealed partial class WorldWindow : IDisposable, IReplaySeam<ITextWindow
         session.CycleDisplay = _gui.StepCycles;
         // orig: a dismissed dialogue resumes the scene (sub_27CC9), whose sub_31ADB reloads the whole palette
         session.World.PaletteReload = () => _gui.ReloadPalette(session.View.Palette);
+        // orig: sub_856F5, the dialog end of a teleport or a region change, frees the text and question windows (GitHub issue #9)
+        session.World.DialogWindowsClosed = _text.Window.EndDialogs;
         _ = session.Movies ?? session.ConnectMovies(_gui);   // the story scenes (hook: cinematics)
         LoadedPath = null;
         Screens = gui is null ? null : new CharacterScreensHost(session, gui, _gui);

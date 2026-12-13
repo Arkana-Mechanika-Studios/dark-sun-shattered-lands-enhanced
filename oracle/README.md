@@ -47,7 +47,7 @@ covered, and `docs/source-map/map.csv` says which tests cover each function.
 
 ## Size
 
-The recordings are 346 files, 79 MB as stored (many are compressed with gzip, `.json.gz`); the whole repository stays well under 150 MB.
+The recordings are 348 files, 79 MB as stored (many are compressed with gzip, `.json.gz`); the whole repository stays well under 150 MB.
 
 | Folder | Files | Size | What it records |
 |---|---|---|---|
@@ -59,7 +59,7 @@ The recordings are 346 files, 79 MB as stored (many are compressed with gzip, `.
 | `audio_state` | 1 | 0.1 MB | the sound driver's control state |
 | `cinematics` | 4 | 2.1 MB | the story scenes: the operations the movie player performs (no frames, no sound) |
 | `combat` | 6 | 3.0 MB | combat: opening, turns, attacks and the fights' recorded sequences |
-| `differential` | 32 | 1.7 MB | interface functions run on the same inputs in the original and the C# |
+| `differential` | 34 | 1.8 MB | interface functions run on the same inputs in the original and the C# |
 | `entries` | 24 | 2.8 MB | function entry and exit states (indexes of the recorded calls; the memory images are not published) |
 | `frontend` | 1 | 0.0 MB | the layout of the front end's records |
 | `gui_edit_state` | 1 | 0.0 MB | the text box focus and caret state |

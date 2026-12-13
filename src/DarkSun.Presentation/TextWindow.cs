@@ -334,6 +334,18 @@ public sealed class TextWindow(ITextWindowInput input) : IScriptText
         _input.Closed(this);
     }
 
+    /// <summary>The windows are freed and the gathered text given up, as every caller of the original's dialog end does (a teleport, a region change, the end of combat).</summary>
+    // orig: sub_856F5 (overlay 185); the items, the portrait number and the page are kept, as for the input dialog's close
+    public void EndDialogs()
+    {
+        var open = TextVisible || MenuVisible;
+        CloseWindows();
+        if (open)
+        {
+            _input.Closed(this);
+        }
+    }
+
     // orig: sub_856F5: the windows are freed, the gathered text given up and the next menu line is a title again
     private void CloseWindows()
     {

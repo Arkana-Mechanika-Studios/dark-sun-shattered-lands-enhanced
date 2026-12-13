@@ -5,7 +5,7 @@ differences marked in the code. The 0.9 releases already play the whole game; th
 
 ## Where it stands
 
-As of 2026-12-13: all 1861 functions of the original's game logic are ported (1556) or replaced by the program's own services (305, such as the window, the sound card and the files). Of the ported ones, 1244 are exercised by whole-game sessions that end equal to the original's and 308 more replay cases recorded from the original; 2 are tested from the code only, and 2 have no test yet.
+As of 2026-12-13: all 1861 functions of the original's game logic are ported (1556) or replaced by the program's own services (305, such as the window, the sound card and the files). Of the ported ones, 1244 are exercised by whole-game sessions that end equal to the original's and 310 more replay cases recorded from the original; 0 are tested from the code only, and 2 have no test yet.
 
 | Part of the game | Reached by whole-game sessions compared with the original |
 |---|---|

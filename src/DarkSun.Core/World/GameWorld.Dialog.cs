@@ -159,5 +159,14 @@ public sealed partial class GameWorld
     /// <summary>The world's part of the window service every teleport and the story fight start with: any open window's wait ends and
     /// a suspended scene resumes (its display work is the host's PrepareTeleport).</summary>
     // orig: sub_856F5 exe 0x7D655: sub_856C0 (DS:11B2 = 0), then sub_27CC9 (the scene's resume)
-    public void EndDialogs() => CloseDialog(DialogKind.Close);
+    public void EndDialogs()
+    {
+        CloseDialog(DialogKind.Close);
+        DialogWindowsClosed?.Invoke();
+    }
+
+    /// <summary>The window half of <see cref="EndDialogs"/>: the host frees the open text and question windows and gives up the gathered text; none: nothing.</summary>
+    // orig: sub_856F5 exe 0x7D655 frees the windows before its sub_856C0 and sub_27CC9. A script that asks a question and then teleports the party to another
+    // region (the arena's sewer grate, region 41 to 40) prints no "CLOSE": the teleport's sub_856F5 is what takes the question down (GitHub issue #9)
+    public Action? DialogWindowsClosed { get; set; }
 }

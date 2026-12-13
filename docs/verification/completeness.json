@@ -18,11 +18,11 @@
  "function_proof": {
   "total": {
    "V0": 2,
-   "V1": 2,
-   "V2": 308,
+   "V1": 0,
+   "V2": 310,
    "V3": 1244
   },
-  "share_v2_v3": 99.7,
+  "share_v2_v3": 99.9,
   "per_subsystem": {
    "DarkSun.Content": {
     "V0": 0,
@@ -114,11 +114,11 @@
    },
    "DarkSun.Core/World": {
     "V0": 0,
-    "V1": 1,
-    "V2": 26,
+    "V1": 0,
+    "V2": 27,
     "V3": 246,
     "total": 273,
-    "share_v2_v3": 99.6
+    "share_v2_v3": 100.0
    },
    "DarkSun.Core/World/Combat": {
     "V0": 0,
@@ -138,11 +138,11 @@
    },
    "DarkSun.Core/World/InventoryParts": {
     "V0": 0,
-    "V1": 1,
-    "V2": 15,
+    "V1": 0,
+    "V2": 16,
     "V3": 57,
     "total": 73,
-    "share_v2_v3": 98.6
+    "share_v2_v3": 100.0
    },
    "DarkSun.Core/World/PartyScreens": {
     "V0": 0,
