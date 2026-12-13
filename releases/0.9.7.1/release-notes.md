@@ -1,8 +1,12 @@
-# Dark Sun Shattered Lands Enhanced 0.9.7
+# Dark Sun Shattered Lands Enhanced 0.9.7.1
 
-Dark Sun Shattered Lands Enhanced 0.9.7 is Dark Sun: Shattered Lands in a new program, running natively on today's Windows and Linux, with no DOSBox needed. It plays the whole game, and every part of it has been compared with the original. Please play it and tell us what you find.
+Dark Sun Shattered Lands Enhanced 0.9.7.1 is Dark Sun: Shattered Lands in a new program, running natively on today's Windows and Linux, with no DOSBox needed. It plays the whole game, and every part of it has been compared with the original. Please play it and tell us what you find.
 
 **You need your own copy of Dark Sun: Shattered Lands** (the DOS release, version 1.10, with `DSUN.EXE` and its `.GFF` files). Nothing from the game is included: the program reads your installation and never changes it. Dark Sun: Shattered Lands (c) 1993 SSI / TSR. This is an unofficial fan project, not affiliated with, endorsed or supported by the game's rights holders.
+
+## New in 0.9.7.1
+
+* Going back into the sewers from the arena no longer leaves the game stuck behind the question "Do you go into the sewers?": the question now closes when the party arrives, as in the original. The same applies wherever a question or text is still open when the party is moved, a fight ends or a level is gained. Thanks to ViiMaster for the report and the saves.
 
 ## New in 0.9.7
 
@@ -81,7 +85,7 @@ The full list is `docs/ROADMAP.md` in the repository.
 
 ## Getting started
 
-1. Download `DarkSunShatteredLandsEnhanced-0.9.7-win-x64.zip` (Windows) or `DarkSunShatteredLandsEnhanced-0.9.7-linux-x64.tar.gz` (Linux, experimental) and unpack it into a folder of its own. On Linux, unpack with `tar xzf DarkSunShatteredLandsEnhanced-0.9.7-linux-x64.tar.gz` so that `DarkSun` stays executable.
+1. Download `DarkSunShatteredLandsEnhanced-0.9.7.1-win-x64.zip` (Windows) or `DarkSunShatteredLandsEnhanced-0.9.7.1-linux-x64.tar.gz` (Linux, experimental) and unpack it into a folder of its own. On Linux, unpack with `tar xzf DarkSunShatteredLandsEnhanced-0.9.7.1-linux-x64.tar.gz` so that `DarkSun` stays executable.
 2. Start `DarkSun Launcher.exe` (`./DarkSun-Launcher` on Linux). The launcher asks for your game folder (the one with `DSUN.EXE`), the display and sound settings and, on its Sound page, the folder of your MT-32 ROM files if you have them (no ROM comes with the program; `MT32_ROMS/README.txt` says which files); press Play. The settings are kept for the next start, and `DarkSun.exe` started directly goes straight to the game. On Linux, `./install-desktop-entries` adds the launcher to your application menu.
 3. If you like, check the download against its `.sha256` file.
 
@@ -99,8 +103,8 @@ Tell us about a crash, something that looks or sounds wrong, or anything that pl
 
 | File | |
 |---|---|
-| `DarkSunShatteredLandsEnhanced-0.9.7-win-x64.zip` | Windows x64: `DarkSun Launcher.exe`, `DarkSun.exe` (one file: the .NET runtime is inside) and `SDL3.dll`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `docs/SETTINGS.md`, `docs/problems.md`, these notes |
-| `DarkSunShatteredLandsEnhanced-0.9.7-linux-x64.tar.gz` | Linux x64 (experimental): `DarkSun-Launcher`, `install-desktop-entries`, `DarkSun`, the SDL 3 library when the build carries it, the same documents |
+| `DarkSunShatteredLandsEnhanced-0.9.7.1-win-x64.zip` | Windows x64: `DarkSun Launcher.exe`, `DarkSun.exe` (one file: the .NET runtime is inside) and `SDL3.dll`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `docs/SETTINGS.md`, `docs/problems.md`, these notes |
+| `DarkSunShatteredLandsEnhanced-0.9.7.1-linux-x64.tar.gz` | Linux x64 (experimental): `DarkSun-Launcher`, `install-desktop-entries`, `DarkSun`, the SDL 3 library when the build carries it, the same documents |
 | `*.sha256` | the SHA-256 checksum of each package |
 
 The program is free software under the GPL-3.0-or-later (`LICENSE`); the components it carries and their licences are in `THIRD_PARTY_NOTICES.md`.

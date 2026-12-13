@@ -76,7 +76,7 @@ public sealed class ProblemReportTests : IDisposable
         Assert.Contains("Command line: --launcher", report);
         Assert.Equal("--- a run\nsome line\n", Encoding.UTF8.GetString(files["playtest.log"]));
         Assert.Equal([1, 2, 3], files["save/SAVE01.SAV"]);
-        Assert.Matches(@"^\d+\.\d+\.\d+$", ProblemReport.Version);
+        Assert.Matches(@"^\d+\.\d+\.\d+(\.\d+)?$", ProblemReport.Version);   // a fix-only release has a fourth part (0.9.7.1)
     }
 
     [Fact]
