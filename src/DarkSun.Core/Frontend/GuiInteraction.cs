@@ -1,7 +1,7 @@
 namespace DarkSun.Core.Frontend;
 
 /// <summary>The display exchange the window routines end with: it shows what was drawn.</summary>
-// orig: the display exchange sub_3F3B7 exe 0x347B7 (replaced.csv rows sub_284FD and sub_71403: the host present of the frame, WorldWindow.Present / the SDL renderer; it releases a pending
+// orig: the display exchange sub_3F3B7 exe 0x347B7 (replaced.csv row sub_71403; the hold counter sub_284FD that calls it is DisplayHold: the host present of the frame, WorldWindow.Present / the SDL renderer; it releases a pending
 // bitmap, hides and restores the cursor, flips the page and copies it)
 public interface IGuiDisplay
 {

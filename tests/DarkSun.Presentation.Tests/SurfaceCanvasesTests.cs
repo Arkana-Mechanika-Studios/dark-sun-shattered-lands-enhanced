@@ -99,6 +99,27 @@ public sealed class SurfaceCanvasesTests
     }
 
     [Fact]
+    public void APictureDrawnOnASubSurfaceIsClippedToTheSubSurfacesRectangle()
+    {
+        // the checked draw's blit (sub_1FF2A) clips rows and columns to the surface's own edges: a whole picture drawn at a window's corner stays in the window
+        var (surfaces, canvases, page) = Rig();
+        var before = (byte[])page.Pixels.Clone();
+        var window = surfaces.CreateSub(1, 40, 30, 59, 39);
+        var picture = new Content.Graphics.IndexedImage(40, 20);
+        Array.Fill(picture.Pixels, (byte)0xC5);
+        Array.Fill(picture.Covered, true);
+        canvases.DrawChecked((short)window, 40, 30, picture);
+        for (var y = 0; y < 200; y++)
+        {
+            for (var x = 0; x < 320; x++)
+            {
+                var inside = x is >= 40 and <= 59 && y is >= 30 and <= 39;
+                Assert.Equal(inside ? (byte)0xC5 : before[y * 320 + x], page.Pixels[y * 320 + x]);
+            }
+        }
+    }
+
+    [Fact]
     public void AFillSetsTheWholeRectangleOfASubSurfaceAndNothingAround()
     {
         var (surfaces, canvases, page) = Rig();

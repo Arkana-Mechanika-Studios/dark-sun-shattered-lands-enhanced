@@ -145,7 +145,7 @@ public sealed partial class TextEngine(GraphicsSurfaces surfaces, SurfaceCanvase
     // font's background colour through the colour map, then released; tests: TextEngineTests
     // DIVERGENCE: when the table refuses the sub-surface (the line lies outside the surface) the original fills and releases the slot the handle 0xFFFF points at; here
     // nothing happens
-    // UNVERIFIED: no original case; ported from the symbolic assembly
+    // differential present-v1-1: lines inside the surface (128 of 128 equal)
     public void ClearLine()
     {
         var context = Require();

@@ -83,8 +83,13 @@ public sealed class GameOver(GameWorld world)
         }
     }
 
-    /// <summary>The window's callback: a close request, a key or the button closes it (-1); anything else refreshes. The original never registers it.</summary>
-    // orig: sub_863C9 exe 0x7E539: events 1 and 6 and event 2 with control 0x833 (2099) clean up and return -1; else sub_29325 and 0
+    /// <summary>Empties the keyboard queue (sub_29325, <c>InputQueue.FlushInput</c>); the host's, null for none.</summary>
+    // orig: sub_29325 (InputQueue.FlushInput)
+    public Action? FlushInput { get; set; }
+
+    /// <summary>The window's callback: a close request, a key or the button closes it (-1); anything else empties the input queue (0). The original never registers it.</summary>
+    // orig: sub_863C9 exe 0x7E539: events 1 and 6 and event 2 with control 0x833 (2099) clean up and return -1; else sub_29325 and 0 (checked by the generated-input
+    // differential, contracts/differential/callbacks-v1); the host gives the flush as FlushInput
     public int Callback(GuiMessage message)
     {
         if (message.Event is GuiEvent.Close or GuiEvent.Key || (message.Event == GuiEvent.Control && message.ControlId == Button))
@@ -92,11 +97,13 @@ public sealed class GameOver(GameWorld world)
             Cleanup();
             return -1;
         }
+        FlushInput?.Invoke();
         return 0;
     }
 
-    /// <summary>Closes the window and returns the scene.</summary>
-    // orig: sub_863F9 exe 0x7E569: a present window is closed (sub_6BC8F) and its pointer cleared, the scene resumes (sub_27CC9), sub_39A8E refreshes
+    /// <summary>Closes the window, returns the scene and refreshes the display.</summary>
+    // orig: sub_863F9 exe 0x7E569: a present window is closed (sub_6BC8F) and its pointer cleared, the scene resumes (sub_27CC9), sub_39A8E refreshes the display
+    // (the host's Present)
     public void Cleanup()
     {
         if (IsOpen)
@@ -105,5 +112,6 @@ public sealed class GameOver(GameWorld world)
             IsOpen = false;
         }
         world.ResumeScene();
+        Host.Present();
     }
 }

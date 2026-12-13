@@ -74,7 +74,7 @@ public sealed class GuiDispatcher(GuiWindowList windows, GuiKeyTarget target)
     /// <param name="message">the 24-byte message, passed by value</param>
     /// <param name="display">the display the pending exchange is made on</param>
     // orig: gui_dispatch wrapper sub_35A17 exe 0x2AE17 matched: v = sub_35A4A(message), then sub_3F3B7 (the display exchange), then v; tests: GuiDispatcherTests
-    // DIVERGENCE: the display exchange sub_3F3B7 is the host's present (GuiInteraction.cs, replaced.csv rows sub_284FD and sub_71403)
+    // DIVERGENCE: the display exchange sub_3F3B7 is the host's present (GuiInteraction.cs, replaced.csv row sub_71403)
     public int DispatchAndPresent(GuiMessage message, IGuiDisplay display)
     {
         ArgumentNullException.ThrowIfNull(display);

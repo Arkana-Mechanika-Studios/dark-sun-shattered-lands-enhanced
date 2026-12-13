@@ -36,7 +36,7 @@ public sealed class RegionFlagOverlay(SurfacePainter painter)
     // orig: sub_24716 exe 0x19B16 asm: the first cell is the window's origin divided by 16 (a signed division, truncating toward zero); for each row of the cells from there
     // and each column, left to right: the flag 40 test (sub_243CC, RegionGrid.GetFlag40) set draws the box of the cell's 16 x 16 pixels in 0xFE (sub_1CB7C,
     // SurfacePainter.Outline on page 0), then the box one pixel in on every side in 0x20 when the flag 20 test (sub_2443B, RegionGrid.GetFlag20) is set, else 0x34
-    // UNVERIFIED: no original case; ported from the symbolic assembly.
+    // differential present-v1-1: 48 of 48 equal
     // C: the pixel corners are 16-bit words (the cell times 16 less the origin)
     public void Draw(RegionGrid? map, short viewX, short viewY)
     {

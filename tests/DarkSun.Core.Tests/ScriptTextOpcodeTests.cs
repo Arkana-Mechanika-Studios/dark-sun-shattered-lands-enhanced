@@ -96,12 +96,18 @@ public sealed class ScriptTextOpcodeTests
 
     // ---- the session ----
 
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ScriptBoot, ScriptMachine> Machines = [];
+
     private static (ScriptBoot Boot, Master Library) Boot(byte[] master)
     {
         var library = new Master(master);
         var machine = new ScriptMachine(library, Host());
-        return (new ScriptBoot(machine), library);
+        var boot = new ScriptBoot(machine);
+        Machines.Add(boot, machine);
+        return (boot, library);
     }
+
+    private static ScriptMachine Machine(ScriptBoot boot) => Machines.TryGetValue(boot, out var machine) ? machine : throw new InvalidOperationException();
 
     [Fact]
     public void TheSessionStartsTheMachineOnceAndAnswersItsGate()
@@ -114,13 +120,17 @@ public sealed class ScriptTextOpcodeTests
     }
 
     [Fact]
-    public void AFailedStartIsKeptAsTheSessionAndNotTriedAgain()
+    public void AFailedStartIsTriedAgainByTheNextSession()
     {
-        var (boot, library) = Boot([0x26]);
-        Assert.Equal(ScriptBoot.Closed, boot.Session());
-        // the cell holds -1, which is not 0: the next call answers it without starting
-        Assert.Equal(ScriptBoot.Closed, boot.Session());
-        Assert.Equal(1, library.Runs);
+        // the master script writes global word 5, then ends on an unassigned opcode
+        var (boot, _) = Boot([0x16, 0x00, 7, 0x87, 5, 0x26]);
+        // the failed start answers 0 (differential script-input-v1), so the cell stays 0 and the next call starts again
+        Assert.Equal(ScriptBoot.Stopped, boot.Session());
+        Assert.Equal((0, 0), (boot.SessionResult, boot.Gate));
+        var words = Machine(boot).Variables.GlobalWords;
+        words[5] = 0;
+        Assert.Equal(ScriptBoot.Stopped, boot.Session());
+        Assert.Equal(7, words[5]);
     }
 
     [Fact]

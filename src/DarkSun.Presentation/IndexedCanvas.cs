@@ -11,13 +11,16 @@ public sealed class IndexedCanvas(int width, int height)
     public bool[] Covered { get; } = new bool[width * height];
 
     /// <summary>Draws an image's covered pixels with its top-left corner at (left, top), clipped to the canvas.</summary>
-    public void Draw(IndexedImage image, int left, int top, bool mirrored)
+    public void Draw(IndexedImage image, int left, int top, bool mirrored) => Draw(image, left, top, mirrored, 0, 0, Width - 1, Height - 1);
+
+    /// <summary>Draws an image's covered pixels with its top-left corner at (left, top), clipped to the canvas and to a rectangle of it (edges included).</summary>
+    public void Draw(IndexedImage image, int left, int top, bool mirrored, int clipLeft, int clipTop, int clipRight, int clipBottom)
     {
         ArgumentNullException.ThrowIfNull(image);
         for (var y = 0; y < image.Height; y++)
         {
             var cy = top + y;
-            if (cy < 0 || cy >= Height)
+            if (cy < 0 || cy >= Height || cy < clipTop || cy > clipBottom)
             {
                 continue;
             }
@@ -25,7 +28,7 @@ public sealed class IndexedCanvas(int width, int height)
             {
                 var cx = left + x;
                 var source = y * image.Width + (mirrored ? image.Width - 1 - x : x);
-                if (cx < 0 || cx >= Width || !image.Covered[source])
+                if (cx < 0 || cx >= Width || cx < clipLeft || cx > clipRight || !image.Covered[source])
                 {
                     continue;
                 }

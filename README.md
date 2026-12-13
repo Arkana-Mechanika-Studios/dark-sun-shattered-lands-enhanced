@@ -177,10 +177,10 @@ Everything else, with the command-line forms and the switches for testing, is in
 
 ## Status
 
-Playable from start to end. As of 2026-12-07:
+Playable from start to end. As of 2026-12-13:
 
 * **Ported:** all 1861 gameplay functions of the original are ported or replaced by the host (1556 ported, 305 replaced by the host's own services, 0 remaining).
-* **Checked against the original:** 90.0% of the ported functions replay cases recorded from the original or are exercised by an equal whole-game replay (209 and 1191 functions); 144 are tested from the code only and 12 have no test yet.
+* **Checked against the original:** 99.7% of the ported functions replay cases recorded from the original or are exercised by an equal whole-game replay (308 and 1244 functions); 2 are tested from the code only and 2 have no test yet.
 * **Reached by whole-game replays:** 33 of 33 regions, 250 of 250 scripts, 55 of 55 fights, 27 of 27 interface windows, 13 of 13 cinematics, 181 of 181 sounds and 31 of 31 pieces of music.
 
 Every number is generated: `docs/verification/completeness.json`. What remains is reaching the rest of the game in recorded sessions and the problems those sessions find; please report anything that differs from the original.

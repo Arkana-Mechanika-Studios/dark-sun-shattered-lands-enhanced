@@ -182,6 +182,11 @@ public sealed partial class GuiInterface
         foreach (var window in OpenWindows())
         {
             _stack.Manager.ShowWindow(window);
+            if (_world.HudText.DescriptionWindow is GuiWindowCanvas described && ReferenceEquals(described.Window, window))
+            {
+                // the description line the window's routines drew stays on the page as the original's did (the command bar's button names, the USE screen's help)
+                _world.HudText.RedrawDescription();
+            }
             if (ReferenceEquals(window, _actionMenu?.GuiWindow))
             {
                 // the action window's contents are drawn into it once the window is shown (a creature's look, an item's panel)

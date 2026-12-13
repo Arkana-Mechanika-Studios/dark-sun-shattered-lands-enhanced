@@ -177,22 +177,34 @@ public sealed partial class EffectScreen
         {
             case ActionEnter:
                 Presentation.DrawBitmap(World.ScreenWindow.Frames, x, y, EnterFrame, present: true);
-                World.HudText.DrawDescription(window, HudText.DescriptionControl,
-                    index < EffectCount ? KindEntry(Kind(index)).Name ?? string.Empty : World.Spells.PowerName(PreparedPower(index)) ?? string.Empty);
+                Describe(window, index < EffectCount ? KindEntry(Kind(index)).Name ?? string.Empty
+                    : (PowerNameAnswer ?? World.Spells.PowerName)((PreparedPowerAnswer ?? PreparedPower)(index)) ?? string.Empty);
                 break;
             case ActionLeave:
                 Presentation.DrawBitmap(World.ScreenWindow.Frames, x, y, LeaveFrame, present: true);
-                World.HudText.DrawDescription(window, HudText.DescriptionControl, World.InterfaceData?.Text(LeaveText) ?? string.Empty);
+                Describe(window, World.InterfaceData?.Text(LeaveText) ?? string.Empty);
                 break;
             case ActionPress:
                 Presentation.DrawBitmap(World.ScreenWindow.Frames, x, y, LeaveFrame, present: true);
                 if (index >= LockedCount)
                 {
-                    Dismiss(index < EffectCount ? EndEffect : EndPreparedPower, index);
+                    (DismissAnswer ?? Dismiss)(index < EffectCount ? EndEffect : EndPreparedPower, index);
                 }
                 window.Redraw();
                 break;
         }
         return 0;
     }
+
+    // the routines ButtonCallback calls, answered at the boundary by the generated-input differential (contracts/differential/callbacks-v1); null: the screen's
+    // and the world's own (PreparedPower, SpellMemory.PowerName, Dismiss, HudText.DrawDescription)
+    internal Func<int, int>? PreparedPowerAnswer { get; set; }
+
+    internal Func<int, string?>? PowerNameAnswer { get; set; }
+
+    internal Action<byte, int>? DismissAnswer { get; set; }
+
+    internal Action<IWindowCanvas, int, string>? DescriptionAnswer { get; set; }
+
+    private void Describe(IWindowCanvas window, string text) => (DescriptionAnswer ?? World.HudText.DrawDescription)(window, HudText.DescriptionControl, text);
 }

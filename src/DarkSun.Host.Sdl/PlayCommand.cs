@@ -284,7 +284,16 @@ internal static class PlayCommand
             Console.WriteLine($"{step.Word} at ({step.A}, {step.B}): {open.Status}; {ScreensSummary(window)}");
             break;
         case StepKind.Hover:
-            window.Screens?.Move(step.A, step.B);
+            // over a character screen its own pointer; anywhere else the world window's, as an SDL motion event moves it (the stack's hover notifications)
+            if (window.Screens is { Active: true } screens)
+            {
+                screens.Move(step.A, step.B);
+            }
+            else
+            {
+                window.PointerMove(step.A, step.B);
+            }
+            frame();
             break;
         case StepKind.KeyWord:
             // the session's input queue, the interface's keys and the stack's windows, as a key of the player's keyboard

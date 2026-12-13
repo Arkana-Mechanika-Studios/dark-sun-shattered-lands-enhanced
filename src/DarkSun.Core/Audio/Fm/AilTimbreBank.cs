@@ -21,7 +21,8 @@ public sealed class AilTimbreBank
 {
     private readonly Dictionary<(int Bank, int Patch), FmTimbre> _timbres = [];
 
-    /// <summary>Reads a timbre file; a record that points outside the file is skipped.</summary>
+    /// <summary>Reads a timbre file; a record that points outside the file is skipped, and of two records of the same bank and patch the first is kept.</summary>
+    // orig: the loader's search reads the records in order and stops at the first whose bank and patch match (differential sound-v1)
     public static AilTimbreBank Parse(byte[] file)
     {
         var bank = new AilTimbreBank();
@@ -39,11 +40,11 @@ public sealed class AilTimbreBank
                 continue;
             }
             var p = offset + 2;
-            bank._timbres[(number, patch)] = new FmTimbre(
+            bank._timbres.TryAdd((number, patch), new FmTimbre(
                 (sbyte)file[p],
                 [file[p + 1], file[p + 2], file[p + 3], file[p + 4], file[p + 5]],
                 file[p + 6],
-                [file[p + 7], file[p + 8], file[p + 9], file[p + 10], file[p + 11]]);
+                [file[p + 7], file[p + 8], file[p + 9], file[p + 10], file[p + 11]]));
         }
         return bank;
     }

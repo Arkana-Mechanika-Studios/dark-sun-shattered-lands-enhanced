@@ -210,7 +210,12 @@ internal static class DifferentialCommand
     private static readonly (Func<string, bool> Supports, Func<string, JsonObject, JsonObject, long> Invoke)[] Adapters =
     [
         (DifferentialContent.Supports, DifferentialContent.Invoke),
+        (DifferentialScriptInput.Supports, DifferentialScriptInput.Invoke),
+        (DifferentialWorldHooks.Supports, DifferentialWorldHooks.Invoke),
         (DifferentialAudio.Supports, DifferentialAudio.Invoke),
+        (DifferentialGff.Supports, DifferentialGff.Invoke),
+        (DifferentialSound.Supports, DifferentialSound.Invoke),
+        (DifferentialObject.Supports, DifferentialObject.Invoke),
         (DifferentialNext.Supports, DifferentialNext.Invoke),
         (DifferentialParty.Supports, DifferentialParty.Invoke),
         (DifferentialInventory.Supports, DifferentialInventory.Invoke),
@@ -219,7 +224,13 @@ internal static class DifferentialCommand
         (DifferentialGuiWave4.Supports, DifferentialGuiWave4.Invoke),
         (DifferentialGuiWave5.Supports, DifferentialGuiWave5.Invoke),
         (DifferentialVga1.Supports, DifferentialVga1.Invoke),
+        (DifferentialCine.Supports, DifferentialCine.Invoke),
+        (DifferentialCineEffects.Supports, DifferentialCineEffects.Invoke),
+        (DifferentialCineScenes.Supports, DifferentialCineScenes.Invoke),
+        (DifferentialGuiMenu.Supports, DifferentialGuiMenu.Invoke),
+        (DifferentialPresent.Supports, DifferentialPresent.Invoke),
         (DifferentialGuiWave2.Supports, DifferentialGuiWave2.Invoke),
+        (DifferentialCallbacks.Supports, DifferentialCallbacks.Invoke),
         (DifferentialGui.Supports, DifferentialGui.Invoke),
     ];
 

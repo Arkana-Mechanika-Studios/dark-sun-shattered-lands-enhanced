@@ -44,9 +44,11 @@ public sealed class SurfaceScroll(GraphicsSurfaces surfaces, SurfaceCanvases can
     /// <param name="colour">the fill colour (its low byte)</param>
     // orig: gfx_scroll_surface sub_1EBB4 exe 0x13FB4 asm (surface, dx, dy, wrap flag, colour); the callers are the text line feed and nothing else
     // C: the corner arithmetic is 16-bit; the absolute value of -32768 stays -32768, as xor / sub of the sign leaves it
-    // UNVERIFIED: no original case; ported from the symbolic assembly and the code of its three tails
+    // differential present-v1-1: the moves of at most half the surface that change the rows
     // DIVERGENCE: a temporary or sub-surface the table refuses (0xFFFF) is carried on as the original does, the copies and fills then doing nothing; the deletes skip it,
     // where the original deletes whatever slot the handle 0xFFFF points at. The copy is the host's (SurfaceCanvases.CopyPixels), which moves exactly the rectangle's pixels.
+    // A move along the rows alone (dy 0) copies the interior onto a rectangle overlapping it in the same rows: the original's latch copy then garbles columns at its
+    // right end when the corners are not four-pixel aligned (differential present-v1-1); here every pixel moves. The game only scrolls rows (the line feed).
     public void Scroll(ushort surface, short dx, short dy, bool wrap, ushort colour)
     {
         surfaces.Select(surface);

@@ -43,7 +43,7 @@ public sealed partial class GuiMenu
     // DIVERGENCE: the original reads the entry through the near item lookup, which for an index equal to the count returns the address after the last entry;
     // here that index draws nothing. A picture that is set (its id is not zero) but not loaded is not drawn (the original reads the frame count through the null
     // pointer).
-    // UNVERIFIED: no original case.
+    // VERIFIED: differential gui-menu-v1, 544 of 544 equal against the original.
     public int DrawItem(int index, int mode, GuiMenuHover hover, int screenRight, GuiColors colors, IGuiWidgetPainter shapes, IGuiTextPainter text)
     {
         ArgumentNullException.ThrowIfNull(colors);

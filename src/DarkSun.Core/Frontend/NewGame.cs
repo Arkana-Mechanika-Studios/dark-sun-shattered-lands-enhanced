@@ -1,6 +1,7 @@
 using DarkSun.Core.Objects;
 using DarkSun.Core.World;
 using DarkSun.Core.World.Combat;
+using DarkSun.Core.World.Inventory;
 
 namespace DarkSun.Core.Frontend;
 
@@ -39,13 +40,17 @@ public sealed class NewGame(GameWorld world, CreationTables tables)
     // orig: `_main`: DS:117C = 0x2A, DS:117E = 0x1E8, DS:1180 = 0x98 (the data segment's initial values are the same)
     public void SetStart() => world.Region = StartRegion;
 
+    /// <summary>The place the member that leads starts from: the data segment's words DS:117E and DS:1180 (the start place, as `_main` sets it).</summary>
+    // orig: DS:117E / DS:1180, read by sub_6C1CC (MemberPlacement.PartyPlace reads the same words)
+    public Func<(int X, int Y)> PartyPlace { get; set; } = () => (StartX, StartY);
+
     /// <summary>
     /// Makes the four preset members: each is created from the object definition 32000 + slot at the start place (the selected one) or parked, gets its rest
     /// counters, the sphere mask the table gives it and its disciplines, spell-list flags and starting equipment.
     /// </summary>
     // orig: sub_6C1CC exe 0x6267C (no arguments): the four sphere masks are the bytes at DS:0DAA (copied to the stack); the member that leads (or every member
     // with DS:1168 set) takes the free spot nearest (DS:117E, DS:1180) (sub_6C4F2), the others the parked place; sub_2E48A(0x7D00 + i, i, x, y, 0, 7, 7);
-    // sub_6C605(i); DS:4980 = mask; sub_70541(i); sub_70647(i); sub_70C51(i)
+    // sub_6C605(i); DS:4980 = mask; sub_70541(i); sub_70647(i); sub_70C51(i) (checked by the generated-input differential, contracts/differential/callbacks-v1)
     public void CreateParty()
     {
         var masks = tables.Bytes(SphereTableSegment, SphereTableOffset, PartyRoster.Size).ToArray();
@@ -54,20 +59,53 @@ public sealed class NewGame(GameWorld world, CreationTables tables)
             int x = ParkedX, y = ParkedY;
             if (world.PlaceFollowers || slot == world.Registers.SelectedActor)
             {
-                x = StartX;
-                y = StartY;
-                new CombatStart(world).FreeSpotNear(ref x, ref y);
+                (x, y) = PartyPlace();
+                if (FreeSpotAnswer is { } spot)
+                {
+                    (x, y) = spot(x, y);
+                }
+                else
+                {
+                    new CombatStart(world).FreeSpotNear(ref x, ref y);
+                }
             }
-            if (world.Creation is not { } creation)
-            {
-                throw new InvalidOperationException("The world has no actor creation attached.");
-            }
-            creation.Create(FirstPresetTemplate + slot, slot, x, y, 0, ClassMask, CreateFlags);
-            world.Rest.Cache.Rebuild(slot);
+            var create = CreateAnswer ?? (world.Creation is { } creation ? creation.Create
+                : throw new InvalidOperationException("The world has no actor creation attached."));
+            create(FirstPresetTemplate + slot, slot, x, y, 0, ClassMask, CreateFlags);
+            Step(PartyStep.Rest, slot, () => world.Rest.Cache.Rebuild(slot));
             Creation.SphereMask = masks[slot];
-            Creation.Disciplines(slot);
-            Creation.SpellListGear(slot);
-            Creation.Services.GiveStartingEquipment(slot);
+            Step(PartyStep.Disciplines, slot, () => Creation.Disciplines(slot));
+            Step(PartyStep.SpellListGear, slot, () => Creation.SpellListGear(slot));
+            Step(PartyStep.Equipment, slot, () => Creation.Services.GiveStartingEquipment(slot));
+        }
+    }
+
+    // the routines CreateParty calls, answered at the boundary by the generated-input differential (contracts/differential/callbacks-v1); null: the world's own
+    internal Func<int, int, (int X, int Y)>? FreeSpotAnswer { get; set; }
+
+    internal CreateObject? CreateAnswer { get; set; }
+
+    internal Action<PartyStep, int>? StepAnswer { get; set; }
+
+    /// <summary>The four setup steps of a preset member after its creation, in the original's order.</summary>
+    // orig: sub_6C605, sub_70541, sub_70647, sub_70C51
+    internal enum PartyStep
+    {
+        Rest,
+        Disciplines,
+        SpellListGear,
+        Equipment,
+    }
+
+    private void Step(PartyStep step, int slot, Action run)
+    {
+        if (StepAnswer is { } answer)
+        {
+            answer(step, slot);
+        }
+        else
+        {
+            run();
         }
     }
 }

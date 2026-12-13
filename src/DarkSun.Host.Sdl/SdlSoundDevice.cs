@@ -50,17 +50,14 @@ internal interface IPcmOutput : IDisposable
 // orig: the sequence status numbers of AIL_sequence_status (sub_44756, AIL id 0xAE): 1 playing, 2 done (ran to its end), 0 stopped. The native sound witness of music 12
 // (sweeps/music/music12-o3, the AX after each status call): 1 for the playing sequence, 0 for the one AIL_stop_sequence had just stopped (the loader's release, sub_45A12).
 // C: a sequence registered and not started is a stopped one (0); no recording asks its status before its start.
-internal sealed class SdlSoundDevice(ISoundResources resources, IPcmOutput pcm, IMidiPort midi, SoundData data) : ISoundDevice
+internal sealed class SdlSoundDevice(ISoundResources resources, IPcmOutput pcm, IMidiPort midi, SoundData data) : ISoundDevice, IMusicSlot
 {
     private const int DigitalCapable = 1;
-    private const int FatalDefaultMusic = 0x1E;
     private const int DigitalPlaying = 2;
     private const int DigitalDone = 3;
     private const int FirstVoiceChannel = 16;
     private const int LastVoiceChannel = 11;
     private const string SamplesType = "BVOC";
-    private const string DefaultMusicType = "CSEQ";
-    private const int DefaultMusicId = 1000;
     private const string FmSamplesType = "FVOC";
 
     private readonly object _lock = new();
@@ -388,19 +385,31 @@ internal sealed class SdlSoundDevice(ISoundResources resources, IPcmOutput pcm, 
     }
 
     /// <inheritdoc />
-    public int LoadDefaultMusic()
+    // the original's order: the held sequence is released before the read (differential sound-v1)
+    public int LoadDefaultMusic() => DefaultMusic.Load(this);
+
+    bool IMusicSlot.HoldsMusic
     {
-        var bytes = resources.Read(DefaultMusicType, DefaultMusicId)
-            ?? throw new SoundFatalException(FatalDefaultMusic, "The default music sequence is missing.");
-        lock (_lock)
+        get
         {
-            if (_lastMusic >= 0)
+            lock (_lock)
             {
-                ReleaseRetired(_lastMusic);
+                return _lastMusic >= 0;
             }
         }
-        return Create(bytes);
     }
+
+    void IMusicSlot.ReleaseMusic()
+    {
+        lock (_lock)
+        {
+            ReleaseRetired(_lastMusic);
+        }
+    }
+
+    byte[]? IMusicSlot.ReadMusic(string type, int id) => resources.Read(type, id);
+
+    int IMusicSlot.CreateMusic(byte[] bytes) => Create(bytes);
 
     private int Create(byte[] bytes)
     {

@@ -202,7 +202,10 @@ public sealed class PartyLevelUp(GameWorld world, CharacterRules rules, Creation
     public void ForceLevels()
     {
         _world.EndDialogs();
-        Advance(true);
+        (AdvanceAnswer ?? Advance)(true);
     }
+
+    // the advance ForceLevels makes, answered at the boundary by the generated-input differential (contracts/differential/callbacks-v1); null: Advance
+    internal Action<bool>? AdvanceAnswer { get; set; }
 
 }

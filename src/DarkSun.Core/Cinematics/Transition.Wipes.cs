@@ -10,18 +10,16 @@ public sealed partial class Transition
     /// </summary>
     /// <param name="direction">the corner slide, 2 to 5 (other codes copy the whole rectangle)</param>
     // orig: sub_96B1F exe 0x8FC2F asm (checked against the disassembly); tests: TransitionTests
-    // C: with an edge of the previous rectangle unset (-1) nothing is copied and the previous rectangle is kept; with only its bottom unset the whole
-    // current rectangle is copied (a slide that has not started); a code outside 2 to 5 with a complete previous rectangle returns without copying
+    // C: with any edge of the previous rectangle unset (-1) the whole current rectangle is copied (a slide that has not started): the tests of the left,
+    // right and top edges jump to the same place as the bottom's (overlay 202 offset 0x2E6F, the swap before the copy); a code outside 2 to 5 with a
+    // complete previous rectangle returns without copying
+    // (differential cine-v1-1 found the port returning at an unset left, right or top edge)
     public void UpdateWipeRectangle(byte direction)
     {
         var current = _state.Current;
         var previous = _state.Previous;
         var rect = current;
-        if (previous.Left == ScreenRect.Unset || previous.Right == ScreenRect.Unset || previous.Top == ScreenRect.Unset)
-        {
-            return;
-        }
-        if (previous.Bottom != ScreenRect.Unset)
+        if (!previous.IsUnset)
         {
             switch (direction)
             {

@@ -266,12 +266,13 @@ public sealed class ScriptRollTests
     public void AMasterScriptThatEndsOnAnUnimplementedOpcodeFailsTheStart()
     {
         var (machine, boot, _) = Boot([0x16, 0x00, 7, 0x87, 5, 0x26]);
-        Assert.Equal(ScriptBoot.Closed, boot.Initialize(200, 10000));
-        Assert.Equal((-1, null), (boot.Gate, boot.Triggers));
+        // the original shuts the machine down (exe 0x5302F): the gate is 0 again and 0 is answered (differential script-input-v1)
+        Assert.Equal(ScriptBoot.Stopped, boot.Initialize(200, 10000));
+        Assert.Equal((0, null), (boot.Gate, boot.Triggers));
         Assert.Equal((-1, 7), (machine.InScript, machine.Variables.GlobalWords[5]));
         // the gate is not above 0, so the next call starts again (the global storage is cleared and the script writes its word again)
         machine.Variables.GlobalWords[5] = 0;
-        Assert.Equal(ScriptBoot.Closed, boot.Initialize(200, 10000));
+        Assert.Equal(ScriptBoot.Stopped, boot.Initialize(200, 10000));
         Assert.Equal(7, machine.Variables.GlobalWords[5]);
     }
 }

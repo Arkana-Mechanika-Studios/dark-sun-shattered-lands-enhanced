@@ -95,7 +95,7 @@ public sealed partial class TextEngine
                 FormatColour(arguments);
                 break;
             case 'P':
-                FormatWrapped();
+                FormatWrappedText();
                 break;
         }
     }
@@ -189,6 +189,7 @@ public sealed partial class TextEngine
         context.Font = context.Font!.Remap((byte)from, (byte)to);
     }
 
-    // orig: %P handler sub_1FAC2 exe 0x14EC2 asm: the wrapped text from the first line (the argument pushed is 0)
-    private void FormatWrapped() => DrawWrappedText(0);
+    /// <summary>The %P directive: the active context's source text drawn word-wrapped from its first line.</summary>
+    // orig: %P handler sub_1FAC2 exe 0x14EC2 asm: the wrapped text from the first line (the argument pushed is 0); differential present-v1-2
+    public void FormatWrappedText() => DrawWrappedText(0);
 }

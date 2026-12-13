@@ -463,14 +463,8 @@ internal sealed class SdlMovieHost : IMovieHost
     public void DisableColorCycle(int slot) => _cycles.Disable(slot);
 
     /// <inheritdoc />
-    // orig: sub_333C7 exe 0x287C7 (vga_stop_cycle for every slot)
-    public void StopColorCycles()
-    {
-        for (var slot = 0; slot < PaletteCycles.SlotCount; slot++)
-        {
-            _cycles.Stop(slot);
-        }
-    }
+    // orig: sub_333C7 exe 0x287C7 (PaletteCycles.StopAll): the running bit of every slot cleared, the slots stay defined (differential cine-v1-3)
+    public void StopColorCycles() => _cycles.StopAll();
 
     /// <inheritdoc />
     // orig: vga_color_cycle_pump exe 0x287FC
@@ -518,7 +512,7 @@ internal sealed class SdlMovieHost : IMovieHost
     // orig: gfx_draw_bitmap_checked sub_2D220 exe 0x22620 (SurfaceCanvases.DrawChecked): nothing is drawn for a frame that is not there or has no rows
     public void DrawBitmap(int surface, int x, int y, int flags, byte[] bitmap, int frame)
     {
-        _stack.Canvases.DrawChecked((short)surface, x, y, SdlMovieVideo.Frame(bitmap, frame));
+        _stack.Canvases.DrawChecked((short)surface, x, y, BitmapContainer.Frame(bitmap, frame));
         Trace?.Invoke(new MovieOperation("bitmap", frame, surface, x, y, null));
         if (surface == VideoPages.Visible)
         {

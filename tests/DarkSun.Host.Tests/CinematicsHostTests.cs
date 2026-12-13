@@ -199,7 +199,8 @@ public sealed class CinematicsHostTests(ITestOutputHelper output)
         rig.Dac.Write(3, 10, 20, 30);
         var palette = Hash(rig.Dac.Colors);
         Assert.True(rig.Scenes.EnterMode(1));
-        Assert.Equal(0, rig.Cycles[0].Flags);
+        // the stop (sub_333C7) clears only the running bit: the slot stays defined (differential cine-v1-3)
+        Assert.Equal(PaletteCycles.Defined, rig.Cycles[0].Flags);
         rig.Dac.Write(3, 1, 1, 1);
         rig.Scenes.LeaveMode(1);
         Assert.Equal(PaletteCycles.Running | PaletteCycles.Defined, rig.Cycles[0].Flags);

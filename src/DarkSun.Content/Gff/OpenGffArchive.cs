@@ -64,7 +64,8 @@ public sealed class OpenGffArchive
     /// <param name="directory">the directory buffer: the directory first, then the spare room</param>
     /// <param name="capacity">the spare bytes after the directory</param>
     /// <param name="flags">the flags word at +6</param>
-    public OpenGffArchive(Stream file, GffHeader header, byte[] directory, int capacity, ushort flags = Writable)
+    /// <param name="dirty">whether the directory or the header already differs from the file (the dirty word +0x2C)</param>
+    public OpenGffArchive(Stream file, GffHeader header, byte[] directory, int capacity, ushort flags = Writable, bool dirty = false)
     {
         ArgumentNullException.ThrowIfNull(file);
         ArgumentNullException.ThrowIfNull(directory);
@@ -77,6 +78,7 @@ public sealed class OpenGffArchive
         DirectoryBuffer = directory;
         Capacity = capacity;
         Flags = flags;
+        Dirty = dirty;
     }
 
     /// <summary>The header as it stands in memory.</summary>

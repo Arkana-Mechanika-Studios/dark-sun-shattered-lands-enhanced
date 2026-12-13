@@ -37,12 +37,13 @@ public sealed class StringDialogCallbackTests
     [InlineData(0x011B)]
     [InlineData(0x1C0D)]
     [InlineData(0x3920)]
-    public void EscapeEnterAndSpaceAcceptTheLine(int key)
+    public void EscapeEnterAndSpaceAcceptTheLineAndDrawNothing(int key)
     {
+        // the accept jumps to the routine's own return (link 0BBE), past the redraw tail (differential callbacks-v1)
         var (callback, w, _, log) = Make();
         Assert.Equal(0, callback.Handle(GuiMessage.KeyPressed(key)));
         Assert.True(w.World.StringReady);
-        Assert.Equal(Redraws, log);
+        Assert.Empty(log);
     }
 
     [Fact]
@@ -64,12 +65,12 @@ public sealed class StringDialogCallbackTests
     }
 
     [Fact]
-    public void APressOfTheEditControlAcceptsTheLine()
+    public void APressOfTheEditControlAcceptsTheLineAndDrawsNothing()
     {
         var (callback, w, _, log) = Make();
         Assert.Equal(0, callback.Handle(GuiMessage.ControlPressed(StringDialogCallback.EditControl)));
         Assert.True(w.World.StringReady);
-        Assert.Equal(Redraws, log);
+        Assert.Empty(log);
     }
 
     [Fact]
@@ -99,11 +100,13 @@ public sealed class StringDialogCallbackTests
     }
 
     [Fact]
-    public void AnyOtherMessageOnlyRedraws()
+    public void AnyOtherEventDoesNothing()
     {
+        // any event but 2 and 6 jumps to the routine's own return (differential callbacks-v1)
         var (callback, w, _, log) = Make();
         Assert.Equal(0, callback.Handle(GuiMessage.Of(GuiEvent.Close)));
+        Assert.Equal(0, callback.Handle(GuiMessage.Of(GuiEvent.Idle)));
         Assert.False(w.World.StringReady);
-        Assert.Equal(Redraws, log);
+        Assert.Empty(log);
     }
 }

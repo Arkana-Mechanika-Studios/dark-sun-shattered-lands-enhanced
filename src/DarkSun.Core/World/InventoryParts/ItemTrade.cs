@@ -15,6 +15,10 @@ public delegate int CreateObject(int template, int handle, int x, int y, int z, 
 // orig: gpldisk_ictrl_check sub_71570, as RdffInstantiator.Instantiate
 public delegate int InstantiateRecords(int handle, int resource, int priority);
 
+/// <summary>The steps of <see cref="ItemTrade.ActAt"/> (each the original's call: gpldisk_ictrl_check, sub_7C0D5, gmap_test_flag40, sub_7C458, sub_13D0F, sub_7C940).</summary>
+public sealed record ActAtSteps(Func<int, int> Instantiate, Action<int> PickUp, Func<int, int, int> TileBlocked, Action<int, int> Drop, Func<int, int, int, bool> UseWith,
+    Action<int, int, int> Dispatch);
+
 /// <summary>
 /// The held item's hand-over (overlay 177): dropping it into the view, giving it to a party member, an actor taking an item from another it
 /// greets, picking an item up from the map, the dispatch of a click with the item in hand, and the item template of an object handle.
@@ -358,37 +362,51 @@ public sealed class ItemTrade(GameWorld world)
     public bool ActAt(int handle, int x, int y)
     {
         // orig: sub_7BF4B exe 0x7359B
+        var steps = Steps;
         if (handle != -1 && World.Objects.Entry(handle).Kind == ObjectKind.None)
         {
-            EnsureInstantiated(handle);
+            steps.Instantiate(handle);
         }
         if (!HasHeldItem)
         {
             if (handle != -1)
             {
-                PickUp(handle);
+                steps.PickUp(handle);
             }
             return HasHeldItem;
         }
         if (handle == -1)
         {
-            if (RegionGrid.GetFlag40(World.Map, x / RegionGrid.TileSize, y / RegionGrid.TileSize) == 0)
+            if (steps.TileBlocked(x / RegionGrid.TileSize, y / RegionGrid.TileSize) == 0)
             {
-                DropHeld(x, y, true);
+                steps.Drop(x, y);
             }
             return HasHeldItem;
         }
-        if (World.ItemUse.Services.UseWith(World.Registers.SelectedActor, State.HeldOwner, handle))
+        if (steps.UseWith(World.Registers.SelectedActor, State.HeldOwner, handle))
         {
             return HasHeldItem;
         }
         var (kind, index) = World.Objects.Entry(handle);
         if (kind == ObjectKind.Combatant || kind == ObjectKind.Item && CarriedTemplate(index))
         {
-            Dispatch(x, y, handle);
+            steps.Dispatch(x, y, handle);
         }
         return HasHeldItem;
     }
+
+    /// <summary>
+    /// The steps <see cref="ActAt"/> takes: the instantiation of an object of no catalog kind, the pick-up, the tile's flag 0x40, the drop, the use-with script and the
+    /// trade. By default they are this class's own and the world's; a differential check replaces them with doubles that record the calls.
+    /// </summary>
+    public ActAtSteps Steps
+    {
+        get => _steps ??= new ActAtSteps(handle => EnsureInstantiated(handle), PickUp, (x, y) => RegionGrid.GetFlag40(World.Map, x, y), (x, y) => DropHeld(x, y, true),
+            (actor, owner, target) => World.ItemUse.Services.UseWith(actor, owner, target), Dispatch);
+        set => _steps = value;
+    }
+
+    private ActAtSteps? _steps;
 
     // an item record with a template (word +10 below 9999, as the record index 9999 is not an item) whose class byte has no bit 0x20
     private bool CarriedTemplate(int index)

@@ -100,6 +100,32 @@ public sealed class HudText(GameWorld world)
         window.Controls.GetRectangle(control, out var rectangle);
         DrawCaption(window, line, rectangle.Left + CaptionOffset, rectangle.Top, CaptionForeground, CaptionShade, CaptionFill, DescriptionWidth);
         DescriptionWidth = (short)window.TextWidth(line);
+        (DescriptionWindow, _descriptionControl, _descriptionLine) = (window, control, line);
+    }
+
+    /// <summary>The window the description line was last drawn in, or null before the first; <see cref="RedrawDescription"/> draws the line there again.</summary>
+    public IWindowCanvas? DescriptionWindow { get; private set; }
+
+    private int _descriptionControl;
+    private string _descriptionLine = string.Empty;
+
+    /// <summary>
+    /// Draws the last description line again in its window, without showing it or changing the state of the line: the host's frame, which draws the windows again on a cleared
+    /// page, calls it after the window, so that the line stays as the original's video page kept it. Nothing is drawn while the line is cleared (<see cref="DescriptionIsDefault"/>).
+    /// </summary>
+    // DIVERGENCE: the original draws the line once on the video page, where it stays until something draws over it; the host composes every frame from the world and the windows
+    // (GuiInterface.Draw), which would leave the line blank (GitHub issue #8: the command bar's button names and the USE screen's help)
+    public void RedrawDescription()
+    {
+        if (DescriptionWindow is not { } window || _descriptionLine.Length == 0 || DescriptionIsDefault)
+        {
+            return;
+        }
+        window.Controls.GetRectangle(_descriptionControl, out var rectangle);
+        var centerX = rectangle.Left + CaptionOffset;
+        var textWidth = window.TextWidth(_descriptionLine);
+        window.FillRectangle(centerX - textWidth / 2, rectangle.Top + 1, centerX + textWidth / 2, rectangle.Top + 8, CaptionFill);
+        window.FormatText(centerX - textWidth / 2, rectangle.Top, Data.Text(CaptionFormat), 0, 0xFF, 0xFE, CaptionForeground, 0x14, CaptionShade, _descriptionLine);
     }
 
     /// <summary>Sets the header control to a name in capitals, 20 characters at most.</summary>

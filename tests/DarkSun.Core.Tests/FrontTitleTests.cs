@@ -177,6 +177,22 @@ public sealed class FrontTitleTests
         Assert.Equal(0, over.Callback(GuiMessage.ControlPressed(7)));
     }
 
+    [Fact]
+    public void GameOverCallbackFlushesTheInputAndItsCleanupRefreshes()
+    {
+        // sub_863C9: any message that does not close empties the input queue (sub_29325); sub_863F9 ends with the display refresh (sub_39A8E) (differential callbacks-v1)
+        var flushes = 0;
+        var host = new Scripted(() => GuiMessage.CloseRequest());
+        var over = new GameOver(World()) { Host = host, FlushInput = () => flushes++ };
+        Assert.Equal(0, over.Callback(GuiMessage.ControlPressed(7)));
+        Assert.Equal(0, over.Callback(GuiMessage.Of(GuiEvent.Idle)));
+        Assert.Equal(2, flushes);
+        Assert.Equal(0, host.Presents);
+        Assert.Equal(-1, over.Callback(GuiMessage.CloseRequest()));
+        Assert.Equal(2, flushes);
+        Assert.Equal(1, host.Presents);
+    }
+
     private sealed class Scripted(Func<GuiMessage> next) : IGameOverHost, IGuiMessageSource
     {
         public GuiControls OpenWindow() => new([new GuiControlRecord("BUTN", GameOver.Button, 0, 0, 319, 199)]);
@@ -189,8 +205,8 @@ public sealed class FrontTitleTests
         {
         }
 
-        public void Present()
-        {
-        }
+        public int Presents { get; private set; }
+
+        public void Present() => Presents++;
     }
 }

@@ -76,6 +76,7 @@ internal sealed record PlaythroughRequest(EventRequest Start, string Observation
         ["combat_command_at"] = (0x1DB1F, 2),
         // The recorded sessions' interface services (service_extension cr12-native-interface-services.v1)
         ["ui_click"] = (0x3525A, 1),
+        ["ui_right_click"] = (0x3525A, 1),
         ["world_click"] = (0x3525A, 2),
         // Recorded-session playthrough: a right click in the world (the mouse producer's masks 1, 8, 16), the input mode's step (walk, attack, look...)
         ["world_right_click"] = (0x3525A, 2),

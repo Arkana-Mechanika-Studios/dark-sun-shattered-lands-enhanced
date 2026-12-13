@@ -533,7 +533,7 @@ public sealed class GuiCharacterScreens
     // sub_91B15: a click on one of the statistics screen's three item controls
     private int StatisticsItem(GuiMessage message)
     {
-        _world.Screens.StatisticsItem(message.ControlId, message[2]);
+        _world.Screens.StatisticsItem(message.ControlId, message[2], Window?.Controls);
         return 0;
     }
 

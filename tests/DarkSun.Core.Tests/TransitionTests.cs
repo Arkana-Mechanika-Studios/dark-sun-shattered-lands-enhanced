@@ -219,13 +219,17 @@ public sealed class TransitionTests
     [InlineData(-1, 15, 290, 170)]
     [InlineData(5, -1, 290, 170)]
     [InlineData(5, 15, -1, 170)]
-    public void AWipeStepWithAnUnsetPreviousEdgeCopiesNothingAndKeepsThePreviousRectangle(int left, int top, int right, int bottom)
+    // the original's tests of these three edges jump to the swap before the copy, as an unset bottom does (differential cine-v1-1)
+    public void AWipeStepWithAnUnsetPreviousEdgeCopiesTheWholeCurrentRectangleSwappedForTheUpwardSlides(int left, int top, int right, int bottom)
     {
-        var previous = R(left, top, right, bottom);
-        var (state, video, transition) = Wipe(R(10, 20, 300, 180), previous);
+        var (state, video, transition) = Wipe(R(10, 20, 300, 180), R(left, top, right, bottom));
         transition.UpdateWipeRectangle(4);
-        Assert.Empty(video.Log);
-        Assert.Equal(previous, state.Previous);
+        Assert.Equal([(0, 1, (ScreenRect?)R(10, 20, 300, 180))], video.Copies);
+        Assert.Equal(R(10, 20, 300, 180), state.Previous);
+        state.Previous = R(left, top, right, bottom);
+        video.Copies.Clear();
+        transition.UpdateWipeRectangle(2);
+        Assert.Equal([(0, 1, (ScreenRect?)R(10, 180, 300, 20))], video.Copies);
     }
 
     [Fact]

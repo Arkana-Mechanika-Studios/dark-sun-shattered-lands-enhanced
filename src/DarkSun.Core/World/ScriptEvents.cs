@@ -165,7 +165,7 @@ public sealed class ScriptEvents(ScriptMachine machine, GameWorld world, LineObs
             return false;
         }
         Name(actor, actor, actor);
-        return Run(world.Triggers.MatchTileFrom(head, x, y, priority));
+        return RunTile(head, x, y, priority);
     }
 
     /// <summary>The box dispatcher: the same prologue as the tile dispatcher, then the first box node that contains the tile.</summary>
@@ -179,6 +179,11 @@ public sealed class ScriptEvents(ScriptMachine machine, GameWorld world, LineObs
         Name(actor, actor, actor);
         return RunBox(head, x, y, priority);
     }
+
+    /// <summary>The tile matcher and runner: the first tile node from the head at the tile with enough priority runs its script; true when one ran.</summary>
+    // the whole of sub_13EB9 exe 0x92B9 (TriggerTable.MatchTileFrom carries its orig citation): the match, then vm_run_gpl(chunk, entry, 1); its inputs are the
+    // event cells 377B:0003 / DS:427A / 377B:0001 (checked against the original: differential world-hooks-v1)
+    internal bool RunTile(int head, short x, short y, short priority) => Run(world.Triggers.MatchTileFrom(head, x, y, priority));
 
     /// <summary>The box matcher and runner: the first box node from the head that contains the tile with enough priority runs its script; true when one ran.</summary>
     // the whole of sub_14000 (TriggerTable.MatchBoxFrom carries its orig citation): the match, then vm_run_gpl(chunk, entry, 1); its inputs are the event cells 377B:0003 / DS:427A / 377B:0001

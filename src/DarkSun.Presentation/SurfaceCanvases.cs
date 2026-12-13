@@ -129,15 +129,19 @@ public sealed class SurfaceCanvases(GraphicsSurfaces surfaces) : ISurfaceCopy
     /// <param name="mirrored">whether the picture is drawn mirrored (the actor sprites of a record with the mirror flag; sub_30A0C passes it to the blit)</param>
     // orig: gfx_draw_bitmap_checked sub_2D220 exe 0x22620 matched (surface, x, y, flags 0, bitmap, frame): the surface check (sub_2D19A) only sets a flag that nothing reads, so the picture is
     // drawn whether or not the surface passes it; with no bitmap or a frame of no rows nothing is drawn; the blit itself is sub_1FF2A exe 0x1532A (Bitmap.Frame / IndexedCanvas.Draw)
-    // DIVERGENCE: the original clips to the surface's own rectangle; here the picture is clipped to the root canvas only (the callers draw on root pages or self-sized sub-surfaces). A negative handle reads whatever lies before the surface tables in the original
+    // C: the blit clips the rows and columns to the surface's own rectangle (its edges in the root's coordinates, signed compares), so a picture drawn on a sub-surface stays inside it
+    // (differential cine-v1-3: the scene scrolls draw a whole picture at the corner of a window)
+    // DIVERGENCE: a negative handle reads whatever lies before the surface tables in the original
     public void DrawChecked(short surface, int x, int y, IndexedImage? image, bool mirrored = false)
     {
         if (surface < 0 || image is null || image.Height <= 0)
         {
             return;
         }
-        var root = surfaces.Root((ushort)surface);
-        Canvas((ushort)surface).Draw(image, x - surfaces.Left(root), y - surfaces.Top(root), mirrored);
+        var handle = (ushort)surface;
+        var root = surfaces.Root(handle);
+        var (left, top) = (surfaces.Left(root), surfaces.Top(root));
+        Canvas(handle).Draw(image, x - left, y - top, mirrored, surfaces.Left(handle) - left, surfaces.Top(handle) - top, surfaces.Right(handle) - left, surfaces.Bottom(handle) - top);
     }
 
     // orig: sub_2D19A exe 0x2259A matched (gfx_surface_bounds_valid): left and right within 0..319 and in order, top and bottom within 0..199 and in order

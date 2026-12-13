@@ -58,10 +58,17 @@ public sealed class CombatStart(GameWorld world)
                     facing = 0;
                 }
                 var cache = animations.Cache ?? throw new ScriptUnsupportedException("The animation cache is not attached to the actor animations.");
-                var selector = cache.Selector(actors.Animation(member), IdleEntry[facing]);
-                if (actors.Command(member) != selector)
+                // C: the selector is read at slot * 72 in 16-bit offset arithmetic. While the scene is suspended (the command bar's followers button)
+                // the resources are off, so the materialize above does nothing and the slot stays deferred (negative): the original then reads the
+                // words before the table, and the command it may pass to sub_30290 is refused there because the animation is still deferred. Nothing
+                // changes, so the read is skipped (GitHub issue #8: the port failed on the slot outside the table).
+                if (actors.Animation(member) >= 0)
                 {
-                    animations.SetCommand(member, (byte)selector);
+                    var selector = cache.Selector(actors.Animation(member), IdleEntry[facing]);
+                    if (actors.Command(member) != selector)
+                    {
+                        animations.SetCommand(member, (byte)selector);
+                    }
                 }
                 actors.SetFlags(member, (byte)(actors.Flags(member) | ActorFlags.Pending));
                 changed = true;

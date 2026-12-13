@@ -25,6 +25,8 @@ internal sealed class SdlCr12Services(SdlPlaythroughRig rig)
     private const ushort Moved = 1;
     private const ushort Pressed = 2;
     private const ushort Released = 4;
+    private const ushort RightPressed = 8;
+    private const ushort RightReleased = 16;
     private const ushort IdleKind = 3;
     private const int PickerPress = 0x20;   // the action word of a picker button's press (the recorder's native-picker-button words)
     // the description window (sub_936D6 exe 0x8C5F6 keeps it in DS:40DF only, never in DS:11A4: native sweeps/windows/cr16-wind15503-w4, active_window absent)
@@ -138,6 +140,10 @@ internal sealed class SdlCr12Services(SdlPlaythroughRig rig)
                 return true;
             case "ui_click":
                 Click(a[0]);
+                return true;
+            case "ui_right_click":
+                // the move, the right press and the right release at the control's centre (cr12_interfaces: masks 1, 8, 16)
+                Click(a[0], RightPressed, RightReleased);
                 return true;
             case "ui_key":
                 // orig: the keyboard producer's record (type 1, ten bytes: the BIOS key word) appended to the input queue (exe 0x3525A), polled and dispatched; here the SDL window's
@@ -273,10 +279,16 @@ internal sealed class SdlCr12Services(SdlPlaythroughRig rig)
 
     // orig: cr12_interfaces.py enqueue_click: find_control in the live active window (exe 0x2ABAE), the centre of the rectangle in the window's origin, the move, press and release
     // records appended to the input queue (exe 0x3525A); then up to sixteen polls (exe 0x2B075) each followed by the dispatch (exe 0x2AE17) unless the record was an idle one
-    private void Click(int control)
+    private void Click(int control, ushort press = Pressed, ushort release = Released)
     {
         var stack = rig.Gui.Stack;
         var window = stack.Windows.Active ?? throw new ScriptUnsupportedException("UI click needs the live active window");
+        // the recorder clicks in the main active window DS:11A4, which an item's details window (a child) does not replace: a control the active window
+        // lacks is looked up in the open windows from the last opened down (the inventory beneath the details)
+        if (window.Controls.All.All(c => c.Id != control) && Enumerable.Reverse(stack.Windows.Windows).FirstOrDefault(w => w.Controls.All.Any(c => c.Id == control)) is { } beneath)
+        {
+            window = beneath;
+        }
         var record = window.Controls.All.FirstOrDefault(c => c.Id == control) ?? throw new ScriptUnsupportedException($"control {control} is not in the active window (its controls: {string.Join(", ", window.Controls.All.Select(c => c.Id))})");
         // orig: cr12_interfaces.control_geometry: a button whose status word (+0x58) holds 2 or 4 (button_set_state 1), or an APFM control without 0x20, is not hittable
         var inactive = record.Tag == GuiControlTag.Apfm ? (record.Status & 0x20) == 0 : (record.Status & 6) != 0;
@@ -285,20 +297,20 @@ internal sealed class SdlCr12Services(SdlPlaythroughRig rig)
         {
             throw new ScriptUnsupportedException($"control {control} is not enabled and hittable");
         }
-        ClickAt(window.X + (rectangle.Left + rectangle.Right + 1) / 2, window.Y + (rectangle.Top + rectangle.Bottom + 1) / 2);
+        ClickAt(window.X + (rectangle.Left + rectangle.Right + 1) / 2, window.Y + (rectangle.Top + rectangle.Bottom + 1) / 2, press, release);
     }
 
-    private void ClickAt(int x, int y)
+    private void ClickAt(int x, int y, ushort press = Pressed, ushort release = Released)
     {
-        Enqueue(x, y);
+        Enqueue(x, y, press, release);
         Drain();
     }
 
     // the move, press and release records of a click at a screen point, appended to the input queue (exe 0x3525A)
-    private void Enqueue(int x, int y)
+    private void Enqueue(int x, int y, ushort press = Pressed, ushort release = Released)
     {
         var stack = rig.Gui.Stack;
-        foreach (var condition in new[] { Moved, Pressed, Released })
+        foreach (var condition in new[] { Moved, press, release })
         {
             var bytes = new byte[SdlInput.MouseRecordSize];
             BinaryPrimitives.WriteUInt16LittleEndian(bytes, MouseKind);

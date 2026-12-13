@@ -16,7 +16,7 @@ public sealed partial class PowerEngine
     // orig: sub_81DBE exe 0x799CE (count, template, receiver, giver 9999, slot): sub_744B1 (Give with a slot) then, on 0, sub_5FCAE's text
     // [WeaponInHand]
     // C: Give with no giver makes items for the first object the receiver selector names, in the slot (3 here)
-    private bool CreateItemInSlot(int count, int template, int receiver, int slot)
+    internal bool CreateItemInSlot(int count, int template, int receiver, int slot)
     {
         var objects = World.Objects;
         var cursor = 0;

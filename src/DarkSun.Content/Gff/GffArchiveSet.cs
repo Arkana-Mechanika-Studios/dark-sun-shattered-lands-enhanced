@@ -219,6 +219,15 @@ public sealed class GffArchiveSet
         return error == 0 ? 0 : Fail(error);
     }
 
+    /// <summary>Writes an archive back to its file when it is dirty (the header, then the directory, then a commit) and clears its dirty mark.</summary>
+    /// <returns>0; -1 with <see cref="LastError"/> 21 when a seek, a write or the commit fails (the archive then stays dirty)</returns>
+    // orig: gff_flush sub_33ED5 exe 0x292D5 matched (the unpublished byte-exact C reconstruction)
+    public int Flush(OpenGffArchive archive)
+    {
+        ArgumentNullException.ThrowIfNull(archive);
+        return archive.Flush() ? 0 : Fail(ErrorWrite);
+    }
+
     private int Fail(int error)
     {
         LastError = error;

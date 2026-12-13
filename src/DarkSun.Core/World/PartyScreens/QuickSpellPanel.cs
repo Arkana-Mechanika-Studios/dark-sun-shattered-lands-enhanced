@@ -141,7 +141,7 @@ public sealed partial class QuickSpellPanel(GameWorld world)
     {
         var kindAt = spell < FirstPriest ? FirstKindCounters : SecondKindCounters;
         var group = World.CombatAi.Tables.PowerGroup(spell);
-        if (World.ItemUse.MemoryByte(kindAt + Member * RestCache.Stride + group) == 0 || World.SpellScreens.IsOutOfPlay(Member))
+        if (World.ItemUse.MemoryByte(kindAt + Member * RestCache.Stride + group) == 0 || (OutOfPlayAnswer ?? World.SpellScreens.IsOutOfPlay)(Member))
         {
             return false;
         }
@@ -153,7 +153,13 @@ public sealed partial class QuickSpellPanel(GameWorld world)
         // FIX(sub_6088F-psionic-permission-index): the permission is asked for the psionic power itself (the entry less 0x8A), as the window's Open asks it
         fixedMode ? power - FirstPsionic : (ushort)(power + FirstPsionicIcon - FirstPsionic - FirstPsionic);
 
-    private bool PsionicUsable(int power) => World.Psionics.CanStart(Member, power) && MayAct();
+    private bool PsionicUsable(int power) => (CanStartAnswer ?? World.Psionics.CanStart)(Member, power) && MayAct();
+
+    // the out-of-play test and the psionic permission the redraw asks, answered at the boundary by the generated-input differential
+    // (contracts/differential/callbacks-v1); null: SpellScreenRules.IsOutOfPlay and PsionicPermission.CanStart
+    internal Func<int, bool>? OutOfPlayAnswer { get; set; }
+
+    internal Func<int, int, bool>? CanStartAnswer { get; set; }
 
     // the tail the three tests share: the member has not acted this round (37BD:00AF + member), or the world is not in combat (377E:0019)
     private bool MayAct() => World.CombatState.Acted[Member] == 0 || World.Registers.Mode == 0;

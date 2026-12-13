@@ -52,15 +52,18 @@ public sealed class StringDialogCallback(Action accept, IStringDialogWindow wind
     private const int InputMode = 1;
 
     /// <summary>
-    /// Handles a message of the dialog's window. A key of escape, enter or space, or a press of the edit control, accepts the line (the word DS:11B4 is set); a
-    /// press with control 0 is not for the dialog; the control 0x300C and every other message are not an edit, and every other key or control sets the input mode
-    /// and goes on to the text window's handler when it has one. Everything but the control 0 ends with the edit control, the window and the display redrawn.
+    /// Handles a message of the dialog's window. A key of escape, enter or space, or a press of the edit control, accepts the line (the word DS:11B4 is set) and
+    /// returns at once; a press with control 0 is not for the dialog; the control 0x300C sets the input mode; every other key or control sets the input mode and
+    /// goes on to the text window's handler when it has one. Only those last two end with the edit control, the window and the display redrawn; any other event
+    /// does nothing.
     /// </summary>
     /// <param name="message">the GUI message: the event in word 0, the control in word 1 and the BIOS key in word 6</param>
     /// <returns>0</returns>
     // orig: sub_857B7 exe 0x7D717 (message): the event 2 (a control): 0 returns at once; 0x1194 sets DS:11B4 = 1; 0x300C sets the input mode 1 (sub_29D26); any other control
     // sets the mode and, when the dword 3E5F:0004 is not 0, passes the message on; the event 6 (a key): 0x011B, 0x1C0D or 0x3920 sets DS:11B4 = 1, any other sets the mode and
-    // passes the message on; any other event does nothing; the tail is sub_3D874 (the window, 0x1194), sub_364D8 (the window) and sub_284FD (1)
+    // passes the message on; the tail is sub_3D874 (the window, 0x1194), sub_364D8 (the window) and sub_284FD (1)
+    // orig: the accept (L_0025) and any event but 2 and 6 jump to the overlay's link 0BBE, which is the routine's own `xor ax, ax; pop bp; retf` (L_00D7), not a
+    // redraw: only the input-mode paths reach the tail (checked by the generated-input differential, contracts/differential/callbacks-v1)
     // C: the control id and the key word are compared as 16-bit words
     // DIVERGENCE: the window and the text window's handler are IStringDialogWindow's
     public int Handle(GuiMessage message)
@@ -74,7 +77,7 @@ public sealed class StringDialogCallback(Action accept, IStringDialogWindow wind
                         return 0;
                     case EditControl:
                         accept();
-                        break;
+                        return 0;
                     case RedrawControl:
                         window.SetInputMode(InputMode);
                         break;
@@ -87,12 +90,12 @@ public sealed class StringDialogCallback(Action accept, IStringDialogWindow wind
                 if (AcceptKeys.Contains(message.KeyWord))
                 {
                     accept();
+                    return 0;
                 }
-                else
-                {
-                    Edit(message);
-                }
+                Edit(message);
                 break;
+            default:
+                return 0;
         }
         window.RedrawEdit(EditControl);
         window.RedrawWindow();

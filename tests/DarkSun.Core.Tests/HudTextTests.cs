@@ -55,6 +55,43 @@ public sealed class HudTextTests
     }
 
     [Fact]
+    public void TheLastDescriptionIsDrawnAgainWithoutBeingShownOrChangingTheLine()
+    {
+        // GitHub issue #8: the host composes every frame, so the frame draws the line again after its window (GuiInterface.Draw)
+        var (w, canvas) = Strip(Area(0x2C06, 10, 20, 150, 10));
+        var hud = w.World.HudText;
+        hud.DrawDescription(canvas, 0x2C06, "hello world");
+        canvas.Log.Clear();
+        hud.RedrawDescription();
+        Assert.Equal(
+            [
+                "fill 53,21,141,28 21",
+                "format 53,20 %C%C%C%s [0,255,254,27,20,17,HELLO WORLD]",
+            ],
+            canvas.Log);
+        Assert.Same(canvas, hud.DescriptionWindow);
+        Assert.Equal(88, hud.DescriptionWidth);
+        Assert.False(hud.DescriptionIsDefault);
+    }
+
+    [Fact]
+    public void AClearedOrEmptyDescriptionIsNotDrawnAgain()
+    {
+        var (w, canvas) = Strip(Area(0x2C06, 10, 20, 150, 10));
+        var hud = w.World.HudText;
+        hud.RedrawDescription();                                                      // nothing drawn yet
+        hud.DrawDescription(canvas, 0x2C06, "hello world");
+        hud.DescriptionIsDefault = true;                                              // the command bar's ClearHelp cleared the line
+        canvas.Log.Clear();
+        hud.RedrawDescription();
+        Assert.Empty(canvas.Log);
+        hud.DrawDescription(canvas, 0x2C06, string.Empty);
+        canvas.Log.Clear();
+        hud.RedrawDescription();
+        Assert.Empty(canvas.Log);
+    }
+
+    [Fact]
     public void TheCaptionClearsTheBarOfThePreviousWidth()
     {
         var (w, canvas) = Strip(Area(0x2C06, 10, 20, 150, 10));

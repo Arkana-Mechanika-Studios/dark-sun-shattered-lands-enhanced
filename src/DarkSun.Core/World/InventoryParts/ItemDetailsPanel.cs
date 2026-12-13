@@ -224,6 +224,9 @@ public sealed class ItemDetailsPanel(GameWorld world, IItemDetailsHost host)
         }
     }
 
+    // the basic equipment filter DrawUsers asks, answered at the boundary by the generated-input differential (contracts/differential/callbacks-v1); null: BasicFilter
+    internal Func<int, int, int, int>? FilterAnswer { get; set; }
+
     /// <summary>
     /// Lists the party members who can use an item in the details window: the use button is cleared, a header is drawn and then the name of each present
     /// member the basic equipment filter accepts, eight pixels apart; "NO ONE" when none does.
@@ -243,7 +246,7 @@ public sealed class ItemDetailsPanel(GameWorld world, IItemDetailsHost host)
         var users = 0;
         for (var member = 0; member < PartyRoster.Size; member++)
         {
-            if (CombatRecords.Word(Records.Character(member), CombatRecords.CharacterExternalId) == 0 || World.Inventory.BasicFilter(item, 0, member) == 0)
+            if (CombatRecords.Word(Records.Character(member), CombatRecords.CharacterExternalId) == 0 || (FilterAnswer ?? World.Inventory.BasicFilter)(item, 0, member) == 0)
             {
                 continue;
             }

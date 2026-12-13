@@ -21,8 +21,8 @@ public sealed class CombatBackground(GraphicsSurfaces surfaces, ISurfaceCopy cop
     // orig: word DS:2ECA (state_4356_2ECA), made by the first save, freed by the release
     public short Scratch { get; private set; } = None;
 
-    /// <summary>The cached picture of the digits the combat numbers are drawn with (a far pointer at DS:5129); null for none.</summary>
-    // orig: far pointer DS:5129 (mechanic_item_N_512929), loaded by the number drawing (sub_8A13E, not ported yet) and freed by the release
+    /// <summary>The cached picture of the digits the combat numbers are drawn with (a far pointer at DS:2EC6); null for none.</summary>
+    // orig: far pointer DS:2EC6 (mechanic_item_N_512929, the name a hash, not the address), loaded by the number drawing (sub_8A13E, not ported yet) and freed by the release
     // UNCERTAIN: the picture is taken to be a bitmap resource of the GUI (the kind the other callers of the free sub_3FB3C hold); the routines that load it are not ported
     public Bitmap? Numbers { get; set; }
 
@@ -72,8 +72,8 @@ public sealed class CombatBackground(GraphicsSurfaces surfaces, ISurfaceCopy cop
     }
 
     /// <summary>Ends the presentation: the cached digits are freed and the scratch surface is released.</summary>
-    // orig: sub_8A106 exe 0x82666 matched (): DS:5129, if set, becomes the answer of the free sub_3FB3C (0); DS:2ECA, unless -1, is released (sub_2D205) and set to -1
-    // UNVERIFIED: no original case; ported from the matched C
+    // orig: sub_8A106 exe 0x82666 matched (): DS:2EC6, if set, becomes the answer of the free sub_3FB3C (0); DS:2ECA, unless -1, is released (sub_2D205) and set to -1
+    // differential present-v1-1: 64 of 64 equal
     public void Release()
     {
         Numbers = null;

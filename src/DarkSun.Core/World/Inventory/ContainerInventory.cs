@@ -195,7 +195,8 @@ public sealed class ContainerInventory(GameWorld world)
 
     /// <summary>Closes the six-cell inventory.</summary>
     // orig: sub_65E7D exe 0x5BBBD (matched): DS:05E6 = 9999; an open item details window is closed; the graph, the window and the bitmaps are freed;
-    // the scene resumes (sub_27CC9); an item still held is put down (sub_13C77 for the active actor and the held owner)
+    // the scene resumes (sub_27CC9); with an item still held the input mode is set to 3 (sub_28197(3)) and the item is put down (sub_13C77 for the
+    // active actor and the held owner). Native sweeps/screens/cr16-screen-container-close-held-k2: the mode is 3 after the close
     public void Close()
     {
         State.SixCellOwner = ObjectStore.NoObject;
@@ -211,6 +212,7 @@ public sealed class ContainerInventory(GameWorld world)
         World.ResumeScene();
         if (Holding)
         {
+            World.Engine.Input.Set(3);
             World.ItemUse.Services.PutDownHeld(World.CombatInput.ActiveActor, State.HeldOwner);
         }
     }

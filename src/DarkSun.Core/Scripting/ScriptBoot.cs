@@ -9,25 +9,30 @@ namespace DarkSun.Core.Scripting;
 // orig: vm_initialize_and_run_master99 sub_5DAA0 exe 0x52EB0 (named symbolic assembly, the maintainers' notes (not published));
 // the allocator it calls (exe 0x53101) and the gate cells 377C:000B and 377C:0009 are the host's memory and this class's state
 // DIVERGENCE: the allocations (the trigger pool of 13-byte records, the 101 + 400 + 80 + 420 bytes of global storage, the local storage and
-// the arenas) cannot fail here, so the original's failure exits (they free what was allocated and return -1) are not taken; the
-// local storage and arenas are the machine's own. The in-script cell (377C:0009) is set to -1 by the original before the run and is
-// 1 or -1 after it; the machine sets it to 1 itself when a run starts, so only its value after the run is read
+// the arenas) cannot fail here, so the original's allocation failure exits (they free what was allocated and return -1) are not taken;
+// the local storage and arenas are the machine's own. The in-script cell (377C:0009) is set to -1 by the original before the run and is
+// 1 or -1 after it; the machine sets it to 1 itself when a run starts, so only its value after the run is read. A master script that does
+// not end normally shuts the machine down through exe 0x5302F, which frees the storage and leaves the gate 0 (checked against the original:
+// differential script-input-v1)
 public sealed class ScriptBoot(ScriptMachine machine)
 {
     /// <summary>The gate value that lets scripts run.</summary>
     public const int Open = 2;
 
-    /// <summary>The gate value after a failed start.</summary>
+    /// <summary>The gate value while the machine starts.</summary>
     public const int Closed = -1;
+
+    /// <summary>The gate value before the machine starts and after a master script that did not end normally (the next start tries again).</summary>
+    public const int Stopped = 0;
 
     /// <summary>The master script the start runs (MAS 99, entry 0).</summary>
     public const int MasterScript = 99;
 
     /// <summary>
-    /// The gate: 0 before the machine starts, -1 while it starts or after a start failed, 2 once it runs; scripts run only at 2.
+    /// The gate: 0 before the machine starts or after its master script failed, -1 while it starts, 2 once it runs; scripts run only at 2.
     /// </summary>
     // orig: word 377C:000B
-    public int Gate { get; private set; }
+    public int Gate { get; internal set; }
 
     /// <summary>The trigger pool of the last start that made one, every node on the free list.</summary>
     // orig: the pool DS:42CC with the free head 3781:032D = 0 and the link of every node set to the next, the last one to -1
@@ -39,8 +44,8 @@ public sealed class ScriptBoot(ScriptMachine machine)
 
     /// <summary>
     /// Starts the machine unless it already runs: allocates the trigger pool for a number of nodes, clears the global storage, opens the
-    /// gate, runs MAS 99 entry 0 and checks that it ended normally. Returns the gate: 2, or -1 when the master script did not end normally
-    /// (the pool is dropped); a machine that already runs is left alone and its gate returned.
+    /// gate, runs MAS 99 entry 0 and checks that it ended normally. Returns the gate: 2, or 0 when the master script did not end normally
+    /// (the machine is shut down: the pool is dropped and the gate is 0 again); a machine that already runs is left alone and its gate returned.
     /// </summary>
     /// <param name="triggerCapacity">the number of trigger nodes (the main call asks for 200)</param>
     /// <param name="arenaSize">the size of the arenas (the main call asks for 10,000)</param>
@@ -60,7 +65,8 @@ public sealed class ScriptBoot(ScriptMachine machine)
         machine.Run(MasterScript, 0, ScriptMachine.Mas);
         if (machine.InScript != 1)
         {
-            Gate = Closed;
+            // orig: 377C:000B = -1, then exe 0x5302F frees the five allocations, sets 377C:000B = 0 and 377C:0009 = -1
+            Gate = Stopped;
             Triggers = null;
         }
         return Gate;
@@ -68,11 +74,12 @@ public sealed class ScriptBoot(ScriptMachine machine)
 
     /// <summary>The result of the first start, kept for good; 0 before anything asked for the session.</summary>
     // orig: word DS:15E4
-    public short SessionResult { get; private set; }
+    public short SessionResult { get; internal set; }
 
     /// <summary>
     /// The machine's session: the first call starts the machine with 200 trigger nodes and arenas of 10,000 bytes and keeps what the
-    /// start answered; every later call answers the same, even a failed start (-1), without starting again.
+    /// start answered; every later call answers the same without starting again, unless the start failed (it answered 0), when the next call
+    /// starts again.
     /// </summary>
     // orig: sub_73A18 exe 0x6A688 (matched C, overlay 173, far entry 4251:00C0): the word DS:15E4 is tested against 0 and set from
     // sub_5DAA0(0xC8, 0x2710)

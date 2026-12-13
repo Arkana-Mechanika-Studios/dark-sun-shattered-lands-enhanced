@@ -350,7 +350,18 @@ public sealed class CharacterScreens : IInventoryPresentation
         World.TextWait = false;
         RememberedActor = Actor;
         RememberedScreen[Actor & 3] = RememberedScreenKind.Inventory;
-        CloseDetails();
+        // orig: sub_75780 tests the window pointer DS:40DF, not the screen's own flag: the details a cell's right press opened (InventoryCellCallback, through
+        // ItemUse.OpenDetails) close too. Native sweeps/screens/cr16-screen-inventory-containers-k2: no details window after the EXIT
+        if (World.ItemUse.DetailsWindowHeld)
+        {
+            DetailsOpen = false;
+            DetailsItem = -1;
+            Operate(CloseDetailsAnswer ?? World.ItemUse.CloseDetails);
+        }
+        else
+        {
+            CloseDetails();
+        }
         PortraitTargetPending = false;
         // orig: sub_75780 never writes DS:179C: the secondary owner stays as the opener left it (the regional replay's trade-close keeps 47)
         State.CellMapPresent = false;
@@ -746,11 +757,17 @@ public sealed class CharacterScreens : IInventoryPresentation
     /// "no missile weapon" for the first line and "no weapon in hand" for the others when the line is empty), leaving it clears the description, and a click
     /// opens the weapon's details.
     /// </summary>
+    /// <param name="control">The control.</param>
+    /// <param name="action">The pointer action.</param>
+    /// <param name="statistics">The statistics window's controls, whose rectangle of the line places the details window; none places it at (0, 0).</param>
     // orig: sub_91B15 exe 0x8A8D5: the line is control - 0x2BCF (0..2, else nothing); word 2 of 2 (the pointer enters) gives sub_7914D(the main window, 0x2C06,
-    // the name record D_9CE6[line] of the name pool, or DS:33AA for line 0 and DS:3398 for the others when it is -1); 4 (it leaves) the empty text; 32 / 128
-    // closes any open details (sub_92316) and opens the details of D_9CEC[line] (sub_91FC0) when it is not -1
+    // the name record D_9CE6[line] of the name pool, or DS:33AA for line 0 and DS:3398 for the others when it is -1); 4 (it leaves) the text DS:32A3; 32 / 128
+    // reads the line's rectangle in the statistics window 40DE:0000 (sub_3B0F1), holds the display (DS:0BB8), closes any open details (sub_92316) and opens
+    // the details of D_9CEC[line] (sub_91FC0: the item, the rectangle's left and top, 1) when it is not -1, then the display exchange sub_284FD(1)
+    // (checked by the generated-input differential, contracts/differential/callbacks-v1; it found the details opened at (0, 0) and the leave text taken as empty)
     // The hover part was missing until 2026-11-21 (the source map said the host shows it; no host did)
-    public ScreenResult StatisticsItem(int control, int action)
+    // DIVERGENCE: the display hold and exchange are the host's (GuiInteraction); the screen guard stands for the callback being the statistics window's only
+    public ScreenResult StatisticsItem(int control, int action, GuiControls? statistics = null)
     {
         var index = control - FirstItemControl;
         if (Open != CharacterScreen.Statistics || index is < 0 or >= ItemControls)
@@ -759,13 +776,15 @@ public sealed class CharacterScreens : IInventoryPresentation
         }
         if (action is GuiPointerAction.Enter or GuiPointerAction.Leave)
         {
-            World.Inventory.Presentation.Message(action == GuiPointerAction.Enter ? StatisticsLineText(index) : string.Empty);
+            World.Inventory.Presentation.Message(action == GuiPointerAction.Enter ? StatisticsLineText(index) : InterfaceData.Text(StatisticsLeaveText));
             return ScreenResult.Ignored;
         }
         if (action is not (LeftClick or RightClick))
         {
             return ScreenResult.Ignored;
         }
+        var corner = default(GuiRectangle);
+        statistics?.GetRectangle(control, out corner);
         CloseDetails();
         if (StatisticsItems[index] == -1)
         {
@@ -773,8 +792,16 @@ public sealed class CharacterScreens : IInventoryPresentation
         }
         DetailsOpen = true;
         DetailsItem = StatisticsItems[index];
-        return Operate(() => World.ItemUse.OpenDetails(StatisticsItems[index], 0, 0, 1));
+        return Operate(() => (OpenDetailsAnswer ?? World.ItemUse.OpenDetails)(StatisticsItems[index], corner.Left, corner.Top, 1));
     }
+
+    // the details' close and open StatisticsItem makes, answered at the boundary by the generated-input differential (contracts/differential/callbacks-v1);
+    // null: ItemUse.CloseDetails and ItemUse.OpenDetails
+    internal Action? CloseDetailsAnswer { get; set; }
+
+    internal Action<int, int, int, int>? OpenDetailsAnswer { get; set; }
+
+    private PartsData InterfaceData => World.InterfaceData ?? throw new InvalidOperationException("The interface data is not loaded (LoadExecutableTables).");
 
     // the description of a statistics weapon line: the name the line drawer stored for it (StatisticsHover.Texts, a record of the name pool), or the
     // original's text for an empty line (DS:33AA for the missile line 0, DS:3398 for the hand lines)
@@ -785,10 +812,11 @@ public sealed class CharacterScreens : IInventoryPresentation
         {
             return GameText.CString(new CombatRecords(World.Objects).Name(name));
         }
-        var data = World.InterfaceData ?? throw new InvalidOperationException("The interface data is not loaded (LoadExecutableTables).");
-        return data.Text(line == 0 ? NoMissileWeaponText : NoWeaponInHandText);
+        return InterfaceData.Text(line == 0 ? NoMissileWeaponText : NoWeaponInHandText);
     }
 
+    // the text the description line shows when the pointer leaves a weapon line (DS:32A3)
+    private const int StatisticsLeaveText = 0x32A3;
     private const int NoMissileWeaponText = 0x33AA;
     private const int NoWeaponInHandText = 0x3398;
 
@@ -834,6 +862,6 @@ public sealed class CharacterScreens : IInventoryPresentation
         }
         DetailsOpen = false;
         DetailsItem = -1;
-        Operate(World.ItemUse.CloseDetails);
+        Operate(CloseDetailsAnswer ?? World.ItemUse.CloseDetails);
     }
 }

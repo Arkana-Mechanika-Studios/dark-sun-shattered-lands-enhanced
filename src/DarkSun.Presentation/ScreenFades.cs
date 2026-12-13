@@ -42,7 +42,7 @@ public sealed class ScreenFades(GraphicsSurfaces surfaces, SurfaceCanvases canva
     // and step count, the largest is the number of passes; each pass adds the distance to a counter that starts at half the largest and, when the counter passes the
     // largest, subtracts it and moves the component one step; then one retrace wait and every used colour is written
     // C: components are the DAC's six bits; a pass count of 0 (every colour already at the target) writes nothing at all
-    // UNVERIFIED: no original case; ported from the symbolic assembly.
+    // differential present-v1-2: 128 of 128 equal (the palette and the log of DAC writes; sub-surfaces at a column that is a multiple of four)
     public void FadeToColour(short surface, ushort colour)
     {
         var target = palette.Read((byte)colour);
@@ -66,7 +66,7 @@ public sealed class ScreenFades(GraphicsSurfaces surfaces, SurfaceCanvases canva
     // SurfacePainter.GetPixel) is read from the palette; the used colours of the source are collected (none: return before anything is copied); one retrace wait; each
     // colour's components are read and the colour is set to the target at once; the copy sub_1DBAE (source, destination) (SurfaceCanvases.CopyPixels); then the ramp of
     // FadeToColour runs the other way, from the target up to the saved components
-    // UNVERIFIED: no original case; ported from the symbolic assembly.
+    // differential present-v1-2: 128 of 128 equal (the palette and the log of DAC writes; sub-surfaces at a column that is a multiple of four)
     public void FadeIn(short source, short destination)
     {
         surfaces.Select((ushort)destination);

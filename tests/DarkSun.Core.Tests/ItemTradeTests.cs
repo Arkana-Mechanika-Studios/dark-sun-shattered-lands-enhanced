@@ -54,6 +54,43 @@ public sealed class ItemTradeTests
         w.Pack(member, item);
     }
 
+    // ---- sub_7BEE0 (differential object-act-v1)
+
+    private static List<string> RecordSteps(PartsWorld w, bool useWith, int flag)
+    {
+        var log = new List<string>();
+        w.World.ItemTrade.Steps = new ActAtSteps(h => { log.Add($"instantiate {h}"); return 0; }, h => log.Add($"pick up {h}"), (x, y) => { log.Add($"flag {x} {y}"); return flag; },
+            (x, y) => log.Add($"drop {x} {y}"), (a, o, h) => { log.Add($"use {a} {o} {h}"); return useWith; }, (x, y, h) => log.Add($"trade {x} {y} {h}"));
+        return log;
+    }
+
+    [Fact]
+    public void AnActionWithAnItemHeldTriesTheUseWithScriptBeforeTheTrade()
+    {
+        var (w, _) = Trade();
+        w.Handle(Ground, ObjectKind.Combatant, 0);
+        w.World.Inventory.State.HeldNode = 0;
+        var log = RecordSteps(w, useWith: false, flag: 0);
+        w.World.ItemTrade.ActAt(Ground, 40, 50);
+        Assert.Equal([$"use {w.World.Registers.SelectedActor} {w.World.Inventory.State.HeldOwner} {Ground}", $"trade 40 50 {Ground}"], log);
+        log = RecordSteps(w, useWith: true, flag: 0);
+        w.World.ItemTrade.ActAt(Ground, 40, 50);
+        Assert.Single(log);
+    }
+
+    [Fact]
+    public void AnActionWithAnItemHeldAndNoObjectDropsItUnlessTheTileIsBlocked()
+    {
+        var (w, _) = Trade();
+        w.World.Inventory.State.HeldNode = 0;
+        var log = RecordSteps(w, useWith: false, flag: 0);
+        w.World.ItemTrade.ActAt(-1, 40, 50);
+        Assert.Equal(["flag 2 3", "drop 40 50"], log);
+        log = RecordSteps(w, useWith: false, flag: 0x40);
+        w.World.ItemTrade.ActAt(-1, 40, 50);
+        Assert.Equal(["flag 2 3"], log);
+    }
+
     // ---- sub_7CA20
 
     [Fact]
