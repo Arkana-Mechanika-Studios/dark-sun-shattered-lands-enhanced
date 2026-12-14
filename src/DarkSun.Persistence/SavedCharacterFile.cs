@@ -134,6 +134,7 @@ public sealed class SavedCharacterFile(GameWorld world, string path, string? see
             // a missing chunk is no error: the answer of the original is not used
             _ = _set.DeleteChunk(new GffTag(tag), id);
             _changed = true;
+            Flush();
         }
     }
 
@@ -145,7 +146,21 @@ public sealed class SavedCharacterFile(GameWorld world, string path, string? see
             return false;
         }
         _changed = true;
-        return _set.WriteChunk(new GffTag(tag), id, bytes) == 0;
+        var written = _set.WriteChunk(new GffTag(tag), id, bytes) == 0;
+        Flush();
+        return written;
+    }
+
+    // the header and the directory written back into the stream after a change. An archive whose header carries the write-through flag 8 (the game's CHARSAVE.GFF as
+    // this project's copy has it) is written back by the change itself; one without it (a CHARSAVE.GFF of one TEXT chunk, flags 0 / 1, as another installation has it)
+    // kept the old header and directory, the new chunk over the old directory, so the next read of the file failed ("GFF directory offsets out of range", GitHub issue #11)
+    // orig: gff_flush sub_33ED5 exe 0x292D5, which the archive's close runs for a changed archive
+    private void Flush()
+    {
+        if (_archive is not null)
+        {
+            _ = _set.Flush(_archive);
+        }
     }
 
     // the archive's file bytes, read on the first open

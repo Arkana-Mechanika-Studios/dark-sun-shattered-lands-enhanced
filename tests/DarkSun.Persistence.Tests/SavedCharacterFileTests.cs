@@ -90,6 +90,39 @@ public sealed class SavedCharacterFileTests(ITestOutputHelper output)
         file.Close();
     }
 
+    // GitHub issue #11: a CHARSAVE.GFF without the header's write-through flag 8 kept its old header and directory after a character was written, so the second
+    // character's read of the file failed. The game's file with the flag cleared stands for such a file
+    [Fact]
+    public void AFileWithoutTheWriteThroughFlagIsReadableAfterEachSavedCharacter()
+    {
+        if (Game() is not { } game)
+        {
+            return;
+        }
+        var seed = File.ReadAllBytes(game);
+        seed[20] &= unchecked((byte)~OpenGffArchive.WriteThrough);
+        var folder = Folder();
+        var seedPath = Path.Combine(folder, "seed", "CHARSAVE.GFF");
+        Directory.CreateDirectory(Path.GetDirectoryName(seedPath)!);
+        File.WriteAllBytes(seedPath, seed);
+        var path = Path.Combine(folder, "CHARSAVE.GFF");
+        var file = new SavedCharacterFile(null!, path, seedPath);
+
+        for (var character = 0; character < 3; character++)
+        {
+            var id = 20 + character;
+            file.Open();
+            Assert.True(file.Write(GffTag.Parse("CHAR").Value, id, new byte[700 + character]));
+            file.WriteId(id, (short)(-32767 + character));
+            Assert.Equal((short?)(-32767 + character), file.ReadId(id));
+            file.Close();
+
+            Assert.Equal((short?)(-32767 + character), file.ReadId(id));
+            var archive = GffArchive.Parse(File.ReadAllBytes(path));
+            Assert.Equal(700 + character, archive.ReadChunk(GffTag.Parse("CHAR"), id)!.Length);
+        }
+    }
+
     [Fact]
     public void AFileNobodyHasHoldsNoCharactersAndCannotBeSelected()
     {
