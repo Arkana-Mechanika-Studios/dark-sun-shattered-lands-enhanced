@@ -183,6 +183,26 @@ public sealed class GuiCharacterScreensTests(ITestOutputHelper output)
         Assert.Null(opener.Window);
     }
 
+    // GitHub issue #10: the help line's idle callback stayed after the screen closed and ran with the main window cleared (DS:11A4 null) once a fight closed the command bar
+    [Fact]
+    public void ClosingAScreenRemovesTheHelpLinesIdleCallback()
+    {
+        if (InventoryRig.Open() is not { } rig)
+        {
+            return;
+        }
+        var opener = Screens(rig);
+        foreach (var open in new Func<GuiOpenWindow>[] { () => opener.OpenStatistics(0), () => opener.OpenInventory(0) })
+        {
+            open();
+            Assert.NotNull(rig.Stack.Dispatcher.IdleCallback);
+            opener.Close();
+            Assert.Null(rig.Stack.Dispatcher.IdleCallback);
+            rig.World.HudText.Window = null;
+            Assert.Equal(0, rig.Stack.Dispatcher.Dispatch(GuiMessage.Of(GuiEvent.Idle, 0, 0)));
+        }
+    }
+
     [Fact]
     public void TheNavigationButtonsMoveBetweenTheTwoScreens()
     {

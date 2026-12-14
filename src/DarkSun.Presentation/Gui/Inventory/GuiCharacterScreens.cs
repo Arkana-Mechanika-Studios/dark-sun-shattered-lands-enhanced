@@ -380,6 +380,9 @@ public sealed class GuiCharacterScreens
         {
             var inventory = _kind == GuiCharacterScreen.Inventory;
             Window = null;
+            // orig: sub_75780 and sub_9199B both call sub_35742(0): the help line's idle callback goes with the screen. Kept, it ran on the next pointer move after a later
+            // close of the command bar had cleared DS:11A4 (a fight after the statistics screen closed: GitHub issue #10)
+            _stack.Dispatcher.SetIdleCallback(null);
             _stack.ScreenWindowChanged?.Invoke(null);
             _presentation.Window = null;
             _presentation.Portraits = null;
