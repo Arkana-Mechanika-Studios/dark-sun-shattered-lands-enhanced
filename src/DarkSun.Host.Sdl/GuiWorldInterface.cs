@@ -116,7 +116,7 @@ internal sealed class GuiWorldInterface(GuiInterface ui) : IWorldInterface
     /// <summary>The modal wait of the interface's popup menus and quick spell window: the SDL events are pumped and the stack polled until a message that is not idle comes.</summary>
     // orig: the message part of the modal poll sub_35B4C exe 0x2AF4C waiting on the queue (the same wait as StackGameOver)
     // DIVERGENCE: a hidden window has no input and answers Escape, which the menus take as cancel
-    private sealed class SessionMessages(GuiSession session, Action hiddenWait) : IGuiMessageSource
+    internal sealed class SessionMessages(GuiSession session, Action hiddenWait) : IGuiMessageSource
     {
         private const int IdleMilliseconds = 10;
 

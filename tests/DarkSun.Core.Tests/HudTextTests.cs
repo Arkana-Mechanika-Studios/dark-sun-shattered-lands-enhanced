@@ -234,6 +234,20 @@ public sealed class HudHelpTests
 
     private static string Drawn(PartsCanvas canvas) => string.Join("|", canvas.Log);
 
+    // GitHub issues #10 and #12: a help line still set when the main window was cleared stopped the game with "The main window is not set"
+    [Fact]
+    public void WithNoMainWindowTheCallbackDoesNothing()
+    {
+        var (w, canvas, cleared) = Hud();
+        w.World.HudText.Window = null;
+        w.World.HudHelp.Hovering = true;
+        Assert.Equal(0, w.World.HudHelp.Callback(Message(3, 0, 0)));
+        Assert.Equal(0, w.World.HudHelp.Callback(Over(25, 10)));
+        Assert.Equal(0, w.World.HudHelp.Callback(Message(1, 0x2BC0, 2)));
+        Assert.Empty(canvas.Log);
+        Assert.Empty(cleared);
+    }
+
     [Fact]
     public void APointerMoveWithTheStripNotEnteredDoesNothing()
     {

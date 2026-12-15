@@ -8,6 +8,23 @@ public sealed partial class SoundEngine
     private const int FadeInMode = 0x32;
 
     /// <summary>
+    /// The volume of the music that is playing: the device's volume of the active sequence, a fade part-way; 0xFF with the refusing device, the device states 3 and 5, no
+    /// active sequence, or a sequence that is free or done. A device that does not know the volume answers <see cref="MusicVolume"/>.
+    /// </summary>
+    // orig: sub_45DD5 exe 0x3B1D5 matched (the unpublished byte-exact C reconstruction), the options opener's query 35D1:00C5: the sequence's status (sub_44756) and its
+    // relative volume (sub_4475C). Until 0.9.7.3 the options screen asked it only while a digital sample played, so the music slider opened at 0xFF, drawn as empty
+    // (GitHub issue #12)
+    public byte PlayingVolume()
+    {
+        if (Music.DeviceDescriptor == MusicDriver.RefusingDevice || Music.DeviceState is SoundMode.MusicStopped or SoundMode.Disabled || ActiveSequence == NoSequence
+            || Device.SequenceStatus(ActiveSequence) is SequenceFree or SequenceDone)
+        {
+            return 0xFF;
+        }
+        return Device.SequenceVolume(ActiveSequence) is var volume and >= 0 ? (byte)volume : MusicVolume;
+    }
+
+    /// <summary>
     /// Changes the music: when a sequence is playing it is faded to silence over the given time and retired, then the music of the sound is loaded, started silent
     /// and faded in over the same time; the transition slot (<see cref="MusicDriver.Transition"/>) becomes the sound. Does nothing for descriptor id 0x71, device states
     /// 3 and 5, and when the music cannot be loaded.

@@ -1,7 +1,9 @@
 using DarkSun.Content.Graphics;
 using DarkSun.Core.Frontend;
+using DarkSun.Core.World.Inventory;
 using DarkSun.Presentation;
 using DarkSun.Presentation.Gui;
+using DarkSun.Presentation.Gui.Interface;
 using static DarkSun.Host.Sdl.SdlNative;
 
 namespace DarkSun.Host.Sdl;
@@ -31,6 +33,9 @@ internal sealed class StackTitle : ITitleHost
     private readonly GuiSession _session;
     private readonly GameSession _game;
     private readonly SaveMenuWindow _menu;
+    private readonly GuiArt _art;
+    private readonly GuiInterfaceCharacters? _characters;
+    private GuiInterface? _interface;
     private GuiOpenWindow? _window;
     private bool _screensWereOpen;
 
@@ -44,10 +49,11 @@ internal sealed class StackTitle : ITitleHost
         _session = session;
         _game = game;
         Title = new TitleScreen(game.World) { Host = this, StartRequested = Start, LoadRequested = OpenLoad };
-        Screens = new CharacterScreensHost(game, art, session) { Behind = PaintBehindScreens };
+        _art = art;
+        Screens = new CharacterScreensHost(game, art, session) { Behind = PaintBehindScreens, TitlePortraits = PortraitCallbacks };
         // a member made at the title gets what the original's creation gives it (sub_6FCEC: the starting equipment sub_70C51, the placement, the export sub_70113): the party services of the game
         // orig: sub_6FCEC's accept path runs the same services at the title as in the world
-        GuiWorldInterface.Characters(game, Screens, saveFolder);
+        _characters = GuiWorldInterface.Characters(game, Screens, saveFolder);
         _menu = new SaveMenuWindow(session.Stack, saveFolder ?? SaveMenuWindow.DefaultFolder())
         {
             LoadRequested = path => LoadedPath = path,
@@ -83,6 +89,15 @@ internal sealed class StackTitle : ITitleHost
     /// <summary>A screen of the host (statistics, creation or the load selector) is open over the title.</summary>
     public bool Overlay => Screens.Active || _menu.Active;
 
+    /// <summary>
+    /// The roster a portrait's ADD opened over the title is up: a window of the session's stack, which takes the input and is stepped as the title's window is; leaving it brings the
+    /// statistics screen back (GuiRosterScreen's leave), not the title.
+    /// </summary>
+    public bool RosterOpen => RosterWindow is not null;
+
+    /// <summary>The roster's window over the title, or null.</summary>
+    internal GuiOpenWindow? RosterWindow => _interface?.RosterWindow;
+
     /// <summary>Opens the title (the program's first screen).</summary>
     // orig: `_main` exe 0x1A93C: sub_2932F, 42A0:0020(1), then sub_3595C(2) (gui_run's first call): the pointer is read from the mouse driver, the cursor put under it and drawn, so the title's
     // arrow shows at the pointer (the screen's centre until the mouse moves) and not at the cursor's initial (0, 0)
@@ -104,6 +119,37 @@ internal sealed class StackTitle : ITitleHost
         stack.Cursor.Erase();
         stack.Drawing.FillRect(0, 0, 0, Width - 1, Height - 1, Background);
         stack.Cursor.Draw();
+    }
+
+    /// <summary>
+    /// The interface's common callbacks at the title, composed when a portrait of the statistics screen is first right-clicked: the portrait menus (NEW / ADD / CANCEL, a member's EDIT or NAME,
+    /// REMOVE and CLASSES or CANCEL) run on the session's stack with the button menu, the creation screen and the roster's removal over the save folder's CHARSAVE.GFF. None without the
+    /// game's DSUN.EXE (no character file).
+    /// </summary>
+    // orig: the statistics callback sub_91A24 sends the portraits to 4272:003E (sub_79821) at the title too; its services (the menu sub_5F861, the creation 422E:003E and editing 422E:0048, the roster
+    // 41AE:0020 and removal 41AE:0025, the class window 430A:0039) are the same overlays as in the world
+    // DIVERGENCE: the interface is the world's composition (GuiInterface) without a scene: only its portrait callback is given to the statistics screen (the title's keys and the strip stay
+    // the host's), and it is made once per title, on first use
+    private IHudCallbacks? PortraitCallbacks()
+    {
+        if (_characters is null)
+        {
+            return null;
+        }
+        if (_interface is null)
+        {
+            var screens = Screens;
+            var host = new GuiInterfaceHost(_game.Update.Stepping, (_, _, _, _) => -1, new GuiWorldInterface.SessionMessages(_session, () => { }),
+                new GuiInterfaceActions(CreateCharacter: slot => screens.BeginCreation(slot, false), EditCharacter: slot => screens.BeginCreation(slot, true)),
+                Sound: _game.Sound?.Engine, Audio: _game.Sound?.Settings, Characters: _characters);
+            _interface = new GuiInterface(_session.Stack, _game.World, _art, () => screens.Characters, host);
+            // the composition gives the screens all three callbacks (GuiInterface.ComposeHud); at the title only the portraits take them (TitlePortraits)
+            screens.Characters.Hud = null;
+            // the screen window the button menu shows again when it closes (PopupWindows.ActiveScreenWindow, set as a screen window opens): the statistics window opened before the
+            // composition, so it is given now. Without it the menu left no window active and NAME put the name nowhere (GitHub issue #12)
+            _session.Stack.ScreenWindowChanged?.Invoke(screens.Characters.Window);
+        }
+        return _interface.Hud;
     }
 
     // orig: sub_7CBF0 exe 0x74300 (the load selector over the title)
@@ -309,7 +355,7 @@ internal sealed class StackTitle : ITitleHost
             input.Button(ButtonLeft, true, x, y);
             input.Button(ButtonLeft, false, x, y);
             Run(6);
-            Status = $"click ({x}, {y}): {(Started ? "the new game begins" : Title.Running ? "title" : "exit")}";
+            Status = $"click ({x}, {y}): {(Started ? "the new game begins" : RosterOpen ? "roster" : Title.Running ? "title" : "exit")}";
         }
         AfterInput();
     }
@@ -373,9 +419,14 @@ internal sealed class StackTitle : ITitleHost
     /// <summary>Settles the host after a message was delivered to a screen directly (a driving aid for replays): the statistics screen's end returns to the title.</summary>
     internal void Settle() => AfterInput();
 
-    // the statistics screen's end at scene mode 0 returns to the title
+    // the statistics screen's end at scene mode 0 returns to the title (not while the roster it opened is up: its leave reopens the statistics screen)
     private void AfterInput()
     {
+        if (RosterOpen)
+        {
+            _screensWereOpen = true;
+            return;
+        }
         if (_screensWereOpen && !Screens.Active)
         {
             _screensWereOpen = false;

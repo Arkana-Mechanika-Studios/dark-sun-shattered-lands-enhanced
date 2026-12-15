@@ -206,7 +206,7 @@ public sealed partial class GuiInterface
     public bool Handle(GuiMessage message)
     {
         if (message.Event == GuiEvent.Key && _stack.Windows.Active is { } active
-            && (OpenWindows().Append(_classes?.GuiWindow).Contains(active) || StatisticsWindowIs(active)))
+            && (OpenWindows().Append(_classes?.GuiWindow).Contains(active) || CharacterScreenWindowIs(active)))
         {
             // a key no shortcut of the window matched goes to the window that has the screen: the poll cleared the key target, the original's global handler reached the active window's closer
             _stack.KeyTarget.Window = active;
@@ -220,10 +220,10 @@ public sealed partial class GuiInterface
         return true;
     }
 
-    // the statistics screen's window takes the keys too: its callback sub_91A24 has a key case (native sweeps/screens/cr16-screen-screen-keys-s1 and
-    // cr16-screen-statistics-key-e-s1: every key reaches it as a type-6 message)
-    private bool StatisticsWindowIs(GuiOpenWindow window) =>
-        CharacterScreens.Screen == CharacterScreen.Statistics && ReferenceEquals(CharacterScreens.Window, window);
+    // the character screens' windows take the keys too: the statistics callback sub_91A24 and the inventory's sub_758B1 have a key case (native
+    // sweeps/screens/cr16-screen-screen-keys-s1 and cr16-screen-statistics-key-e-s1: every key reaches them as a type-6 message)
+    private bool CharacterScreenWindowIs(GuiOpenWindow window) =>
+        CharacterScreens.Screen is CharacterScreen.Statistics or CharacterScreen.Inventory && ReferenceEquals(CharacterScreens.Window, window);
 
     /// <summary>Whether a screen point lies on the interface (the frame panel, the plate while there is one), not on the world view.</summary>
     /// <param name="x">the screen x</param>

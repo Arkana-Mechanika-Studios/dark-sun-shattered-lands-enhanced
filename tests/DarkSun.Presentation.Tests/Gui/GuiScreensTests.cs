@@ -77,6 +77,45 @@ public sealed class GuiScreensTests(ITestOutputHelper output)
         Assert.Empty(created);
     }
 
+    // GitHub issue #12: the character screens' lower row reaches the party strip (sub_7929B) with the screen's whole closer (sub_9199B, sub_75780): the PARTY button leaves the command bar
+    // alone on the stack and SPELLS the spell screen, with the character screen closed in the rules as well as on the stack (it was built again over them, or the buttons did nothing)
+    [Fact]
+    public void TheCharacterScreensLowerRowClosesTheScreenBeforeTheStripOpensTheNextOne()
+    {
+        if (InventoryRig.Open() is not { } rig)
+        {
+            return;
+        }
+        rig.World.SceneMode = 1;
+        var screens = new GuiCharacterScreens(rig.Stack, rig.World, CreationTables.FromExecutable(File.ReadAllBytes(Path.Combine(rig.Folder, "DSUN.EXE"))));
+        var ui = new GuiInterface(rig.Stack, rig.World, GuiArt.Load(rig.Game.Resource, rig.Game.Shared), screens,
+            new GuiInterfaceHost(rig.Game.Update.Stepping, (_, _, _, _) => -1));
+        foreach (var (open, message) in new (Func<GuiOpenWindow>, Func<GuiMessage, int>)[]
+        {
+            (() => screens.OpenStatistics(0), screens.StatisticsMessage),
+            (() => screens.OpenInventory(0), screens.InventoryMessage),
+        })
+        {
+            open();
+            message(GuiMessage.ControlPressed(HudCallbacks.PartyButton));
+
+            Assert.Equal(CharacterScreen.None, rig.World.Screens.Open);
+            Assert.Null(screens.Window);
+            Assert.True(rig.World.CommandBar.IsOpen);
+            Assert.Equal([rig.World.CommandBar.GuiWindow!], rig.Stack.Windows.Windows);
+            rig.World.CommandBar.Close();
+
+            open();
+            message(GuiMessage.ControlPressed(HudCallbacks.SpellsButton));
+
+            Assert.Equal(CharacterScreen.None, rig.World.Screens.Open);
+            Assert.Null(screens.Window);
+            Assert.NotNull(ui.SpellWindow);
+            Assert.Equal([ui.SpellWindow!], rig.Stack.Windows.Windows);
+            rig.World.SpellWindow.Close();
+        }
+    }
+
     // orig: sub_91FC0: x = PopupPlacement.Horizontal(x, 0x12, 0x6F), y = Vertical(y, 0x12, 0x43), a y of 0x75 or more is 0x61, input mode 6
     [Fact]
     public void TheItemDetailsWindowIsPlacedAsTheOriginalPlacesIt()

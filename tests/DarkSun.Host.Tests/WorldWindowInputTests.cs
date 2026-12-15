@@ -4,6 +4,7 @@ using DarkSun.Content.Graphics;
 using DarkSun.Core.Frontend;
 using DarkSun.Core.Scripting;
 using DarkSun.Core.World;
+using DarkSun.Core.World.Inventory;
 using DarkSun.Host.Sdl;
 using DarkSun.Presentation;
 using DarkSun.Presentation.Gui;
@@ -253,5 +254,56 @@ public sealed class WorldWindowInputTests(ITestOutputHelper output)
         Assert.NotNull(rig.Window.Session.Update.HoverPump);
         rig.Window.Session.Update.HoverPump!();
         Assert.Equal(1, hooks.Ticks);
+    }
+
+    // GitHub issue #12: the PARTY button of the statistics screen and of the inventory brings up the command bar alone. The statistics screen's strip closer took its window down
+    // but left the rules' screen open, so the host built the statistics window again and drew it over the command bar, which took the clicks unseen; the inventory's lower row
+    // did nothing. orig: sub_91A24 and sub_758B1 give the strip sub_7929B the whole closer (sub_9199B, sub_75780)
+    [Theory]
+    [InlineData(0x2F76)]
+    [InlineData(0x1769)]
+    public void TheCharacterScreensPartyButtonLeavesTheCommandBarAloneOnTheStack(int key)
+    {
+        using var rig = Open();
+        if (rig is null)
+        {
+            return;
+        }
+        var (window, world, stack) = (rig.Window, rig.Game.World, rig.Gui.Stack);
+        Assert.True(window.KeyWordPressed((ushort)key));
+        var screen = window.Screens!.Window;
+        Assert.NotNull(screen);
+        var party = screen!.Controls.Button(0x2C2C)!;
+
+        window.PointerClick(screen.X + party.Left + party.Width / 2, screen.Y + party.Top + party.Height / 2, right: false);
+
+        Assert.False(window.Screens.Active);
+        Assert.True(world.CommandBar.IsOpen);
+        Assert.Equal([world.CommandBar.GuiWindow!], stack.Windows.Windows);
+    }
+
+    // GitHub issue #12: on the inventory only 1 to 4, V and Escape did anything. orig: sub_758B1's key case gives the other keys (but I) to the HUD's main callback with the
+    // inventory's closer: Tab closes the screen and brings up the command bar, as on the statistics screen
+    [Fact]
+    public void TheInventoryGivesTabToTheMainCallbackAndIgnoresI()
+    {
+        using var rig = Open();
+        if (rig is null)
+        {
+            return;
+        }
+        var (window, world, stack) = (rig.Window, rig.Game.World, rig.Gui.Stack);
+        Assert.True(window.KeyWordPressed(0x1769));
+        Assert.Equal(CharacterScreen.Inventory, world.Screens.Open);
+        var inventory = window.Screens!.Window;
+
+        Assert.True(window.KeyWordPressed(0x1769));
+        Assert.Equal(CharacterScreen.Inventory, world.Screens.Open);
+        Assert.Same(inventory, window.Screens.Window);
+
+        Assert.True(window.KeyWordPressed(0x0F09));
+        Assert.False(window.Screens.Active);
+        Assert.True(world.CommandBar.IsOpen);
+        Assert.Equal([world.CommandBar.GuiWindow!], stack.Windows.Windows);
     }
 }

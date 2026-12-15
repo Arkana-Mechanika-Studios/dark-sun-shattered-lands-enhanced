@@ -67,6 +67,13 @@ public sealed class GuiCharacterScreens
     private GuiCharacterScreen _kind;
     /// <summary>The interface's common callbacks, the party strip's among them (set when the interface is composed).</summary>
     public IHudCallbacks? Hud { get; set; }
+
+    /// <summary>
+    /// The portrait callback of the statistics screen where no interface is composed (the title's Create Characters), made when first asked, or null; with <see cref="Hud"/> set it is not
+    /// asked. Only the portraits' right clicks reach it: the title's keys and the strip stay the host's.
+    /// </summary>
+    // orig: sub_91A24 exe 0x8A7E4 sends the four portraits to 4272:003E (sub_79821) at the title as in the world: the overlay's callbacks are there whether or not a scene ran
+    public Func<IHudCallbacks?>? TitlePortraits { get; set; }
     private InventoryCellCallback? _cells;
     private ContainerPanels? _panels;
 
@@ -186,8 +193,8 @@ public sealed class GuiCharacterScreens
     /// <param name="action">the click's action word (<see cref="CharacterScreens.LeftClick"/> or <see cref="CharacterScreens.RightClick"/>)</param>
     // orig: sub_758B1 exe 0x6C6F1 (the inventory's callback) and sub_91A24 exe 0x8A7E4 (the statistics')
     // orig: both callbacks take keys as type-6 messages (native sweeps/screens/cr16-screen-screen-keys-s1): the statistics screen's go to its own callback here
-    // (StatisticsMessage: V nothing, the others the HUD's main callback). DIVERGENCE: the inventory callback's key case is the host's (CharacterScreensHost.Key presses
-    // the control here); recorded equal for 2 (a portrait), V (the statistics) and Escape (the exit) on the inventory; 1, 3, 4 and I there are not recorded
+    // (StatisticsMessage: V nothing, the others the HUD's main callback). DIVERGENCE: on the inventory Escape, 1 to 4 and V are the host's (CharacterScreensHost.Key presses
+    // the control here; the other keys InventoryKey); recorded equal for 2 (a portrait), V (the statistics) and Escape (the exit) on the inventory; 1, 3, 4 and I there are not recorded
     public void Press(int control, int action = CharacterScreens.LeftClick)
     {
         if (Window is null)
@@ -416,6 +423,25 @@ public sealed class GuiCharacterScreens
     // sub_758B1: the portraits, the exit button, the inventory's own buttons and the navigation buttons
     public int InventoryMessage(GuiMessage message)
     {
+        if (message[0] == GuiEvent.Key)
+        {
+            InventoryKey(message);
+            return 0;
+        }
+        if (message[0] == GuiEvent.Control && Hud is { } hud && !InventoryOwnControl(message.ControlId))
+        {
+            // orig: sub_758B1 exe 0x6C6F1, the control case: an open details window closes first (sub_92316, for a control other than 0), then a control that is not in the
+            // table at overlay offset 0xF70 (the four portraits, 0x2C28, 0x33F4, 0x33F6, 0x33F7, 0x33F8) goes to the party strip's callback 4272:0043 (sub_7929B, HudCallbacks.Strip)
+            // with the inventory's closer 4265:0048 (sub_75780): the SPELLS and EFFECTS buttons, the PARTY button that brings up the command bar, the leader row, the
+            // computer-control toggles and the name box. The rewrite had them reach the rules, which ignore them (GitHub issue #12: the bottom buttons did nothing)
+            // DIVERGENCE: the EXIT 0x2844 and the statistics button 0x283C, which reach the strip too, stay with the rules (CharacterScreens.Control: the exit's held-item
+            // input mode and the screen switch), recorded equal (cr16-screen-inventory-exit-s1, cr16-screen-screen-keys-s1)
+            _world.Screens.CloseDetails();
+            hud.Strip(message, CloseInventoryScreen);
+            // a screen the strip opened through the rules gets its window here
+            Adopt();
+            return 0;
+        }
         var plainPortrait = message.ControlId is >= CharacterScreens.FirstPortrait and <= CharacterScreens.FirstPortrait + 3 && message[ModifierWord] < SpellScreenMessage.PlainClickBelow
             && _world.Inventory.State.SecondaryOwner == InventoryState.NoSecondary && _world.HudText.Window is not null;
         var result = _world.Screens.Control(message.ControlId, ButtonAction(message), message[ModifierWord]);
@@ -430,6 +456,64 @@ public sealed class GuiCharacterScreens
             _world.HudText.DescribeMember(_world.Inventory.State.SelectedActor);
         }
         return 0;
+    }
+
+    // the keys sub_758B1 passes on while a secondary owner's cells are up (the table at overlay offset 0xF94, all to the HUD's main callback)
+    private static readonly int[] SecondaryOwnerKeys =
+        [BiosKey.Escape, BiosKey.One, BiosKey.One + 0x0101, BiosKey.One + 0x0202, BiosKey.Four, BiosKey.UpperS, BiosKey.LowerS, BiosKey.AltX, BiosKey.ControlC, BiosKey.F3];
+
+    // sub_758B1's key case (type 6)
+    // orig: sub_758B1 exe 0x6C6F1, the jump table at overlay offset 0xFBC (type 6 at 0x99A): i or I does nothing; an open details window (40DF:0000) is closed (sub_92316) and the key
+    // goes no further; with no secondary owner (DS:179C 0x270F) the key goes by value to the HUD's main callback 4272:0020 (sub_79E43, HudCallbacks.Main) with the inventory's closer
+    // 4265:0048 (sub_75780); with one, only the ten keys of the table at 0xF94 go there (Escape then also runs the exit's tail at 0xEFC when 3B6A:003C is set). The rewrite left the
+    // keys to the host, which knew only 1 to 4, V and Escape (GitHub issue #12: Tab, the F-keys and the other letters did nothing on the inventory)
+    // DIVERGENCE: Escape, 1 to 4 and V stay the host's presses (CharacterScreensHost.Key: the item description, the container window and the exit's held-item input mode),
+    // recorded equal (cr16-screen-screen-keys-s1, cr16-screen-inventory-exit-s1); at the title (no interface composed) the keys stay the host's too
+    private void InventoryKey(GuiMessage message)
+    {
+        var key = message.KeyWord;
+        if (Hud is not { } keys || HostInventoryKey(key) || ((key | 0x20) & 0xFF) == 'i')
+        {
+            return;
+        }
+        if (_itemUse.Details is not null)
+        {
+            _world.Screens.CloseDetails();
+            _world.ItemUse.CloseDetails();
+            _itemUse.CloseDetailsWindow();
+            return;
+        }
+        if (_world.Inventory.State.SecondaryOwner != InventoryState.NoSecondary && Array.IndexOf(SecondaryOwnerKeys, key) < 0)
+        {
+            return;
+        }
+        keys.Main(message, CloseInventoryScreen);
+        // a letter's screen is opened by the rules (as sub_916D2 or sub_7536B is called): its window is built here
+        Adopt();
+    }
+
+    /// <summary>Whether a key on the inventory is one the host presses as a control (Escape, 1 to 4, V) rather than the window's key case.</summary>
+    public static bool HostInventoryKey(int key) =>
+        key == BiosKey.Escape || (key & 0xFF) is >= '1' and <= '4' or 'v' or 'V';
+
+    // the controls sub_758B1 handles itself (the table at overlay offset 0xF70) and the two the rules keep (see InventoryMessage); 0 is no control
+    private static bool InventoryOwnControl(int control) =>
+        control is 0 or (>= CharacterScreens.FirstPortrait and <= CharacterScreens.FirstPortrait + 3) or CharacterScreens.InventoryButton or CharacterScreens.DropButton
+            or CharacterScreens.SplitButton or CharacterScreens.MoreButton or CharacterScreens.SellButton or CharacterScreens.ExitButton or CharacterScreens.StatisticsButton
+            or ButtonsControl or (>= CellFirst and <= CellLast) or (>= SecondaryFirst and <= SecondaryLast);
+
+    // the statistics screen's closer 431F:002A (sub_9199B): the screen's state and its window
+    private void CloseStatisticsScreen()
+    {
+        _world.Screens.CloseStatistics();
+        CloseWindow();
+    }
+
+    // the inventory's closer 4265:0048 (sub_75780): the screen's state and its window
+    private void CloseInventoryScreen()
+    {
+        _world.Screens.CloseInventory();
+        CloseWindow();
     }
 
     // the action word of a button's activation: the poll's word 2 is the check state of a toggle button (0 or 1), not an action, so an activation is the left click the Core's rules take
@@ -468,11 +552,7 @@ public sealed class GuiCharacterScreens
             // suspended (the effect screen's letter), cr16-screen-screen-keys-s1: 1 becomes the portrait control 0x2C24 and I opens the inventory
             if (((message.KeyWord | 0x20) & 0xFF) != 'v')
             {
-                keys.Main(message, () =>
-                {
-                    _world.Screens.CloseStatistics();
-                    CloseWindow();
-                });
+                keys.Main(message, CloseStatisticsScreen);
                 // a letter's screen is opened by the rules (CharacterScreens.OpenInventory, as sub_7536B is called): its window is built here
                 Adopt();
             }
@@ -482,15 +562,25 @@ public sealed class GuiCharacterScreens
         if (control is >= CharacterScreens.FirstPortrait and <= CharacterScreens.FirstPortrait + 3)
         {
             var member = control - CharacterScreens.FirstPortrait;
-            if (_world.Objects.Entry(member).Kind != Core.Objects.ObjectKind.Combatant && Hud is { } hud)
+            var empty = _world.Objects.Entry(member).Kind != Core.Objects.ObjectKind.Combatant;
+            var right = message[ModifierWord] >= SpellScreenMessage.PlainClickBelow;
+            var hud = empty ? Hud : null;
+            if (right)
+            {
+                hud ??= Hud ?? TitlePortraits?.Invoke();
+            }
+            if (hud is not null)
             {
                 // orig: the statistics screen's portraits go to 4272:003E (sub_79821, HudCallbacks.Portrait): an empty slot's right click offers NEW, ADD and CANCEL ([InactiveCharacter]),
-                // and the answer closes the screen before the creation or the roster opens
-                hud.Portrait(message, () =>
+                // a member's NAME or EDIT, REMOVE and CLASSES or CANCEL, and an answer that opens another screen closes this one first
+                // DIVERGENCE: a member's left click stays the rewrite's reopen of the screen for the member (below), and at the title (no interface composed) an empty slot's left click
+                // opens the creation (CharacterScreens.SelectMember's CreationRequested) where the original only selects the portrait. A member's right click shows the member first
+                // (the reopen), so the menu's selection (HudText.SelectPortrait) finds it selected
+                if (!empty && member != _world.Screens.Actor)
                 {
-                    _world.Screens.CloseStatistics();
-                    CloseWindow();
-                });
+                    Follow(_world.Screens.SelectMember(member));
+                }
+                hud.Portrait(message, CloseStatisticsScreen);
             }
             else
             {
@@ -512,8 +602,12 @@ public sealed class GuiCharacterScreens
         else if (message[0] == GuiEvent.Control && Hud is { } hud)
         {
             // orig: sub_91A24 exe 0x8A7E4: a control message that is not one of the four portraits (the jump table at overlay offset 0xA30) goes to the party strip's callback 4272:0043 (sub_7929B
-            // exe 0x705AB) with the statistics window's closer: the computer-control toggles 0x2C31..0x2C34 set or clear bit 0x20 of the combat byte +0x21 there
-            hud.Strip(message, CloseWindow);
+            // exe 0x705AB) with the statistics window's closer: the computer-control toggles 0x2C31..0x2C34 set or clear bit 0x20 of the combat byte +0x21 there. The closer
+            // 431F:002A is the whole close sub_9199B (the screen's state and its window): the window alone left the rules' screen open, so the host built the statistics
+            // window again over the command bar or the spell or effect screen the strip had opened (GitHub issue #12: the PARTY, SPELLS and EFFECTS buttons)
+            hud.Strip(message, CloseStatisticsScreen);
+            // the strip's screen buttons open their screen through the rules (CharacterScreens.OpenInventory or OpenStatistics, as sub_7536B and sub_916D2 are called): its window is built here
+            Adopt();
         }
         return 0;
     }

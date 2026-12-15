@@ -585,9 +585,89 @@ public sealed class SoundHostTests(ITestOutputHelper output)
         // the faded sequence's channels still change volume while the new one starts up
         Assert.True(rig.Midi.Sent.Count > before);
         rig.Sound.Device.Tick(6000);
-        // after the five seconds the old sequence is silent and let go; the new one plays on
-        Assert.False(rig.Sound.Device.Player(0)!.Playing);
+        // after the five seconds the old sequence is silent and let go (the loader released its handle, sub_45A12); the new one plays on
+        Assert.Null(rig.Sound.Device.Player(0));
+        Assert.Equal([1], rig.Sound.Device.Handles);
         Assert.True(rig.Sound.Device.Player(1)!.Playing);
+    }
+
+    // ---- GitHub issue #12: the title's music went on under the arena scene and into the game
+
+    // the game's resources for three music slots, each an unending loop of one held note on a channel of its own (synthetic sequences, no game bytes)
+    private sealed class LoopingMusic : ISoundResources
+    {
+        public static readonly Dictionary<int, int> Channels = new() { [17] = 0, [27] = 1, [2] = 2 };
+
+        public byte[]? Read(string type, int id)
+        {
+            if (type != "GSEQ" || !Channels.TryGetValue(id, out var channel))
+            {
+                return null;
+            }
+            // controller 7 = 100, FOR (unending), the note held 120 ticks (always one sounding), 120 ticks later NEXT, the end of the track
+            byte[] events = [(byte)(0xB0 | channel), 7, 100, (byte)(0xB0 | channel), XmidiEvent.ForLoop, 0, (byte)(0x90 | channel), (byte)(60 + channel), 100, 120,
+                120, (byte)(0xB0 | channel), XmidiEvent.NextLoop, 127, 0xFF, 0x2F, 0x00];
+            return Iff("FORM", [.. "XMID"u8, .. Iff("EVNT", events)]);
+        }
+
+        private static byte[] Iff(string id, byte[] body) =>
+            [.. System.Text.Encoding.ASCII.GetBytes(id), (byte)(body.Length >> 24), (byte)(body.Length >> 16), (byte)(body.Length >> 8), (byte)body.Length, .. body,
+                .. body.Length % 2 == 1 ? new byte[] { 0 } : []];
+    }
+
+    // orig: sub_46402 exe 0x3B802 (the movie's music cue, op 0x64: the arena scene 9 starts music 27 over the title's 17) loads with sub_43644 exe 0x38A44, whose first step
+    // is the release sub_45A12 exe 0x3AE12: AIL_stop_sequence on the held sequence while it plays, then AIL_release_sequence_handle. The device's loader left the held
+    // sequence playing, so the title's music, with no handle the rules knew, played on under the scene's cue and every music after it
+    [Fact]
+    public void AMusicCueStopsTheMusicPlayingAndAfterTheNextChangeNoOldSequenceSends()
+    {
+        var rows = new byte[3 * 28];
+        foreach (var slot in LoopingMusic.Channels.Keys)
+        {
+            (rows[3 * slot], rows[3 * slot + 1], rows[3 * slot + 2]) = ((byte)slot, 1, 4);
+        }
+        var data = new SoundData(new SoundTable(), [], rows);
+        var midi = new Port();
+        var device = new SdlSoundDevice(new LoopingMusic(), new Pcm(), midi, data);
+        var engine = new SoundEngine(data.Table, device, new MusicDriver { TrackLimits = data.TrackLimits }) { DriverStarted = true };
+        device.Bind(engine);
+        engine.Info.Type = 4;
+        engine.SetSoundMode(4);
+        engine.SetMusicVolume(100);
+        List<(int Status, int Data1, int Data2)> On(int channel, int from, int to = int.MaxValue) =>
+            [.. midi.Sent.Take(Math.Min(to, midi.Sent.Count)).Skip(from).Where(m => (m.Status & 0x0F) == channel)];
+
+        // the title's music 17 (sub_45F75 from the title)
+        engine.PlayMusic(SdlSound.MusicTransition, 17);
+        device.Tick(6000);
+        Assert.Contains(On(0, 0), m => m == (0x90, 60, 100));
+
+        // the arena scene's music cue 27 (Movie.StartMusicCue -> sub_46402): the title's held note ends at once, and the title sends nothing more
+        var cue = midi.Sent.Count;
+        engine.StartMusic(27);
+        var loaded = midi.Sent.Count;
+        Assert.Equal([(0x80, 60, 0)], On(0, cue, loaded));
+        Assert.Single(device.Handles);
+        device.Tick(3000);
+        Assert.Contains(On(1, loaded), m => m == (0x91, 61, 100));
+
+        // the scene's fade to silence (op 0x66) and the region's arrival music 2 (sub_6BE8E -> sub_45F75; the tests' counter answers at once): the cue fades out in the
+        // background and lets go; afterwards only the arrival's channel sends
+        engine.FadeMusic(8000, SdlSound.SceneFadeOut);
+        engine.PlayMusic(SdlSound.MusicTransition, 2);
+        device.Tick(8000);
+        var settled = midi.Sent.Count;
+        device.Tick(10000);
+        Assert.Empty(On(0, loaded));
+        Assert.Empty(On(1, settled));
+        Assert.Contains(On(2, settled), m => m == (0x92, 62, 100));
+        Assert.Single(device.Handles);
+        // every note the title and the cue started has ended
+        foreach (var channel in new[] { 0, 1 })
+        {
+            var sent = On(channel, 0);
+            Assert.Equal(sent.Count(m => (m.Status & 0xF0) == 0x90 && m.Data2 > 0), sent.Count(m => (m.Status & 0xF0) == 0x80));
+        }
     }
 
     [Fact]

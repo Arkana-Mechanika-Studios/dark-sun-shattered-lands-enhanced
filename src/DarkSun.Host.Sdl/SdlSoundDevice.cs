@@ -376,8 +376,20 @@ internal sealed class SdlSoundDevice(ISoundResources resources, IPcmOutput pcm, 
     // ---- music
 
     /// <inheritdoc />
+    // orig: sub_43644 begins "3931:0290 = 0; if (byte 3931:02B3) sub_45A12();": the sequence the device holds is stopped (AIL_stop_sequence when its status is 1, no fade) and
+    // released (AIL_release_sequence_handle) before the new one is read, also when the chunk then turns out to be missing. The music start sub_46402 (the movie's music cue,
+    // op 0x64) has no pump of its own, so this release is what silences the music playing before it (GitHub issue #12: the title's music 17 went on under the arena scene's
+    // cue 27 and every music after it, on any synthesizer). A sequence the pump already stopped in mid-fade keeps fading in the background (StopSequence).
     public int LoadMusic(int sound)
     {
+        lock (_lock)
+        {
+            if (_lastMusic >= 0)
+            {
+                ReleaseRetired(_lastMusic);
+                _lastMusic = -1;
+            }
+        }
         var type = SequenceType();
         var bytes = resources.Read(type, data.SequenceResource(sound));
         // orig: sub_43644: a chunk the archive does not hold is reported and the loader returns with no new handle and no failure (ISoundDevice.MissingMusic)
@@ -404,6 +416,7 @@ internal sealed class SdlSoundDevice(ISoundResources resources, IPcmOutput pcm, 
         lock (_lock)
         {
             ReleaseRetired(_lastMusic);
+            _lastMusic = -1;
         }
     }
 

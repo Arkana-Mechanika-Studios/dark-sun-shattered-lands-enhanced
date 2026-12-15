@@ -71,8 +71,6 @@ public sealed class HudHelp(GameWorld world, HudText text)
 
     private PartsData Data => World.InterfaceData ?? throw new InvalidOperationException("The interface data is not loaded (LoadExecutableTables).");
 
-    private IWindowCanvas Hud => text.Window ?? throw new InvalidOperationException("The main window is not set (DS:11A4 is null).");
-
     /// <summary>
     /// Handles a message of the main window's help callback. A move (kind 3) with the strip entered is tested again for where the pointer is; an action of 2
     /// on the strip control presses it (the held item is described, or the description cleared); an action of 4 tests the pointer; an action of 0x40 on the
@@ -91,7 +89,12 @@ public sealed class HudHelp(GameWorld world, HudText text)
     // sits before the shared tail only for the first)
     public int Callback(ReadOnlySpan<short> message)
     {
-        var hud = Hud;
+        // DIVERGENCE: with DS:11A4 null the original reads the control rectangles through a null far pointer (real mode: the interrupt vector table) and finds nothing to
+        // describe; here the callback does nothing. A help line left behind with no main window had stopped the game (GitHub issues #10 and #12)
+        if (text.Window is not { } hud)
+        {
+            return 0;
+        }
         int x;
         int y;
         if (message[0] == MoveMessage)

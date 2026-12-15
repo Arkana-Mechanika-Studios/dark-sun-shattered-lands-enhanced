@@ -61,6 +61,9 @@ public sealed partial class GuiInterface
     /// <summary>The window of the options screen, or null.</summary>
     public GuiOpenWindow? OptionsWindow => _options?.GuiWindow;
 
+    /// <summary>The window of the roster, or null.</summary>
+    public GuiOpenWindow? RosterWindow => _roster?.GuiWindow;
+
     /// <summary>The options screen.</summary>
     public GuiOptionsScreen Options => _options ?? throw new InvalidOperationException("The options screen is not composed.");
 

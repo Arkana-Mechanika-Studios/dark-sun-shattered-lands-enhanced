@@ -21,6 +21,19 @@ public sealed class AudioSettingsTests
         return (new AudioSettings(engine, state) { Volume = 70, SliderPosition = 20 }, engine, device, state);
     }
 
+    // sub_45DD5: the options window's music slider opens at the volume of the music that is playing (GitHub issue #12: it asked only while a digital sample played)
+    [Fact]
+    public void ThePlayingVolumeIsTheActiveSequencesUnlessNoneIsPlaying()
+    {
+        var (_, engine, device, _) = Create();
+        Assert.Equal(0xFF, engine.PlayingVolume());
+        engine.ActiveSequence = 4;
+        device.SequenceStatuses[4] = 1;
+        Assert.Equal(90, engine.PlayingVolume());
+        device.SequenceStatuses[4] = 2;
+        Assert.Equal(0xFF, engine.PlayingVolume());
+    }
+
     [Theory]
     [InlineData(1, 1, 4)]
     [InlineData(1, 0, 2)]

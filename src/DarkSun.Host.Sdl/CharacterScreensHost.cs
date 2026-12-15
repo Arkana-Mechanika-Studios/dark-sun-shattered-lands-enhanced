@@ -18,8 +18,8 @@ namespace DarkSun.Host.Sdl;
 // orig: the manual's hot keys (V: View Character, I: View Inventory); the screens' windows, hooks and callbacks are GuiCharacterScreens' (sub_7536B, sub_916D2, sub_758B1, sub_91A24) over
 // the Core's CharacterScreens
 // DIVERGENCE: the screens are drawn by the stack onto its page, over the frozen world the page holds (as the original's windows are drawn over the scene); this host keeps the page the
-// stack left and puts it back onto the page of the world window after that clears and redraws the world (Draw). On the inventory the keys 1 to 4, V, I and Escape are the
-// host's (Key: the inventory callback sub_758B1's key case is not ported; native sweeps/screens/cr16-screen-screen-keys-s1 replays equal for 2, V and Escape); on the
+// stack left and puts it back onto the page of the world window after that clears and redraws the world (Draw). On the inventory the keys 1 to 4, V and Escape are the
+// host's (Key: native sweeps/screens/cr16-screen-screen-keys-s1 replays equal for 2, V and Escape), the others the window's (sub_758B1's key case); on the
 // statistics screen of a composed interface the window takes them, as sub_91A24 does (GuiCharacterScreens.StatisticsMessage; cr16-screen-statistics-keys-s1,
 // cr16-screen-statistics-key-e-s1), and E is the effect screen's letter there, not the creation's editing. The individual creation is the stack's too (CreationWindow: its windows on the stack,
 // the input reaching them through the queue and the poll), drawn on an indexed canvas over the page while it is open
@@ -53,7 +53,7 @@ internal sealed class CharacterScreensHost
 
     public CharacterScreens Screens { get; }
 
-    /// <summary>The party's characters of a running game (the saved-character file in the save folder, the new member's object and equipment); the creation of the interface uses them. None (the title's creation): the game folder's read-only services.</summary>
+    /// <summary>The party's characters (the saved-character file in the save folder, the new member's object and equipment), in the world and at the title alike; the creation uses them. None: the game folder's read-only services.</summary>
     internal PartyCharacters? Party { get; set; }
 
     /// <summary>The interface's opener of a member's remembered screen (the spell and psionic screen or the effect screen after a creation), or null.</summary>
@@ -114,6 +114,9 @@ internal sealed class CharacterScreensHost
     /// window draws the world under the screens itself).
     /// </summary>
     internal Action? Behind { get; set; }
+
+    /// <summary>The portrait callback of the statistics screen at the title, where no interface is composed (<see cref="GuiCharacterScreens.TitlePortraits"/>), or null.</summary>
+    internal Func<IHudCallbacks?>? TitlePortraits { get; set; }
 
     /// <summary>Draws the scene (the world and the interface) on the stack's page (the world window's); none: the page is left as it is.</summary>
     internal Action? SceneRepaint { get; set; }
@@ -194,6 +197,9 @@ internal sealed class CharacterScreensHost
                 screens.Press(CharacterScreens.InventoryButton);
                 Status = "inventory";
                 break;
+            // the inventory of a composed interface has had the other keys from the dispatch already (GuiCharacterScreens.InventoryMessage, sub_758B1's key case)
+            case not SdlKeyEscape when Screens.Open == CharacterScreen.Inventory && screens.Hud is not null:
+                break;
             default:
                 if (SaveMenuWindow.Word(symbol) is { } word)
                 {
@@ -263,8 +269,8 @@ internal sealed class CharacterScreensHost
     /// Opens the individual-creation screen for a party slot (the statistics screen's route: an empty slot's portrait makes a new character, the E key edits the
     /// slot's own).
     /// </summary>
-    // C: with the interface composed, the statistics screen's empty-slot portrait reaches the original's menu in between ([InactiveCharacter]: NEW / ADD / CANCEL, sub_79821,
-    // HudCallbacks.Portrait) and this is its NEW; without it (the title's creation) the click is NEW
+    // C: a right click on the statistics screen's portraits reaches the original's menu in between ([InactiveCharacter]: NEW / ADD / CANCEL, a member's EDIT, sub_79821,
+    // HudCallbacks.Portrait; at the title through TitlePortraits) and this is its NEW or EDIT; at the title an empty slot's left click is NEW
     public void BeginCreation(int slot, bool edit)
     {
         try
@@ -313,7 +319,10 @@ internal sealed class CharacterScreensHost
             _gui.Attach(world);
             // the interface's common callbacks (the HUD's, set when the interface is composed) stay with the screens made again for another region
             var hud = _stackScreens?.Hud;
-            _stackScreens = new GuiCharacterScreens(_gui.Stack, world, _tables, _session.ObjectArchives) { CreationSource = () => _creation?.Creation, Hud = hud, SceneRepaint = SceneRepaint };
+            _stackScreens = new GuiCharacterScreens(_gui.Stack, world, _tables, _session.ObjectArchives)
+            {
+                CreationSource = () => _creation?.Creation, Hud = hud, TitlePortraits = TitlePortraits, SceneRepaint = SceneRepaint,
+            };
             _stackRegion = world.Region;
         }
         return _stackScreens;

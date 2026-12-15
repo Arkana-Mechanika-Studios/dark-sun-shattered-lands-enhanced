@@ -26,7 +26,6 @@ namespace DarkSun.Presentation.Gui.Interface.Screens;
 public sealed class GuiOptionsScreen
 {
     private const int PlayingStatus = 2;
-    private const byte NoVolume = 0xFF;
 
     private readonly GuiStack _stack;
     private readonly GameWorld _world;
@@ -59,14 +58,8 @@ public sealed class GuiOptionsScreen
         kit.Handles.Register(OptionsPages.KeyCallback, message => _pages.Key(Words(message)));
         _opener = new OptionsOpener(world, _window, music, audio, sound, services,
             new ScreenHandles(_message.Message, shown => _pages.Redraw(kit.Canvas(shown)), shown => kit.Pieces.DrawWindowFrame(shown.X, shown.Y), OptionsPages.HoverCallback),
-            () => sound.Device.DigitalStatus() == PlayingStatus, () => music.Enabled && sound.Device.DigitalStatus() == PlayingStatus ? PlayingVolume(sound) : NoVolume);
+            () => sound.Device.DigitalStatus() == PlayingStatus, sound.PlayingVolume);
     }
-
-    // orig: sub_45DD5 exe 0x3B1D5: for the active sequence (DS:3D71) the AIL's relative volume now (sub_4475C, AIL id 0xAF), a fade-in part-way: the published stage
-    // oracle/contracts/playthrough/cr14-stage01-bout1 opens the options right after the load, while the region music fades in, and reads 48; a device that does not
-    // know the volume answers the stored music volume
-    private static byte PlayingVolume(SoundEngine sound) =>
-        sound.Device.SequenceVolume(sound.ActiveSequence) is var volume and >= 0 ? (byte)volume : sound.MusicVolume;
 
     /// <summary>The window as a GUI window while it is open, or null.</summary>
     public GuiOpenWindow? GuiWindow => _window.Window is GuiWindowCanvas canvas ? canvas.Window : null;
