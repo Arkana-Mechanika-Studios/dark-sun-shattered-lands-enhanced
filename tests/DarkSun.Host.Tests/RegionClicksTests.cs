@@ -244,6 +244,39 @@ public sealed class RegionClicksTests
         Assert.Equal(2, game.Log.Count);
     }
 
+    // orig: the view control's handler exe 0x1BCC3, its word 8 (the pointer moving, 1587:1087): sub_2826A and sub_6C103 only with the scene running (DS:0BC9 1), an input mode
+    // other than 3 and 5, and outside combat or with DS:4979 below 4. GitHub issue #14: an item picked from a corpse's six cells (the scene suspended by sub_6529C, the mode
+    // saved and 0) turned back into the arrow over the scene; the original leaves the item's cursor
+    [Fact]
+    public void ThePointerOverTheSceneChoosesACursorOnlyWhileTheSceneRunsAndNoItemOrTargetIsInHand()
+    {
+        var game = Build();
+        var world = game.World;
+        var input = world.Engine.Input;
+        world.SceneMode = SceneModes.Running;
+        input.UpdateMode = 2;
+        Assert.Equal(HoverCursor.LookNothing, game.Clicks.PointerAt(100, 50));
+
+        // the six-cell container open: the scene suspended and the mode saved as 0
+        world.SceneMode = SceneModes.Suspended;
+        input.UpdateMode = 0;
+        Assert.Equal(-1, game.Clicks.PointerAt(100, 50));
+
+        world.SceneMode = SceneModes.Running;
+        input.UpdateMode = 3;
+        Assert.Equal(-1, game.Clicks.PointerAt(100, 50));
+        input.UpdateMode = 5;
+        Assert.Equal(-1, game.Clicks.PointerAt(100, 50));
+
+        // in combat the active actor must be a party member
+        input.UpdateMode = 2;
+        world.Registers.Mode = 2;
+        input.CursorSource = 9;
+        Assert.Equal(-1, game.Clicks.PointerAt(100, 50));
+        input.CursorSource = 1;
+        Assert.Equal(HoverCursor.LookNothing, game.Clicks.PointerAt(100, 50));
+    }
+
     [Fact]
     public void TheClockRunsAtNinetySixTicksPerSecond()
     {

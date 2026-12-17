@@ -46,7 +46,7 @@ internal interface ISceneInput
     /// <summary>A button released over the scene at a screen point (the pointer the driver reports); returns what it did, for the status line.</summary>
     string Click(int x, int y, bool right, int sceneMode);
 
-    /// <summary>The cursor resource the pointer shows over the scene at a screen point.</summary>
+    /// <summary>The cursor resource the pointer shows over the scene at a screen point, or -1 when the pointer's move leaves the cursor as it is.</summary>
     int PointerAt(int x, int y);
 }
 
@@ -126,8 +126,20 @@ internal sealed class RegionClicks : IObjectActions, ISceneInput
     }
 
     /// <inheritdoc />
-    // orig: sub_2826A exe 0x1D66A (HoverCursor.Choose): the pointer by the input mode
-    public int PointerAt(int x, int y) => hover.Choose(x, y);
+    /// <remarks>-1 (the cursor is left as it is) unless the scene runs, outside combat or with a party member active, in an input mode other than 3 (an item in hand) and 5 (targeting).</remarks>
+    // orig: the view control's handler exe 0x1BCC3 (1587:1053), its notification table at 1587:12D9 (8, 0x20, 0x40, 0x80, 0x100): the word 8 (the pointer moving, 1587:1087,
+    // m3_chunk_01BCF7) goes on only when 377E:0019 (the combat word) is 0 or DS:4979 is below 4 (signed), DS:0BC9 (the scene mode) is 1 and DS:11B8 is neither 5 nor 3; then
+    // sub_2826A exe 0x1D66A (HoverCursor.Choose) and sub_6C103 (its answer, 1). With the scene suspended by an open window (the six-cell container, sub_6529C) nothing changes the
+    // cursor, so an item picked from the container keeps its icon over the scene (GitHub issue #14)
+    public int PointerAt(int x, int y)
+    {
+        var input = world.Engine.Input;
+        if ((world.Registers.Mode != 0 && input.CursorSource >= PartyRoster.Size) || world.SceneMode != SceneModes.Running || input.UpdateMode is 3 or 5)
+        {
+            return -1;
+        }
+        return hover.Choose(x, y);
+    }
 
     /// <summary>
     /// The actions the party can take on an object, in the original's order of the trigger lists (talk, use, look, door): those whose

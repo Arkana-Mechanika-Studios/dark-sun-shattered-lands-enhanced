@@ -102,8 +102,8 @@ public sealed partial class GuiTextWindow
         _art = art ?? throw new ArgumentNullException(nameof(art));
         _host = host ?? throw new ArgumentNullException(nameof(host));
         _panel = new PieceBitmaps(new PanelSource(stack));
-        // the scene set-up has run when a script prints: DS:3C02 is the glyph body colour
-        // orig: sub_60B90 (overlay 155): DS:3C02 = 0xFE
+        // DS:3C02 is the glyph body colour from the start-up on (the stack sets it when it is built; kept here for a stack whose painter was changed)
+        // orig: sub_6AA78 exe 0x61104 and sub_60CF5 exe 0x56856: DS:3C02 = 0xFE
         stack.Text.CaptionInk = GlyphBody;
     }
 

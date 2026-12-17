@@ -443,7 +443,7 @@ public sealed class GuiPaintersTests
         Assert.NotEmpty(drawn);
         Assert.All(drawn, p => Assert.True(p.X >= 10 && p.X < 10 + width && p.Y >= 10 && p.Y < 10 + height));
         Assert.All(drawn, p => Assert.Equal(0x2F, stack.Screen.Pixels[p.Y * 320 + p.X] is var colour && colour != 0 ? 0x2F : 0));
-        Assert.Equal(0x2F, stack.Fonts.ColorOf(0xFD));
+        Assert.Equal(0x2F, stack.Fonts.ColorOf(stack.Text.CaptionInk));
         Assert.Equal(0, stack.Fonts.ColorOf(0));
 
         var clipped = Stack()!;

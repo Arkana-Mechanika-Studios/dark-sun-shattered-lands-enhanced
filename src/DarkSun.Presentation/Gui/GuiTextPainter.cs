@@ -41,9 +41,13 @@ public sealed class GuiTextPainter(GuiFontSet fonts, DrawContext context, TextEn
     /// <inheritdoc />
     public int TextWidth(ReadOnlySpan<byte> text) => _fonts.TextWidth(text);
 
-    /// <summary>The font colour-map entry the captions' ink goes in: what the callers' <see cref="GuiControls.CaptionInkIndex"/> (the program image's 0xFD) stands for. The game's start-up sets it to the glyphs' body colour 0xFE.</summary>
-    // orig: the word DS:3C02: the image holds 0x00FD (the title's windows draw with it), the scene set-up sub_60B90 (overlay 155) stores 0xFE after the interface colours; every caption, label and text box line
-    // draws with %C(0, 0)%C(DS:3C02, ink)
+    /// <summary>The glyphs' body colour: the font entry the start-up makes the captions' ink entry.</summary>
+    public const int GlyphBody = 0xFE;
+
+    /// <summary>The font colour-map entry the captions' ink goes in: what the callers' <see cref="GuiControls.CaptionInkIndex"/> (the program image's 0xFD) stands for. The game's start-up sets it to the glyphs' body colour 0xFE
+    /// (<see cref="GuiStack"/> does so when it is built).</summary>
+    // orig: the word DS:3C02: the image holds 0x00FD; the start-up sub_6AA78 (exe 0x61104) stores 0xFE after the interface colours, before the title, and the interface reload sub_60CF5 (exe 0x56856) again;
+    // no routine stores another value. Every caption, label and text box line draws with %C(0, 0)%C(DS:3C02, ink)
     public int CaptionInk { get; set; } = GuiControls.CaptionInkIndex;
 
     /// <inheritdoc />

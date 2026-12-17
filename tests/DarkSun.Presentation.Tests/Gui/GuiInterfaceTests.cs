@@ -238,6 +238,40 @@ public sealed class GuiInterfaceTests(ITestOutputHelper output)
         Assert.False(rig.World.CommandBar.IsOpen);
     }
 
+    // GitHub issue #14: the USE screen opened from the Dark Sun icon while a corpse's six cells were open was drawn under the container, which the interface's draw made the top
+    // window. The original's windows keep the list's order: the screen opened later stays over the container (sub_8F535 does not close it)
+    [Fact]
+    public void AScreenOpenedOverTheContainerStaysOverItWhenTheInterfaceDraws()
+    {
+        if (InventoryRig.Open() is not { } rig)
+        {
+            return;
+        }
+        var ui = Interface(rig);
+        rig.World.Containers.Open(0);
+        // the container's window, 0x34BD (sub_6529C)
+        var container = rig.Stack.Windows.Windows.SingleOrDefault(window => window.Id == 0x34BD);
+        Assert.NotNull(container);
+
+        // the Dark Sun icon takes no press while the container suspends the scene (sub_27B2A, issue #13); the screen is opened directly, as any other route would
+        Assert.False(ui.Press(20, 15, false));
+        ui.OpenRememberedScreen((short)(rig.World.Screens.RememberedActor & 0xFF));
+        var spell = ui.SpellWindow;
+        Assert.NotNull(spell);
+        Assert.True(rig.World.Containers.IsOpen);
+
+        for (var pass = 0; pass < 2; pass++)
+        {
+            ui.Draw(rig.Stack);
+            var windows = rig.Stack.Windows.Windows;
+            Assert.True(windows.IndexOf(spell!) < windows.IndexOf(container!), "the USE screen is above the container");
+        }
+        // the container's corner, inside the USE screen, shows the screen's pixels: drawing the screen alone again changes nothing there
+        var before = rig.Stack.Screen.Pixels.ToArray();
+        rig.Stack.Manager.ShowWindow(spell);
+        Assert.Equal(0, Changed(rig.Stack, before, container!.X + 2, container.Y + 2, container.X + 2, container.Y + 2));
+    }
+
     [Fact]
     public void TheEffectKeyOpensTheEffectScreenForTheSelectedMember()
     {

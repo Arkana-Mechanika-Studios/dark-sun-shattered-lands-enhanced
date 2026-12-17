@@ -1,6 +1,8 @@
 using DarkSun.Core.Frontend;
 using DarkSun.Core.Objects;
+using DarkSun.Core.World;
 using DarkSun.Core.World.Inventory;
+using DarkSun.Core.World.PartyScreens;
 using DarkSun.Presentation.Gui;
 using DarkSun.Presentation.Gui.Interface;
 using DarkSun.Presentation.Gui.Inventory;
@@ -92,6 +94,84 @@ public sealed class GuiInterfaceSceneTests(ITestOutputHelper output)
         Assert.False(ui.Press(20, 15, false));
         Assert.False(ui.Press(20, 15, true));
         Assert.Null(ui.SpellWindow);
+    }
+
+    // orig: sub_27B2A (the suspension the command bar's opener sub_6B757 makes) clears the user field of the scene window's control 0x3E9, the panel's callback 1587:0059, and sub_27CC9
+    // gives it back; a control without one gets no notification (sub_39220). Issue #13: the pointer crossing the icon while the bar was up applied the input modes 1 and 0 and left the
+    // wait cursor 0x177A over the bar, which the bar's own sub_29C89(0) did not take back (DS:497E already named it)
+    [Fact]
+    public void ThePointerCrossingTheIconWhileTheCommandBarIsUpLeavesTheDefaultCursor()
+    {
+        if (InventoryRig.Open() is not { } rig)
+        {
+            return;
+        }
+        var ui = Interface(rig);
+        // the input modes choose the cursor through the stack's selector, as the game's host does (SdlRequestDevices.SetCursor)
+        rig.World.Engine.Host = new CursorHost(rig.Stack);
+        var input = rig.World.Engine.Input;
+        input.CursorSource = 0;
+        input.Set(1);
+        ui.OpenCommandBar();
+        Assert.Equal(SceneModes.Suspended, rig.World.SceneMode);
+        Assert.Equal(GuiCursorResource.Default, rig.Stack.CursorImages.Resource);
+        var frame = ui.Frame.Frame;
+
+        ui.PointerMoved(20, 15);
+        ui.PointerMoved(160, 100);
+        // the pointer enters the bar's own control: its hover callback applies the input mode 0 (sub_6B91D)
+        rig.World.CommandBar.Hover(GuiMessage.Of(0, CommandBarWindow.BarControl, GuiPointerAction.Enter));
+
+        Assert.Equal(GuiCursorResource.Default, rig.Stack.CursorImages.Resource);
+        Assert.Equal(frame, ui.Frame.Frame);
+        Assert.Equal(0, input.UpdateMode);
+    }
+
+    // the request host of the game as far as the cursor goes: the input mode's cursor is selected on the stack
+    private sealed class CursorHost(GuiStack stack) : IRequestHost
+    {
+        public bool CursorOverrideActive() => false;
+        public int CursorOverrideResource() => 0;
+        public void ReleaseOverlayBuffer() { }
+        public void SetCursor(int resource, bool service) => stack.CursorImages.Select(resource, service ? 1 : 0);
+        public short LoadAnimation(int resource) => NullRequestHost.Instance.LoadAnimation(resource);
+        public ushort AnimationSelector(int slot, int entry) => 0;
+        public int ResolveItemTemplate(int actor) => NullRequestHost.Instance.ResolveItemTemplate(actor);
+        public int CreateView(int template, int x, int y) => -1;
+        public void RedrawView() { }
+        public void AnimateView(int actor) { }
+        public void ReleaseView() { }
+        public int CreateReplacement(int template, int x, int y, int z, int visibleClass, int flags) => NullRequestHost.Instance.CreateReplacement(template, x, y, z, visibleClass, flags);
+    }
+
+    [Fact]
+    public void APressOnTheIconWhileTheCommandBarIsUpIsNotTakenAndTheIconWorksAgainOnceTheBarIsGone()
+    {
+        if (InventoryRig.Open() is not { } rig)
+        {
+            return;
+        }
+        var ui = Interface(rig);
+        rig.World.Engine.Input.CursorSource = 0;
+        rig.World.Screens.RememberedActor = 0;
+        rig.World.Screens.RememberedScreen[0] = RememberedScreenKind.Inventory;
+        ui.OpenCommandBar();
+
+        Assert.False(ui.Press(20, 15, false));
+        Assert.False(ui.Press(20, 15, true));
+        Assert.Equal(CharacterScreen.None, rig.World.Screens.Open);
+        Assert.Null(ui.QuickSpellsWindow);
+        Assert.Null(ui.SpellWindow);
+
+        // the bar's EXIT closes it and resumes the scene (sub_6B2B0): the panel has its callback again
+        var bar = rig.World.CommandBar.GuiWindow!;
+        bar.MessageCallback!(GuiMessage.ControlPressed(CommandBarWindow.ExitButton));
+        Assert.Equal(SceneModes.Running, rig.World.SceneMode);
+        ui.PointerMoved(160, 100);
+        ui.PointerMoved(20, 15);
+        Assert.Equal(1, ui.Frame.Frame);
+        Assert.True(ui.Press(20, 15, false));
+        Assert.Equal(CharacterScreen.Inventory, rig.World.Screens.Open);
     }
 
     [Fact]

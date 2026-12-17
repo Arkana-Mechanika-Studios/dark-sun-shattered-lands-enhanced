@@ -99,7 +99,9 @@ public sealed class CharacterScreensHostTests(ITestOutputHelper output)
     // Pins moved by the screen witness (the x4 recordings, 2026-11-25): the screens are drawn with the cursor off the page (GuiStack.WithoutCursor), the statistics opener ends with the arrow
     // (sub_6C103(0x11771)); the packets sweeps/screens/cr16-screen-*-x4 compare both screens with the original's displayed page
     // the pixel pins: the screens of SAVE01's party's first member as the host puts them on the world window's page (cleared, so nothing of a world shows), the ARGB words' hash
-    private const string InventoryPin = "BFA8421EE6279598188B70F01D197A1D15544385C31C418CD3D73BA16FC98D91";
+    // Moved by issue #13 (2026-12-17): the stack now starts with the captions' ink entry 0xFE that the start-up sub_6AA78 stores (DS:3C02), so the DROP and SPLIT labels are in their ink
+    // (104 pixels, black before because this rig builds no text window, which set the entry in the game)
+    private const string InventoryPin = "58FD52D7FC371B04652C0C5DD91405CBB8B19946FCC72932F88984431A73FC8B";
     private const string StatisticsPin = "78B3DD71C7A41AAF1ED92CDE4A05E25BC60C70FFD56B99EA055FEE1E28643523";
 
     private static string Hash(uint[] pixels) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Runtime.InteropServices.MemoryMarshal.AsBytes<uint>(pixels)));

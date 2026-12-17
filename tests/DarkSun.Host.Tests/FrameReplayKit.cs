@@ -126,8 +126,6 @@ internal static class FrameReplayKit
             objects.AddRange([shared2, region]);
             return new RendererWorldView(new WorldRenderer(region, shared, shared2, resource));
         }, _ => { });
-        // orig: the scene set-up sub_60B90 (overlay 155) stores 0xFE in DS:3C02, the captions' ink entry; the product sets it where the text window is built (GuiTextWindow), which this replay does not build
-        gui.Stack.Text.CaptionInk = 0xFE;
         var screens = gui.CharacterScreens(game, folder, objects);
         var ui = new GuiInterface(gui.Stack, game.World, GuiArt.Load(resource, OriginalFrameReplayTests.Archive("GPLDATA.GFF")), screens,
             new GuiInterfaceHost(game.Update.Stepping, (viewX, viewY, screenX, screenY) => game.View.ObjectAt(game.World, viewX, viewY, screenX, screenY) ?? -1));

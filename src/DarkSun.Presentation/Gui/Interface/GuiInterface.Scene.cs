@@ -30,6 +30,10 @@ public sealed partial class GuiInterface
     // default cursor (sub_6C103 (0x11771)); the word 4 (leaving, exe 0x1AD22) draws the frame 0 and applies the input mode DS:11B8 again
     // orig: sub_277F3 registers 1587:0059 on the scene window with the mask 0x166; the frames it draws are the panel's (sub_2956E draws the picture at (10, 10)); the panel's rectangle
     // is the one of sub_2994A
+    // orig: the suspension sub_27B2A exe 0x1CF2A clears the callback (sub_6BD48(38BB:0000, 0x3E9, 0, 0)) and the resume sub_27CC9 exe 0x1D0C9 gives it back (sub_6BD48(38BB:0000, 0x3E9,
+    // 1587:0059, 0x166)); a control whose user field is 0 gets no notification (sub_39220, GuiNotifications.Send). So while the scene is suspended (DS:0BC9 = 2: the command bar, the
+    // options, a popup) the GUI still follows the pointer onto and off the panel but nothing is drawn and no input mode is applied: the entering's mode 1 then the leaving's mode
+    // DS:11B8 (0 while suspended) left the wait cursor 0x177A over the command bar, which the bar's own sub_29C89(0) could not take back (DS:497E already named it; issue #13)
     public void PointerMoved(int x, int y)
     {
         var over = Inside(x, y, FrameLeft, FrameTop, FrameRight, FrameBottom) && PanelActive;
@@ -38,6 +42,10 @@ public sealed partial class GuiInterface
             return;
         }
         _overPanel = over;
+        if (!PanelCallbackRegistered)
+        {
+            return;
+        }
         if (over)
         {
             Frame.Draw(Page, 1, 1);
@@ -60,9 +68,11 @@ public sealed partial class GuiInterface
     /// <returns>true when the panel took the press</returns>
     // orig: the same callback, the word 0x40 (the left press, exe 0x1AD4A): sub_2956E (0, 1, 1), then the screen by the word DS:4971 + 2 * DS:4970 (1 sub_916D2, 2 sub_7536B (slot, 0x270F),
     // 4 sub_866C7, any other sub_8F535) for the actor DS:4970, then sub_29325; the word 0x100 (the right press, exe 0x1AD3D): the quick spell window sub_5FFBC (DS:4979)
+    // orig: no press reaches the panel while the scene is suspended (sub_27B2A cleared the control's callback, see PointerMoved): a press on the icon with the command bar up opened a
+    // screen or the quick spell window over the bar's suspension, which they then did not resume (issue #13)
     public bool Press(int x, int y, bool right)
     {
-        if (!Inside(x, y, FrameLeft, FrameTop, FrameRight, FrameBottom) || !PanelActive)
+        if (!Inside(x, y, FrameLeft, FrameTop, FrameRight, FrameBottom) || !PanelActive || !PanelCallbackRegistered)
         {
             return false;
         }
@@ -79,6 +89,9 @@ public sealed partial class GuiInterface
 
     // the panel's callback works while the active actor is below 4 (a signed compare)
     private bool PanelActive => _world.Engine.Input.CursorSource < PartyRoster.Size;
+
+    // the panel's control has its callback: not while the scene is suspended (sub_27B2A sets the user field of the scene window's control 0x3E9 to 0, sub_27CC9 sets it again)
+    private bool PanelCallbackRegistered => _world.SceneMode != SceneModes.Suspended;
 
     /// <summary>Opens the screen a party member last used: the statistics, the inventory, the effect screen or the spell and psionic screen.</summary>
     /// <param name="slot">the party slot</param>

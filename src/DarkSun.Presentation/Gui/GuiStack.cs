@@ -98,6 +98,9 @@ public sealed class GuiStack : IGuiMessageSource
         Engine.Glyphs = Glyphs;
         TextContext = new TextContext { Surface = ScreenSurface, Font = Fonts.Text };
         Text = new GuiTextPainter(Fonts, Draw, Engine, TextContext, clippedText, Glyphs, Dirty);
+        // orig: the start-up sub_6AA78 stores 0xFE in DS:3C02 (the captions' ink entry) right after the colour slots of Colors.SetStartUp (exe 0x61104), before the title opens; the
+        // interface reload sub_60CF5 does the same (exe 0x56856). Every label, caption and text box line of the title and the game therefore puts its ink in the glyphs' body colour
+        Text.CaptionInk = GuiTextPainter.GlyphBody;
         Widgets = new GuiWidgetPainter(shapes, bitmaps, Fonts);
         Text.SelectUiFont();
 

@@ -150,4 +150,82 @@ public sealed class FrontSaveHostTests(ITestOutputHelper output) : IDisposable
         window.Key(SdlNative.SdlKeyEscape);
         Assert.Null(requested);
     }
+
+    // the slot buttons' labels and the caption box's line are drawn in the input mode 4 colours of sub_29D26 (the selector's opener sub_7CE1D sets the mode): the ordinary label in GUI colour
+    // slot 5 (0x1B, light grey), the pressed button (the selected slot, status bit 0, sub_3A5F6) in slot 9 (0x4D, red), each ink put in the glyphs' body entry 0xFE that the start-up sub_6AA78
+    // stores in DS:3C02; with the image's 0xFD there the glyphs kept their own colour 0xFE and every text was black (issue #13)
+    [Fact]
+    public void TheSelectorsLabelsAreLightGreyAndTheSelectedSlotIsRedAsInTheOriginal()
+    {
+        var folder = GameDirectory.Locate();
+        if (folder is null || !File.Exists(Path.Combine(folder, "RESOURCE.GFF")))
+        {
+            output.WriteLine("NOT REPLAYABLE: the player's game is not at hand");
+            return;
+        }
+        GffArchive Archive(string name) => GffArchive.Parse(File.ReadAllBytes(Path.Combine(folder, name)));
+        var resource = Archive("RESOURCE.GFF");
+        var gui = GuiArt.Load(resource, Archive("GPLDATA.GFF"), Archive("SEGOBJEX.GFF"), resource);
+        Directory.CreateDirectory(_folder);
+        foreach (var (number, caption) in new[] { (1, "One"), (2, "Two"), (3, "Three") })
+        {
+            var bytes = new byte[45];
+            System.Text.Encoding.Latin1.GetBytes(caption).CopyTo(bytes, 0);
+            File.WriteAllBytes(Path.Combine(_folder, SaveSlots.SlotFile(number)), new GffBuilder().Add(GffTag.Parse("STXT"), SaveGame.CaptionId, bytes).Build().ToBytes());
+        }
+        const int Grey = 0x1B, Red = 0x4D, Shade = 0x11, GlyphBody = 0xFE;
+        const string Button = DarkSun.Core.Frontend.GuiControlTag.Button;
+        var first = DarkSun.Core.Frontend.SaveMenu.FirstSlotControl;
+
+        var window = new SaveMenuWindow(gui, _folder);
+        Assert.True(window.Open(null, load: true));
+        Assert.Equal(GlyphBody, window.Stack.Text.CaptionInk);
+        List<int> Pixels(string tag, int id)
+        {
+            var open = window.Window!;
+            var control = open.Controls.Find(tag, id)!;
+            var page = window.Stack.Screen;
+            var found = new List<int>();
+            for (var y = open.Y + control.Top; y < open.Y + control.Top + control.Height; y++)
+            {
+                for (var x = open.X + control.Left; x < open.X + control.Left + control.Width; x++)
+                {
+                    found.Add(page.Pixels[y * page.Width + x]);
+                }
+            }
+            return found;
+        }
+        static int Count(List<int> pixels, int colour) => pixels.Count(p => p == colour);
+        var selected = Pixels(Button, first);
+        var other = Pixels(Button, first + 1);
+        var empty = Pixels(Button, first + 5);
+        var box = Pixels(DarkSun.Core.Frontend.GuiControlTag.Ebox, DarkSun.Core.Frontend.SaveMenu.CaptionField);
+        output.WriteLine($"selected: red {Count(selected, Red)} grey {Count(selected, Grey)}; other: grey {Count(other, Grey)} red {Count(other, Red)} shade {Count(other, Shade)}; " +
+            $"empty: grey {Count(empty, Grey)} red {Count(empty, Red)} shade {Count(empty, Shade)}; box: grey {Count(box, Grey)}");
+        Assert.Equal((Grey, Red), (window.Stack.Colors[5], window.Stack.Colors[9]));
+        Assert.True(Count(selected, Red) > Count(empty, Red), "the selected slot's label is red");
+        Assert.True(Count(other, Grey) > Count(empty, Grey), "a filled slot's label is light grey");
+        Assert.Equal(Count(empty, Red), Count(other, Red));
+        Assert.True(Count(other, Shade) > Count(empty, Shade), "the glyphs' shade is colour 0x11");
+        Assert.True(Count(box, Grey) > 0, "the caption box's line is light grey");
+        Assert.All(new[] { selected, other, empty, box }, pixels => Assert.DoesNotContain(GlyphBody, pixels));
+        window.Key(SdlNative.SdlKeyEscape);
+
+        // the save selector is the same window, opener and input mode
+        var save = TestInputs.Save("SAVE01.SAV");
+        if (save is null)
+        {
+            output.WriteLine("the save selector's part needs the maintainers' saved game SAVE01.SAV (not published)");
+            return;
+        }
+        var session = GameSession.Open(folder, save, new NoText(), (region, shared, objects) => new RendererWorldView(new WorldRenderer(region, shared, objects, resource)), _ => { });
+        Assert.True(window.Open(session, load: false));
+        selected = Pixels(Button, first);
+        other = Pixels(Button, first + 1);
+        empty = Pixels(Button, first + 5);
+        Assert.True(Count(selected, Red) > Count(empty, Red), "the save selector's selected slot is red");
+        Assert.True(Count(other, Grey) > Count(empty, Grey), "the save selector's labels are light grey");
+        Assert.All(new[] { selected, other, empty }, pixels => Assert.DoesNotContain(GlyphBody, pixels));
+        window.Key(SdlNative.SdlKeyEscape);
+    }
 }

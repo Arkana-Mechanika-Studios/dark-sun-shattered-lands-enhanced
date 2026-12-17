@@ -290,16 +290,23 @@ public sealed partial class GuiInterface
     /// <summary>The windows of the stack that are open (the interface's and the screens'), bottom to top (a driving aid's report).</summary>
     public IReadOnlyList<GuiOpenWindow> OpenWindowList() => [.. _stack.Windows.Windows];
 
-    // the interface windows that are open, bottom to top
-    private IEnumerable<GuiOpenWindow> OpenWindows()
+    // the interface windows that are open, bottom to top in the stack's own order (the list's head is the top window: a new window is put there, GuiWindowList.Build)
+    // orig: the original draws its windows again in the list's order (the redraw chain sub_36F13), so a window opened later stays over one opened before it. A fixed order here,
+    // with Draw's ShowWindow moving each window to the head, drew the six-cell container over the USE screen opened on it from the Dark Sun icon and made the container the top
+    // window (GitHub issue #14)
+    private List<GuiOpenWindow> OpenWindows()
     {
-        foreach (var window in new[] { _world.CommandBar.IsOpen ? _world.CommandBar.GuiWindow : null, _spellOpener?.GuiWindow, _effectOpener?.GuiWindow, _options?.GuiWindow, _roster?.GuiWindow, _pickers?.Window, _actionMenu?.GuiWindow,
-            _world.Containers.IsOpen ? CharacterScreens.ContainerWindow : null })
+        GuiOpenWindow?[] interfaceWindows = [_world.CommandBar.IsOpen ? _world.CommandBar.GuiWindow : null, _spellOpener?.GuiWindow, _effectOpener?.GuiWindow, _options?.GuiWindow,
+            _roster?.GuiWindow, _pickers?.Window, _actionMenu?.GuiWindow, _world.Containers.IsOpen ? CharacterScreens.ContainerWindow : null];
+        var list = _stack.Windows.Windows;
+        var open = new List<GuiOpenWindow>();
+        for (var index = list.Count - 1; index >= 0; index--)
         {
-            if (window is not null && _stack.Windows.Windows.Contains(window))
+            if (Array.IndexOf(interfaceWindows, list[index]) >= 0)
             {
-                yield return window;
+                open.Add(list[index]);
             }
         }
+        return open;
     }
 }

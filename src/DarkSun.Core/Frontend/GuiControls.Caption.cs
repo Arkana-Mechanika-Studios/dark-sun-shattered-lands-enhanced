@@ -28,9 +28,10 @@ public sealed partial class GuiControls
     public const int CaptionLength = 24;
 
     /// <summary>
-    /// The font colour-map entry that carries a caption's ink (the word at DS:3C02; the program image holds 0x00FD and no routine was found writing it).
+    /// The font colour-map entry that carries a caption's ink as the callers name it (the word at DS:3C02; the program image holds 0x00FD). The painter maps it to the entry the
+    /// start-up stored (GuiTextPainter.CaptionInk: 0xFE, written by sub_6AA78 exe 0x61104 and sub_60CF5 exe 0x56856).
     /// </summary>
-    // UNCERTAIN: constant in every routine read (sub_389FA draws with it, the widget draw routines read it); taken from the image, not from a trace
+    // sub_389FA, sub_3A5F6, sub_37612 and sub_3C4ED push the word DS:3C02 (word_57162) as the %C entry
     public const int CaptionInkIndex = 0xFD;
 
     /// <summary>The draw-flags bit that says a control shows its caption.</summary>
