@@ -30,7 +30,9 @@ public sealed class GuiPartyPresentation(GuiStack stack, GameWorld world, GuiInt
     public void DrawInterfaceBitmap(int number, int x, int y, int mode) => Kit.Pieces.Draw(number, x, y, mode);
 
     /// <inheritdoc />
-    public void DrawSlotFrame(int x, int y, int frame) => Kit.Pieces.Draw(FrameSet, x, y, frame);
+    // DIVERGENCE: drawn with the cursor off the page while it lies there (GuiStack.UnderCursor): sub_78AC0 carries the frame over to the shown page with sub_3F440, which draws the cursor
+    // into the copy; on the one page the cursor's next erase put back the pixels it had saved before the frame (GitHub issue #15)
+    public void DrawSlotFrame(int x, int y, int frame) => _stack.UnderCursor(() => Kit.Pieces.Draw(FrameSet, x, y, frame));
 
     /// <inheritdoc />
     public void DrawIcon(int icon, int x, int y) => LoadIcon(icon)?.Draw(x, y, 0);
@@ -42,7 +44,9 @@ public sealed class GuiPartyPresentation(GuiStack stack, GameWorld world, GuiInt
         {
             return;
         }
-        piece.Draw(x, y, frame);
+        // DIVERGENCE: drawn with the cursor off the page while it lies there (GuiStack.UnderCursor), as DrawSlotFrame: the inventory cell's pressed and hover frames (sub_75F08) are drawn
+        // where the cursor stands (GitHub issue #15)
+        _stack.UnderCursor(() => piece.Draw(x, y, frame));
         if (present)
         {
             _stack.Display.Present();

@@ -343,7 +343,11 @@ internal sealed class CharacterScreensHost
             _stackScreens.Close();
             Settled();
         }
-        if (_wasOpen && !open && !creating)
+        // orig: the callers resume the scene after the closer (the EXIT of sub_7929B: sub_27CC9 unless DS:0BC9 is 0), not those that hand it to another window: the PARTY button
+        // (sub_7929B's case 0x2C2C) and Tab (sub_79E43) run the closer and then open the command bar (sub_6B757), whose suspension (sub_27B2A) holds until the bar's own exits resume it.
+        // A window left on the stack has the scene. Resumed under the bar, the scene's input mode 1 came back (sub_2816C: DS:497E the arrow's), so the bar's own sub_29C89(0) (the
+        // pointer entering it, sub_6B91D) chose the wait cursor 0x177A, which the suspension had named already in the original: the hourglass stayed over the bar (GitHub issue #15)
+        if (_wasOpen && !open && !creating && _gui.Stack.Windows.Windows.Count == 0)
         {
             _session.World.ResumeScene();
         }

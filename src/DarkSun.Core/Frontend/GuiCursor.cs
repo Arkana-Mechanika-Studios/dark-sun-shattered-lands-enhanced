@@ -85,6 +85,10 @@ public sealed partial class GuiCursor<TBitmap>(IGuiCursorSurfaces<TBitmap> surfa
 
     private PageState _pageState;
 
+    /// <summary>Whether the bitmap cursor's pixels are on the page now (drawn, and not erased since).</summary>
+    // DIVERGENCE: not a cell of the original; the one-page host's drawings under the cursor take it off first while it is there (GuiStack.UnderCursor)
+    public bool OnPage => _pageState == PageState.Drawn;
+
     /// <summary>
     /// The host draws on one page and never flips (the stack's setting). The nested erase and draw pairs of the original, which only work with the flip's two pages, are then made safe: a draw that
     /// finds the bitmap cursor still on the page takes it off first, and an erase that finds it already taken off does nothing. Off (the original's behaviour, which the unit and differential cases pin) by default.

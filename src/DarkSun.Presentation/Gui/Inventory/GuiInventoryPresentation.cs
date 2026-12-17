@@ -50,7 +50,8 @@ public sealed class GuiInventoryPresentation(GuiInventoryKit kit, GameWorld worl
     {
         if (Window is { } canvas && CellRectangles.TryGet(canvas.Controls, cell, out var rectangle))
         {
-            _kit.Pieces.Draw(FrameSet, rectangle.Left, rectangle.Top, bitmap);
+            // DIVERGENCE: drawn with the cursor off the page while it lies there (GuiStack.UnderCursor): a click's cell and legal-cell frames are drawn where the cursor stands (GitHub issue #15)
+            _kit.Stack.UnderCursor(() => _kit.Pieces.Draw(FrameSet, rectangle.Left, rectangle.Top, bitmap));
         }
     }
 
@@ -63,7 +64,8 @@ public sealed class GuiInventoryPresentation(GuiInventoryKit kit, GameWorld worl
     // (left + 1, top + 1, left + 16, top + 16) (sub_1C02D; none made: nothing is drawn and the routine ends) at (left + 1, top + 1), the surface freed (sub_2D205); DS:38D2 = 1 and the
     // bitmap freed (sub_3FB3C)
     // C: the centring is done in 16-bit words on the non-negative remainders of a bitmap of 16 or less
-    // DIVERGENCE: the bitmap is not freed (the decoded picture is garbage collected); the page is the stack's one page
+    // DIVERGENCE: the bitmap is not freed (the decoded picture is garbage collected); the page is the stack's one page, drawn with the cursor off it while it lies there
+    // (GuiStack.UnderCursor: a click's item is drawn where the cursor stands, GitHub issue #15)
     public void DrawCellItem(int cell)
     {
         if (Window is not { } canvas)
@@ -81,7 +83,7 @@ public sealed class GuiInventoryPresentation(GuiInventoryKit kit, GameWorld worl
         var drawing = _kit.Stack.Drawing;
         if (width <= BoxSize && height <= BoxSize)
         {
-            drawing.DrawBitmap(_kit.Page, (short)(left + ((BoxSize - width) >> 1) + 1), (short)(top + ((BoxSize - height) >> 1) + 1), 0, picture.Bitmap, 0);
+            _kit.Stack.UnderCursor(() => drawing.DrawBitmap(_kit.Page, (short)(left + ((BoxSize - width) >> 1) + 1), (short)(top + ((BoxSize - height) >> 1) + 1), 0, picture.Bitmap, 0));
         }
         else
         {
@@ -90,7 +92,7 @@ public sealed class GuiInventoryPresentation(GuiInventoryKit kit, GameWorld worl
             {
                 return;
             }
-            drawing.DrawBitmap(surface, left + 1, top + 1, 0, picture.Bitmap, 0);
+            _kit.Stack.UnderCursor(() => drawing.DrawBitmap(surface, left + 1, top + 1, 0, picture.Bitmap, 0));
             drawing.DeleteSurface(surface);
         }
         _kit.Stack.Cursor.RedrawPending = 1;

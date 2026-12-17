@@ -292,6 +292,27 @@ public sealed class GuiStack : IGuiMessageSource
         Cursor.Draw();
     }
 
+    /// <summary>
+    /// Runs a drawing that may lie under the software cursor: with the cursor on the page it is drawn as <see cref="WithoutCursor"/> draws (the cursor erased before, drawn again after, so
+    /// that the pixels it saves are the new ones); a cursor that is off the page stays off. The original draws such pictures on the work page and carries the rectangle over to the shown page
+    /// with the cursor drawn into the copy (sub_3F440, after the frame of sub_78AC0) or flips the pages (sub_284FD), so its cursor never saves pixels that a later drawing changes. On the
+    /// stack's one page a picture drawn over the cursor's rectangle was put back to what it was by the cursor's next erase, which brings back the pixels saved before the drawing
+    /// (GitHub issue #15: the hover frames of the inventory cells left pieces of their rectangle around the cells the held item's cursor had passed over)
+    /// </summary>
+    // DIVERGENCE: the one-page host (see WithoutCursor)
+    public void UnderCursor(Action draw)
+    {
+        ArgumentNullException.ThrowIfNull(draw);
+        if (Cursor.OnPage)
+        {
+            WithoutCursor(draw);
+        }
+        else
+        {
+            draw();
+        }
+    }
+
     /// <summary>Shows the page, then waits for a number of retraces: the pause of a button flash or of a label left on the screen.</summary>
     // orig: sub_70F38 exe 0x67948 (ovl_170/sub_70f38.c), after the page shown (sub_284FD)
     public void Delay(int retraces)
