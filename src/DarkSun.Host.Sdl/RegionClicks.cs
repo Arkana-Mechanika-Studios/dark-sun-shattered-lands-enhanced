@@ -116,7 +116,8 @@ internal sealed class RegionClicks : IObjectActions, ISceneInput
     {
         if (!right)
         {
-            return Walk(x, y).ToString();
+            // orig: the view control's word 0x40 (CombatCommands.ViewPress): a suspended scene's container and details close first; the click is sub_25F48 only with the scene running
+            return world.CombatInput.ViewPress(x, y) ? Walk(x, y).ToString() : "no click now";
         }
         if (!world.CombatInput.CycleMode(sceneMode))
         {

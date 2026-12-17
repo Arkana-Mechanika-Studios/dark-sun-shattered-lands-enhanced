@@ -168,6 +168,59 @@ public sealed class CombatCommands(GameWorld world)
         return (CombatByte(open, CombatRecords.Flags) & NotPlayerControlled) == 0;
     }
 
+    /// <summary>
+    /// The left button pressed on the view, before the click itself: with the scene suspended, an open six-cell container gives the held item to the party member pressed on (and its
+    /// cells are rebuilt) or else closes (which resumes the scene), and an open item details window closes. The answer says whether the press then goes on to
+    /// <see cref="LeftClick"/>: only while the scene runs (as it does again after the container closed), outside combat or with a party member active.
+    /// </summary>
+    /// <param name="screenX">the press's x on the 320 x 200 view</param>
+    /// <param name="screenY">the press's y</param>
+    /// <returns>true when the press is a click of the input mode (sub_25F48)</returns>
+    // orig: the view control's handler exe 0x1BCC3 (1587:1053), the notification 0x40 of its table at 1587:12D9 (1587:10D6, m3_chunk_01BCF7): DS:0BBF (a press held) set or
+    // DS:0BC9 0 end it; DS:0BC9 2 or 3 (suspended): with the window 3E5F:0008 sub_29D26 (1) (the interface colours), 2D87:0004 (window, 0x1194), sub_364D8 (window), sub_284FD (1) and the
+    // end; with 3E5F:0000 set the end; with the container's window DS:4952: when an item is held (sub_7BEE0, ItemTrade.HasHeldItem) and the object under the press (sub_25F2F,
+    // sub_30752) is 0..3 (signed), 4281:006B (sub_7C5F0, ItemTrade.GiveHeldToMember) of it and 41D5:004D (sub_65B79, ContainerInventory.Rebuild), else 41D5:0048 (sub_65E7D,
+    // ContainerInventory.Close); with the action window 3839:0000, 41F9:0020 (overlay 162) and sub_39A8E when nothing is under the press; with the item details window 40DF:0000, sub_92316
+    // (ItemUse.CloseDetails) and sub_39A8E when nothing is under the press; with 3E5F:0004, 42CA:002A; with the command bar 38CC:0000, 420D:002F, sub_27CC9 and, when nothing is
+    // under the press, sub_39A8E, sub_284FD (1) and the end. Then (any DS:0BC9 other than 0): 377E:0019 (the combat word) not 0 with DS:4979 at 4 or more, or DS:0BC9 not 1, end
+    // it; else DS:0BBF = 1 and sub_25F48 (LeftClick). So a press on the scene closes the container and, with the scene running again, walks or acts in the input mode at once
+    // (mode 3 when an item stayed in hand: sub_65E7D sets it and runs the item's use, sub_13C77) (GitHub issue #14)
+    // DIVERGENCE: only the container and item details steps are ported; the steps of 3E5F:0008 (the string dialog's edit window), 3E5F:0000, the action window, 3E5F:0004 and the
+    // command bar are not (UNCERTAIN: what 3E5F:0000, 41F9:0020, 42CA:002A and 420D:002F are or do was not traced). The press-held word DS:0BBF is the
+    // host's (it acts on the press once). sub_39A8E (the display refresh) is the host's, which presents whole frames
+    public bool ViewPress(int screenX, int screenY)
+    {
+        var scene = world.SceneMode;
+        if (scene == SceneModes.None)
+        {
+            return false;
+        }
+        if (scene is SceneModes.Suspended or SceneModes.Resuming)
+        {
+            if (world.Containers.IsOpen)
+            {
+                if (world.ItemTrade.HasHeldItem && HitTest(screenX, screenY) is { } hit && (short)hit is >= 0 and < PartyRoster.Size)
+                {
+                    world.ItemTrade.GiveHeldToMember(hit);
+                    world.Containers.Rebuild();
+                }
+                else
+                {
+                    world.Containers.Close();
+                }
+            }
+            if (world.ItemUse.DetailsOpen)
+            {
+                world.ItemUse.CloseDetails();
+            }
+        }
+        if (Combat != 0 && (short)world.Engine.Input.CursorSource >= PartyRoster.Size)
+        {
+            return false;
+        }
+        return world.SceneMode == SceneActive;
+    }
+
     /// <summary>A left click at a screen point of the 320 x 200 view.</summary>
     // orig: sub_25F48: the mode switch DS:11B8 - 1 (1..5), anything else does nothing
     public ClickResult LeftClick(int screenX, int screenY)

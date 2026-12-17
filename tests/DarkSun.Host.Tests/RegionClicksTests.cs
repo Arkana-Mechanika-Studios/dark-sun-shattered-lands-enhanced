@@ -277,6 +277,22 @@ public sealed class RegionClicksTests
         Assert.Equal(HoverCursor.LookNothing, game.Clicks.PointerAt(100, 50));
     }
 
+    // orig: the view control's word 0x40 (CombatCommands.ViewPress): sub_25F48 only with the scene running (DS:0BC9 1); GitHub issue #14
+    [Fact]
+    public void ALeftPressIsAClickOfTheInputModeOnlyWhileTheSceneRuns()
+    {
+        var game = Build();
+        game.World.Engine.View.X = 16;
+        game.World.Engine.View.Y = 32;
+        game.World.SceneMode = SceneModes.Suspended;
+        Assert.Equal("no click now", game.Clicks.Click(100, 50, false, SceneModes.Suspended));
+        Assert.Equal(OrderKind.None, game.World.Orders.Kind(1));
+
+        game.World.SceneMode = SceneModes.Running;
+        Assert.Equal(nameof(WalkResult.ToTile), game.Clicks.Click(100, 50, false, SceneModes.Running));
+        Assert.Equal(OrderKind.Coordinate, game.World.Orders.Kind(1));
+    }
+
     [Fact]
     public void TheClockRunsAtNinetySixTicksPerSecond()
     {
