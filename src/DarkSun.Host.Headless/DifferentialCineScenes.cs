@@ -91,14 +91,14 @@ internal static class DifferentialCineScenes
         };
         var state = LoadScript(s);
         var plays = new List<int>();
-        var previous = Exercise.Observer;
-        Exercise.Observer = (kind, what) =>
+        // the flow's own observer: a sound another test plays at the same time is not counted, and the process-wide observer (CompletenessRecorder) still hears this one
+        var previous = Exercise.ScopedObserver;
+        Exercise.ScopedObserver = (kind, what) =>
         {
             if (kind == "sound")
             {
                 plays.AddRange([1, SoundEngine.DefaultVolume, SoundEngine.DefaultPan]);
             }
-            previous?.Invoke(kind, what);
         };
         int returned;
         try
@@ -107,7 +107,7 @@ internal static class DifferentialCineScenes
         }
         finally
         {
-            Exercise.Observer = previous;
+            Exercise.ScopedObserver = previous;
         }
         var records = s["plays"]!.AsArray().Count;
         PutNumbers(s, "plays", new[] { plays.Count / 3 }.Concat(plays).Concat(Enumerable.Repeat(0, records - 1 - plays.Count)));

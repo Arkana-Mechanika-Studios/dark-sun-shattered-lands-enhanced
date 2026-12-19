@@ -193,6 +193,14 @@ public sealed class CharacterScreens : IInventoryPresentation
     /// <summary>The message the last action left for the player (the original's message window text), or null.</summary>
     public string? Message { get; private set; }
 
+    /// <summary>
+    /// Whether the last left click on a cell went through the cell operation's end (a pick up, a placement, an exchange or a merge), after which the cursor and the
+    /// cells' frames follow what the cursor holds; false for a refused placement and for a click that did nothing.
+    /// </summary>
+    // orig: sub_77472 exe 0x6E2B2: the operations end at link 0509 / 0783 (the cell redrawn, the cursor and the frames, sub_284FD(1)); a refused placement
+    // (link 00FE) shows bitmap 6 and ends at link 081C, the exchange alone
+    public bool CellOperated { get; private set; }
+
     /// <summary>What the last operation that is not ported yet was (a stub's text), or null.</summary>
     public string? Notice { get; private set; }
 
@@ -572,8 +580,15 @@ public sealed class CharacterScreens : IInventoryPresentation
                 }
                 return ScreenResult.Drawn;
             default:
-                // DROP puts the held item on the ground at the member's place (overlay offset 0xE38: 4281:004D, the default cursor, sub_76FE8, sub_284FD (1)): not ported
-                return ScreenResult.NotPorted;
+                // orig: sub_758B1 overlay offset 0xE38 (DROP): with DS:17A0 -1 only the display exchange; else the held item onto the ground at the member's place
+                // (4281:004D, sub_7C458, out of the scene), the arrow cursor sub_6C103(0x11771), the plain frames sub_76FE8 and sub_284FD(1), ending at the common
+                // exit 0xF5C without a show of the window. Was "not ported" until 2026-12-18: DROP did nothing
+                if (State.HeldNode != -1)
+                {
+                    World.ItemTrade.DropFromInventory(State.SelectedActor);
+                    World.CellFrames.ResetFrames();
+                }
+                return ScreenResult.Drawn;
         }
     }
 
@@ -667,6 +682,7 @@ public sealed class CharacterScreens : IInventoryPresentation
     // UNCERTAIN: the order of the branches inside sub_77472 beyond the oracle's description (STEP6_ORACLE "Inventory and character-screen operations")
     public ScreenResult CellClick(int control, int action, int modifier)
     {
+        CellOperated = false;
         if (Open != CharacterScreen.Inventory || !InventoryCells.IsCellControl(control))
         {
             return ScreenResult.Ignored;
@@ -698,6 +714,7 @@ public sealed class CharacterScreens : IInventoryPresentation
             {
                 World.Inventory.Pickup(cell);
                 RebuildCells(Actor);
+                CellOperated = true;
             });
         }
         var held = HeldItem() ?? -1;
@@ -726,6 +743,7 @@ public sealed class CharacterScreens : IInventoryPresentation
                 }
             }
             RebuildCells(Actor);
+            CellOperated = true;
         });
     }
 

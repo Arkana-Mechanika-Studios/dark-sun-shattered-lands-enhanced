@@ -57,6 +57,7 @@ public sealed class InventoryCellCallback(GameWorld world, CellCallbackServices 
     private const int NoNode = -1;
     private const int IconField = CombatRecords.ItemIcon;
     private const int HeldCursorKind = 0;
+    private const int DefaultCursorKind = 1;
     private const int SceneInputMode = 4;
 
     private readonly GameWorld _world = world ?? throw new ArgumentNullException(nameof(world));
@@ -210,6 +211,10 @@ public sealed class InventoryCellCallback(GameWorld world, CellCallbackServices 
         {
             return;
         }
+        if (_world.Screens.CellOperated)
+        {
+            FollowHeld();
+        }
         if (_world.ItemHover.SecondaryGraph is null)
         {
             _services.DrawStats(window);
@@ -219,6 +224,31 @@ public sealed class InventoryCellCallback(GameWorld world, CellCallbackServices 
             Blit(r, Accepts(cell) ? HoverAcceptFrame : HoverFrame);
         }
         _services.Display.Present();
+    }
+
+    // the cursor and the cells' frames follow what the cursor holds once a cell operation is done: the held item's icon and the frames of the cells that take it, or the
+    // arrow and the plain frames
+    // orig: sub_77472 exe 0x6E2B2, link 07D5..081C: DS:17A0 not -1: sub_6C103(the held item's icon word +0x0C, 0) and sub_76EE9 (through 1FA9); else
+    // sub_6C103(0x11771) and sub_76FE8 (through 20A8); then sub_284FD(1)
+    // DIVERGENCE: the cell's own redraw before it (link 0783..07D2: its empty-cell bitmap and sub_7702F) is the rebuild's; the icon word is made first when it is
+    // still 0x270F, as the right press and the screen's draw do
+    private void FollowHeld()
+    {
+        if (HoldsItem)
+        {
+            var record = _world.CombatRecords.Item(HeldItem);
+            if ((ushort)CombatRecords.Word(record, IconField) == ObjectStore.NoObject)
+            {
+                CombatRecords.SetWord(record, IconField, _world.Containers.ItemIcon(HeldItem));
+            }
+            _services.SelectCursor(_world.Containers.HeldIcon(), HeldCursorKind);
+            _world.CellFrames.MarkLegalCells();
+        }
+        else
+        {
+            _services.SelectCursor(GuiCursorResource.Default, DefaultCursorKind);
+            _world.CellFrames.ResetFrames();
+        }
     }
 
     private void RightPressed(GuiMessage message, int cell, GuiRectangle r)

@@ -297,6 +297,53 @@ public sealed class InventoryCellCallbackTests
         Assert.DoesNotContain("stats", rig.Log);
     }
 
+    // orig: sub_77472 exe 0x6E2B2, link 07D5..081C: after the pick up the cursor is the held item's icon (sub_6C103(icon, 0)) and the cells get the frames of the
+    // legal cells (sub_76EE9: bitmap 4 or 5 each)
+    [Fact]
+    public void PickingUpAnItemMakesItsIconTheCursorAndFramesTheCellsThatTakeItAtOnce()
+    {
+        var rig = new Rig();
+        rig.Parts.World.Screens.OpenInventory(0);
+        rig.Parts.World.Inventory.Presentation = rig.Parts.Host;
+        rig.ClubInCell();
+        rig.Parts.Items[3 * 21 + 12] = 0x34;
+        rig.Parts.Items[3 * 21 + 13] = 0;
+        var screens = rig.Parts.World.Screens;
+        screens.Cells.Build(0);
+        var cell = Enumerable.Range(4, 26).First(c => screens.Cells.ItemAt(c) >= 0);
+        rig.Parts.Host.Log.Clear();
+        rig.Log.Clear();
+        rig.Parts.World.SpellWindow.GroupPictureArmed = true;
+
+        rig.Callback.Message(Rig.Event(GuiPointerAction.Release, InventoryCells.ControlOfCell(cell)));
+
+        Assert.True(rig.Parts.World.Screens.CellOperated);
+        Assert.NotEqual(-1, rig.Parts.World.Inventory.State.HeldNode);
+        Assert.Contains("cursor 34 0", rig.Log);
+        Assert.Contains(rig.Parts.Host.Log, entry => entry.StartsWith("frame 4 ", StringComparison.Ordinal));
+        Assert.Contains(rig.Parts.Host.Log, entry => entry.StartsWith("frame 29 ", StringComparison.Ordinal));
+    }
+
+    // orig: sub_77472 exe 0x6E2B2, link 00FE: a refused placement shows bitmap 6 and ends at link 081C, with neither the cursor nor the frames changed
+    [Fact]
+    public void ARefusedPlacementLeavesTheCursorAndTheFrames()
+    {
+        var rig = Empty();
+        rig.Parts.World.Screens.OpenInventory(0);
+        rig.Parts.World.Inventory.Presentation = rig.Parts.Host;
+        Array.Fill(rig.Parts.World.Inventory.State.CellMap, (short)-1);
+        rig.Hold(accepted: false);
+        rig.Log.Clear();
+        rig.Parts.World.SpellWindow.GroupPictureArmed = true;
+
+        rig.Callback.Message(Rig.Event(GuiPointerAction.Release));
+
+        Assert.Equal("That item cannot go there.", rig.Parts.World.Screens.Message);
+        Assert.False(rig.Parts.World.Screens.CellOperated);
+        Assert.DoesNotContain(rig.Log, entry => entry.StartsWith("cursor", StringComparison.Ordinal));
+        Assert.DoesNotContain(rig.Parts.Host.Log, entry => entry.StartsWith("frame ", StringComparison.Ordinal));
+    }
+
     // ---- the right press
 
     [Fact]

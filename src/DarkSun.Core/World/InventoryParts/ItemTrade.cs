@@ -232,6 +232,15 @@ public sealed class ItemTrade(GameWorld world)
         return heldCount + World.Contents.Gather(member).Count >= Slots ? -1 : position;
     }
 
+    /// <summary>The inventory's DROP: the held item goes onto the ground at the member's place (out of the scene) and the cursor is the arrow again.</summary>
+    /// <param name="member">the inventory's member (3931:025B), whose place is used when the followers are placed (DS:1168), else the selected member's</param>
+    // orig: sub_758B1 exe 0x6C6F1, overlay offset 0xE38 (DROP 0x33F4): sub_7C458(x DS:669D, y DS:669F of the member, 0), sub_6C103(0x11771)
+    public void DropFromInventory(int member)
+    {
+        DropAt(member, false);
+        Presentation.SetPrompt(GuiCursorResource.Default, 1);
+    }
+
     // sub_7C458 at the pixel position of a party member's actor (the selected member's when DS:1168 is 0)
     private void DropAt(int member, bool inScene)
     {

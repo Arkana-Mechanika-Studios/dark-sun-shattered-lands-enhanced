@@ -228,6 +228,28 @@ public sealed class ItemTradeTests
         Assert.Equal(-1, w.World.Inventory.State.HeldNode);
     }
 
+    // orig: sub_758B1 exe 0x6C6F1, overlay offset 0xE38 (DROP 0x33F4): sub_7C458(x, y of the member, 0), sub_6C103(0x11771), sub_76FE8; the window is not shown again
+    [Fact]
+    public void TheInventorysDropPutsTheHeldItemOnTheGroundAtTheSelectedMembersPlaceAndGivesBackTheArrow()
+    {
+        var (w, creations) = Trade();
+        w.World.Screens.OpenInventory(0);
+        w.Describe(4, 55, 3, 0);
+        w.Hold(4);
+        w.World.Inventory.State.HeldNode = 0;                               // DS:17A0, as a pick up leaves it
+        w.World.Registers.SelectedActor = 1;
+        w.World.Actors.SetCachedPosition(1, 50, 60);
+        w.World.Actors.SetCachedPosition(0, 10, 20);
+        w.Host.Log.Clear();
+
+        var result = w.World.Screens.Control(CharacterScreens.DropButton, CharacterScreens.LeftClick, 0);
+
+        Assert.Equal(ScreenResult.Drawn, result);
+        Assert.Equal(["create 55 -1 50 60 0 0 8"], creations.Log);          // out of the scene; DS:1168 is 0: the selected member's place
+        Assert.Equal(["prompt 1771 1"], w.Host.Log);
+        Assert.Equal(-1, w.World.Inventory.State.HeldNode);
+    }
+
     [Fact]
     public void WithFollowersPlacedTheMembersOwnPlaceIsUsed()
     {
